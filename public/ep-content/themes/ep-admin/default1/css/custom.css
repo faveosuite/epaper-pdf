@@ -1,0 +1,136 @@
+/*Ladybird E-Paper Web Application*/
+/* Custom CSS Authoring*/
+*{
+	margin: 0;
+	padding:0;
+}
+body{
+	background: url(../images/bgPattern.jpg) repeat; 
+}
+a{
+	text-decoration: none !important;
+}
+#page-frame{
+	-webkit-box-shadow: 1px 1px 5px 2px rgba(0,0,0,0.3);
+	box-shadow: 1px 1px 5px 2px rgba(0,0,0,0.3);
+	background: #fff; 
+}
+.font-timesroman{
+	font-family: "Times New Roman", Georgia, Serif;
+}
+.font-arial{
+	font-family: "arial", sans-serif;
+}
+.date-row{
+	fonct-size: 16px;
+	font-weight: bold;
+	color: #000;
+	margin-top: 30px;
+}
+.date-pipe{
+	margin: 0 10px 0 10px;
+}
+
+#brand-title{
+	font-size: 50px;
+	font-weight: bold;
+	color: #000;
+	margin-bottom: 0;
+}
+#brand-caption{
+	font-size: 16px;
+	font-weight: bold;
+	color: #000;
+}
+.fa{
+	color: #d8d8d8 !important;
+	font-size: 18px;
+}
+#ui-buttons ul li:hover ul li a{
+	color: #d8d8d8;
+}
+#ui-buttons ul li:hover .fa{
+	color: #333333;
+}
+#page-number-input{
+	width: 50px;
+	background: #222222;
+	border: 0;
+	border-radius: 0;
+	border-bottom: 1px solid #fff;
+	display: block;
+	color: #d8d8d8;
+}
+#page-number-input:focus{
+	box-shadow: none;
+}
+.pipe{
+	display: block;
+	background: url(../images/little-pipe.jpg) no-repeat;
+}
+#pdf-viewer{
+	width: 100%;
+	height: 1700px;
+	background: grey;
+}
+footer{
+	background: #3d3d3d;
+	color: #d7d7d7 !important;
+	padding-top: 15px;
+	padding-bottom: 15px;
+	margin-top: 25px;
+
+}
+footer ul li{
+	padding: 10px 0;
+}
+footer a{
+	color: #d7d7d7 !important;
+}
+footer a:hover{
+	border-bottom: 1px dotted #d7d7d7;
+}
+footer h3{
+	padding: 0;
+}
+footer ul{
+	display: block;
+}
+footer ul li{
+	list-style: disc;
+	list-style-position: inside;
+	color: #;
+}
+.footer-nav-title{
+	text-transform: uppercase;
+	font-size: 18px;
+	font-weight: bold;
+	display: block;
+	margin-bottom: 25px;
+}
+.footer-logo-brand{
+	display: block;
+	margin-bottom: 25px;
+}
+#subscribe-container{
+	border-bottom: 1px solid #fff;
+	text-transform: uppercase;
+	margin-top: 15px;
+}
+#subscribe-input{
+	width: 565px;
+	background: #3D3D3D;
+	color: #fff;
+	border-radius: 0;
+	border: 0;
+	font-size: 18px;
+	font-weight: uppercase;
+	text-transform: uppercase;
+}
+#subscribe-input:focus{
+	box-shadow: none;
+}
+#subscribe-btn{
+	border-radius: 0;
+	background: #272727;
+}
