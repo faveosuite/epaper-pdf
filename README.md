@@ -1,25 +1,23 @@
-## Laravel PHP Framework
-
-[![Build Status](https://travis-ci.org/laravel/framework.svg)](https://travis-ci.org/laravel/framework)
-[![Total Downloads](https://poser.pugx.org/laravel/framework/downloads.svg)](https://packagist.org/packages/laravel/framework)
-[![Latest Stable Version](https://poser.pugx.org/laravel/framework/v/stable.svg)](https://packagist.org/packages/laravel/framework)
-[![Latest Unstable Version](https://poser.pugx.org/laravel/framework/v/unstable.svg)](https://packagist.org/packages/laravel/framework)
-[![License](https://poser.pugx.org/laravel/framework/license.svg)](https://packagist.org/packages/laravel/framework)
-
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable, creative experience to be truly fulfilling. Laravel attempts to take the pain out of development by easing common tasks used in the majority of web projects, such as authentication, routing, sessions, and caching.
-
-Laravel aims to make the development process a pleasing one for the developer without sacrificing application functionality. Happy developers make the best code. To this end, we've attempted to combine the very best of what we have seen in other web frameworks, including frameworks implemented in other languages, such as Ruby on Rails, ASP.NET MVC, and Sinatra.
-
-Laravel is accessible, yet powerful, providing powerful tools needed for large, robust applications. A superb inversion of control container, expressive migration system, and tightly integrated unit testing support give you the tools you need to build any application with which you are tasked.
-
-## Official Documentation
-
-Documentation for the entire framework can be found on the [Laravel website](http://laravel.com/docs).
-
-### Contributing To Laravel
-
-**All issues and pull requests should be filed on the [laravel/framework](http://github.com/laravel/framework) repository.**
-
-### License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](http://opensource.org/licenses/MIT)
+<h3>About ePaper Manager</h3>
+ePaper Manager extends the reach of your publication, giving you access to a worldwide base of consumers.
+ ePaper Manager is the publishing solution to publish the print edition as an e-paper. It not only gives you ePaper with Archive option but also gives you powerful Content Management System (CMS) on top of which website is build. So it doubles up as website and ePaper. It allows readers, advertisers to access the publication.
+ ePaper Manger is fully customizable based on client needs.
+ ePaper Manager is one that fully automates the website and ePaper for newspaper companies.
+ It’s a completely automated web solution. 
+ ePaper is designed & developed by <a href="https://www.ladybirdweb.com/" target="_blank">Ladybird Web Solution Pvt Ltd</a>
+ <h4>To run ePaper Manager your host just needs a couple of things:</h4>
+<ul>
+<li> Web Server: Apache or IIS or Nginx</li>
+<li> PHP Version: 7.1+</li>
+<li> PHP Extensions: Mcrypt, OpenSSL, Mbstring, Tokenizer</li>
+<li> Database: MySQL(5.0+) or Postgres or SQLite or SQL Server</li>
+<li> Web Server Extension: Pretty URLs or Search Engine Friendly URL's have to be enabled in your web server configuration</li>
+</ul>
+<h4>Credits</h4>
+<ul>
+<li>Laravel Framework</li>
+<li>Admin LTE Theme</li>
+</ul>
+ <h3>Faveo Probe:</h3>
+<p>Helps verify whether your server can run Agora or not. 
+<a href="https://github.com/ladybirdweb/faveo-probe" target="_blank">Download here</a></p>
