@@ -1,0 +1,121 @@
+@extends('themes.ep-admin.default1.layouts.admin')
+
+<!--header -->
+@section('PageHeader')
+<h1> User</h1>
+@stop
+<!--/header -->
+
+<!--breadcrumbs -->
+@section('breadcrumbs')
+<ol class="breadcrumb">
+    <li><a href="{{URL::route('home')}}"><i class="fa fa-dashboard"></i> Home</a></li>
+    <li class="active">Creste User</li>
+</ol>
+@stop
+<!--/breadcrumbs -->
+
+<!--body -->
+@section('content')
+
+<!-- box box-primary -->
+<div class="box box-primary">
+
+
+
+    <!-- form -->
+    <form action="{{URL::route('account-create-post')}}" method="post">
+
+        <!-- box-body -->
+        <div class="box-body">
+            <h3 class="box-title">Create User</h3><br>
+            <!-- if there are any errors in page post -->
+            <!-- success -->
+            @if(Session::has('success'))
+            <div class="alert alert-success alert-dismissable">
+                <i class="fa fa-ban"></i>
+                <b>Alert!</b> Success.
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                {{Session::get('success')}}
+            </div>
+            @endif
+            <!-- /success -->
+            <!-- fails -->
+            @if(Session::has('fails'))
+            <div class="alert alert-danger alert-dismissable">
+                <i class="fa fa-ban"></i>
+                <b>Alert!</b> Failed.
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <p>{{Session::get('fails')}}</p>				
+            </div>
+            @endif
+            <!-- /fails -->
+
+            <!-- email -->
+            <div class="form-group">                
+                <input type="text" name="email" class="form-control" placeholder="Email ID"{{(Input::old('email')) ? ' value="' . e(Input::old('email')) . '"' : '' }}>
+                @if($errors->has('email'))
+                <div class="text-red">{{$errors->first('email')}}</div>
+                @endif
+
+            </div>
+            <!-- /email -->
+
+            <!-- username -->
+            <div class="form-group">
+                <input type="text" name="username" class="form-control" placeholder="Username"{{(Input::old('username')) ? ' value="' . e(Input::old('username')) . '"' : ''}}>
+                @if($errors->has('username'))
+                <div class="text-red">{{$errors->first('username')}}</div>
+                @endif
+
+            </div>
+            <!-- /username -->
+
+            <!-- password -->
+            <div class="form-group">
+                <input type="password" name="password" class="form-control" placeholder="Password">
+                @if($errors->has('password'))
+                <div class="text-red">{{$errors->first('password')}}</div>
+                @endif
+
+            </div>
+            <!-- /password -->
+
+            <!-- password again -->
+            <div class="form-group">
+                <input type="password" name="password_again" class="form-control" placeholder="Repeat Password">
+                @if($errors->has('password_again'))
+                <div class="text-red">{{$errors->first('password_again')}}</div>
+                @endif
+
+            </div>
+            <!-- /password again -->
+
+            <!-- authority -->
+            <div class="form-group">
+                <select name="authority" id="authority" class="form-control">
+                    <option value="user">User</option>
+                    <option value="admin">Administrator</option>
+                </select>
+
+            </div>
+            <!-- /authority -->
+        </div>
+        <!-- /body -->
+        <!-- footer -->
+        <div class="box-footer">
+            <button type="submit" class="btn-primary btn">Create account</button>
+        </div>
+
+        <!-- /footer -->
+
+
+        {{Form::token()}}
+
+    </form> 
+    <!-- /form -->
+</div>
+<!-- /box box-primary -->
+
+
+@stop
