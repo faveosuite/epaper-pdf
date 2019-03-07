@@ -3,6 +3,7 @@
 // app/models/Task.php
 //use Example\Accounts\User;
 //use app\PostPresenter;
+namespace App\models;
 use McCool\LaravelAutoPresenter\PresenterInterface;
 use Illuminate\Database\Eloquent\Model as Eloquent;
 

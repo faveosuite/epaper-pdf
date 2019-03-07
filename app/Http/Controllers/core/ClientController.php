@@ -4,6 +4,8 @@ namespace App\Http\Controllers\core;
 use App\Http\Controllers\core\BaseController;
 use DateTime;
 use App\models\NewsPaper;
+use App\models\NewsPaperPage;
+Use DB;
 /*
  * Class: ClientController
  * Class to perform various authentication operation
@@ -46,18 +48,8 @@ class ClientController extends BaseController {
         //Get Latest newspaper ID
         //$newspaperID = NewsPaper::where('date', '=', $newspaperDate)->get(array('id'));
         //Get newspaper pages for newspaper id 
-                try{
-        $newspaperPages = NewsPaperPage::where('newspaper_id', '=', $newspaperID->id)->orderBy('page_no', 'asc')->first();
-                } catch (Exception $e) {
-                    // echo 'Newspaper not uploaded yet wait untill first upload';
-                    return Redirect::Route('notfound');
-                }
-                 try{
-        $newspaperPages1 = NewsPaperPage::where('newspaper_id', '=', $newspaperID->id)->orderBy('page_no', 'asc')->get();
-                 } catch (Exception $e) {
-                    // echo 'Newspaper not uploaded yet wait untill first upload';
-                    return Redirect::Route('notfound');
-                }
+        $newspaperPages = ($newspaperID) ? NewsPaperPage::where('newspaper_id', '=', $newspaperID->id)->orderBy('page_no', 'asc')->first(): null;
+        $newspaperPages1 = ($newspaperID) ? NewsPaperPage::where('newspaper_id', '=', $newspaperID->id)->orderBy('page_no', 'asc')->get() : null;
         //$newspaperPageCount = NewsPaperPage::where('newspaper_id', '=', $newspaperID)->orderBy('page_no', 'asc')->count();
         // ->first();
         //var_dump($newspaperPages);
@@ -67,9 +59,12 @@ class ClientController extends BaseController {
         //return View::make('themes/ep-client/default1/view', compact($newspaperPages));
         //Read website URL structure
         $results = DB::table('options')->where('option_name', '=', 'siteurl')->first();
+        if($results){
         $siteurl = $results->option_value;
+        }
         try{
-        return View::make('themes/ep-client/default1/view')->with('newspaperPages', $newspaperPages)->with('dateFormat', $dateFormat)->with('newspaperPages1', $newspaperPages1)->with('d1', $d1)->with('siteurl', $siteurl);
+        return view('themes/ep-client/default1/view',compact('newspaperPages','dateFormat','newspaperPages1','siteurl','d1'));
+
     }catch (Exception $e) {
         return Redirect::Route('404');
     }

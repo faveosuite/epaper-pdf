@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
     <head>
@@ -7,16 +9,16 @@
         <title>Ladybird E-Paper</title>
 
         <!-- Bootstrap -->
-        {{ HTML::style('ep-content/themes/ep-admin/default1/css/bootstrap.min.css'); }}
+        {{ Html::style('ep-content/themes/ep-admin/default1/css/bootstrap.min.css') }}
 
         <!-- Custom Stylesheet -->
-        {{ HTML::style('ep-content/themes/ep-admin/default1/css/custom.css'); }}
+        {{ Html::style('ep-content/themes/ep-admin/default1/css/custom.css') }}
 
         <!-- Awesome Font Stylesheet -->
-        {{ HTML::style('ep-content/themes/ep-admin/default1/css/font-awesome.min.css'); }}
+        {{ Html::style('ep-content/themes/ep-admin/default1/css/font-awesome.min.css') }}
 
         <!-- Theme style -->
-        {{ HTML::style('ep-content/themes/ep-admin/default1/admin/css/AdminLTE.css'); }}
+        {{ Html::style('ep-content/themes/ep-admin/default1/admin/css/AdminLTE.css') }}
 
 
         <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
@@ -33,39 +35,26 @@
 <div id="header" class="font-timesroman ">
 
 <?php
-    $option =   Option::where('option_name','=','logo')->first();
-    $logo   =   $option->option_value;  
+    $option =  \App\models\Option::where('option_name','=','logo')->first();
+    $logo   =  ($option) ? $option->option_value : null;  
 ?>
 <div class="row ">
 <div class="col-sm-12">
 <?php
-    $option =   Option::where('option_name','=','uselogo')->first();
-    $uselogo   =   $option->option_value;
+    $option =    \App\models\Option::where('option_name','=','uselogo')->first();
+    $uselogo   =  ($option) ? $option->option_value : null;
 
-if($uselogo!=null)
-    {
-        ?>
+    $option     =  \App\models\Option::where('option_name','=','sitename')->first();
+    $sitetitle    =  ($option) ? $option->option_value : null;
+?>
                 <!-- Main Logo/Brand Row Begins -->
-                
+               
                     <!--  Logo Image Begins  -->
                     <div class="col-sm-3 clearfix">
                         <img class="pull-right" src="{{URL::asset('ep-content/uploads/media')}}<?php echo "/"; echo $logo; ?>" alt="" title=""/>
                     </div>
                     <!--  Logo Image Ends  -->
-        <?php
-    }   else  { 
-    $option     =   Option::where('option_name','=','sitename')->first();
-    $sitetitle    =   $option->option_value;
-?>
-                    <!--  E-Paper Brand Name Begins  -->
-                    <div class="col-sm-7">
-                        <!-- <img src="{{URL::asset('ep-content/themes/ep-admin/default1/images/logo.png');}}" alt="Ladybird web"/> -->
-                            <p id="brand-title">{{$sitetitle}}</p>
-                            <!-- <p id="brand-caption" class="text-center">Aliquam porta nisi ac mattis interdum</p> -->
-                    </div>
-                    <!--  E-Paper Brand Name Ends  -->
-
- <?php }  ?>
+ 
 
             <!--  Header Begins  -->
             
@@ -118,7 +107,10 @@ if($uselogo!=null)
                 <!--  Footer Container Begins  -->
                 <div class="container">
                     
-                  <?php $footer = Option::where('option_name', '=', 'footer')->first(); ?>
+                  <?php 
+                     $footer = \App\models\Option::where('option_name', '=', 'footer')->first();
+                     $optionValue = ($footer) ? $footer->option_value : '';
+                  ?>
                     <!--  Footer Copyright Section Begins  -->
                     <div id="copright-terms-row"class="row ">
                     <div id="powered-section" class="col-sm-3 clearfix ">
@@ -126,8 +118,8 @@ if($uselogo!=null)
                         <!--  Footer Power By Section  -->
                         <div id="powered-section" class="col-sm-7 clearfix ">
                             
-                               Copyright © {{date('Y')}}. {{$footer->option_value}} All rights reserved.<a href="http://www.ladybirdweb.com/"> Powered By Ladybird
-                               <img src="{{URL::asset('ep-content/themes/ep-admin/default1/images/ladybird.png');}}" alt="Ladybird web" title="Click Here to visit Ladybird Web Solution"/>
+                               Copyright © {{date('Y')}}. {{ $optionValue }} All rights reserved.<a href="http://www.ladybirdweb.com/"> Powered By Ladybird
+                               <img src="{{ URL::asset('ep-content/themes/ep-admin/default1/images/ladybird.png') }}" alt="Ladybird web" title="Click Here to visit Ladybird Web Solution"/>
                             </a>
                         </div>
                         <div id="powered-section" class="col-sm-2 clearfix ">
@@ -147,12 +139,12 @@ if($uselogo!=null)
         <!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
         <!-- Include all compiled plugins (below), or include individual files as needed -->
-        {{ HTML::script('ep-content/themes/ep-admin/default1/js/bootstrap.min.js'); }}
-        {{ HTML::script('ep-content/themes/ep-admin/default1/js/plugins/input-mask/jquery.inputmask.js'); }}
-        {{ HTML::script('ep-content/themes/ep-admin/default1/js/plugins/input-mask/jquery.inputmask.date.extensions.js'); }}
-        {{ HTML::script('ep-content/themes/ep-admin/default1/js/plugins/input-mask/jquery.inputmask.extensions.js'); }}
+        {{ Html::script('ep-content/themes/ep-admin/default1/js/bootstrap.min.js') }}
+        {{ Html::script('ep-content/themes/ep-admin/default1/js/plugins/input-mask/jquery.inputmask.js') }}
+        {{ Html::script('ep-content/themes/ep-admin/default1/js/plugins/input-mask/jquery.inputmask.date.extensions.js') }}
+        {{ Html::script('ep-content/themes/ep-admin/default1/js/plugins/input-mask/jquery.inputmask.extensions.js') }}
 
-        @yield('FooterInclude');
+        @yield('FooterInclude')
 
     </body>
 </html>
