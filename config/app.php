@@ -176,6 +176,7 @@ return [
         App\Providers\RouteServiceProvider::class,
         McCool\LaravelAutoPresenter\AutoPresenterServiceProvider::class,
         Collective\Html\HtmlServiceProvider::class,
+        Yajra\DataTables\DataTablesServiceProvider::class,
 
     ],
 
@@ -230,6 +231,7 @@ return [
         'AutoPresenter' => McCool\LaravelAutoPresenter\Facades\AutoPresenter::class,
         'Form' => Collective\Html\FormFacade::class,
         'Html' => Collective\Html\HtmlFacade::class,
+        'DataTables' => Yajra\DataTables\Facades\DataTables::class,
         
         
     ],
