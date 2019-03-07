@@ -49,16 +49,14 @@ Route::group(array('before' => 'auth'), function() {
         'uses' => 'AccountController@getChangePassword'
     ));
 //home--------------------------------------------------
-    Route::get('ep-admin/newspaper/list', array(
-        'as' => 'home',
-        'uses' => 'HomeController@home'
-    ));
+    Route::get('ep-admin/newspaper/list', ['as' => 'home', 'uses' => 'core\HomeController@home']);
 
 //Newspaper
 //Model binding
     Route::model('newspaperID', 'NewsPaper');
 //Newspaper list
-    Route::get('ep-admin/newspaper/list', array('as' => 'npl', 'uses' => 'NewspaperController@listAll'));
+    Route::get('ep-admin/newspaper/list', ['as' => 'npl', 'uses' => 'core\NewspaperController@listAll']);
+
     Route::get('ep-admin/newspaper/listajax', array('as' => 'ep-admin.newspaper.listajax', 'uses' => 'NewspaperController@listAjax'));
 //Nwspaper add
     Route::get('ep-admin/newspaper/add', ['uses' => 'NewspaperController@add', 'as' => 'newspaperadd']);

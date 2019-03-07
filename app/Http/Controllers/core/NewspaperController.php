@@ -1,6 +1,9 @@
 <?php
 
+namespace App\Http\Controllers\core;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use App\Http\Controllers\core\BaseController;
+use App\models\NewsPaper;
 
 /**
  * Class: NewspaperController
@@ -18,11 +21,13 @@ class NewspaperController extends BaseController {
      * @return View
      */
     public function listAll() {
+       
         $NewsPapers = NewsPaper::all();
         try {
-            return View::make('themes/ep-admin/default1/newspaper/list', array('table' => 'Foo',))->with('NewsPapers', $NewsPapers);
-        } catch (Exception $e) {
-            return View::make('themes/ep-admin/default1/newspaper/list', array('table' => 'Foo',))->with('NewsPapers', $NewsPapers);
+             return view('themes/ep-admin/default1/newspaper/list',compact('NewsPapers'));
+            }
+        catch (Exception $e) {
+            return 'Not found';
         }
     }
 

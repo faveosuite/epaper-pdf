@@ -4,21 +4,21 @@
         <title>ePaper Manager | Dashboard</title>
         <meta content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no' name='viewport'>
         <!-- bootstrap 3.0.2 -->
-        {{ HTML::style('ep-content/themes/ep-admin/default1/css/bootstrap.min.css'); }}
+        {{ Html::style('ep-content/themes/ep-admin/default1/css/bootstrap.min.css') }}
 
         <!-- font Awesome -->
-        {{ HTML::style('ep-content/themes/ep-admin/default1/css/font-awesome.min.css'); }}
+        {{ Html::style('ep-content/themes/ep-admin/default1/css/font-awesome.min.css') }}
 
         <!-- Ionicons -->
-        {{ HTML::style('ep-content/themes/ep-admin/default1/admin/css/ionicons.min.css'); }}
+        {{ Html::style('ep-content/themes/ep-admin/default1/admin/css/ionicons.min.css') }}
 
         <!-- Theme style -->
-        {{ HTML::style('ep-content/themes/ep-admin/default1/admin/css/AdminLTE.css'); }}
+        {{ Html::style('ep-content/themes/ep-admin/default1/admin/css/AdminLTE.css') }}
 
         <!-- Bootstrap time Picker -->
-        {{ HTML::style('ep-content/themes/ep-admin/default1/css/daterangepicker/daterangepicker-bs3.css'); }}
+        {{ Html::style('ep-content/themes/ep-admin/default1/css/daterangepicker/daterangepicker-bs3.css') }}
         <!-- daterange picker -->
-        {{ HTML::style('ep-content/themes/ep-admin/default1/css/timepicker/bootstrap-timepicker.min.css'); }}
+        {{ Html::style('ep-content/themes/ep-admin/default1/css/timepicker/bootstrap-timepicker.min.css') }}
         <!DOCTYPE html>
     <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
     <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
@@ -59,7 +59,7 @@
                         <ul class="dropdown-menu">
                             <!-- User image -->
                             <li class="user-header bg-light-blue">
-                                <img src="{{ URL::asset('ep-content/themes/ep-admin/default1/images/avatar5.png'); }}" class="img-circle" alt="User Image" />
+                                <img src="{{ URL::asset('ep-content/themes/ep-admin/default1/images/avatar5.png') }}" class="img-circle" alt="User Image" />
                                 <p>
                                     @if(Auth::check())    
                                     <span>{{Auth::user()->username}}</span>
@@ -97,7 +97,7 @@
                 <!-- Sidebar user panel -->
                 <div class="user-panel">
                     <div class="pull-left image">
-                        <img src="{{ URL::asset('ep-content/themes/ep-admin/default1/images/logo.png'); }}"  alt="User Image" />
+                        <img src="{{ URL::asset('ep-content/themes/ep-admin/default1/images/logo.png') }}"  alt="User Image" />
                     </div>
 
                 </div>
@@ -179,23 +179,23 @@
     <!-- jQuery 2.0.2 -->
     <script src="http://ajax.googleapis.com/ajax/libs/jquery/2.0.2/jquery.min.js"></script>
     <!-- Bootstrap -->
-    {{ HTML::script('ep-content/themes/ep-admin/default1/js/bootstrap.min.js'); }}
+    {{ HTML::script('ep-content/themes/ep-admin/default1/js/bootstrap.min.js') }}
     <!-- <script src="../../js/bootstrap.min.js" type="text/javascript"></script> -->
     <!-- AdminLTE App -->
-    {{ HTML::script('ep-content/themes/ep-admin/default1/admin/js/AdminLTE/app.js'); }}
+    {{ HTML::script('ep-content/themes/ep-admin/default1/admin/js/AdminLTE/app.js') }}
    <!-- <script src="../../js/AdminLTE/app.js" type="text/javascript"></script> -->
     <!-- InputMask -->
-    {{ HTML::script('ep-content/themes/ep-admin/default1/js/plugins/input-mask/jquery.inputmask.js'); }}
-    {{ HTML::script('ep-content/themes/ep-admin/default1/js/plugins/input-mask/jquery.inputmask.date.extensions.js'); }}
-    {{ HTML::script('ep-content/themes/ep-admin/default1/js/plugins/input-mask/jquery.inputmask.extensions.js'); }}
+    {{ HTML::script('ep-content/themes/ep-admin/default1/js/plugins/input-mask/jquery.inputmask.js') }}
+    {{ HTML::script('ep-content/themes/ep-admin/default1/js/plugins/input-mask/jquery.inputmask.date.extensions.js') }}
+    {{ HTML::script('ep-content/themes/ep-admin/default1/js/plugins/input-mask/jquery.inputmask.extensions.js') }}
 
     <!-- date-range-picker -->
-    {{ HTML::script('ep-content/themes/ep-admin/default1/js/plugins/daterangepicker/daterangepicker.js'); }}
+    {{ HTML::script('ep-content/themes/ep-admin/default1/js/plugins/daterangepicker/daterangepicker.js') }}
 
     <!-- bootstrap time picker -->
-    {{ HTML::script('ep-content/themes/ep-admin/default1/js/plugins/timepicker/bootstrap-timepicker.min.js'); }}
+    {{ HTML::script('ep-content/themes/ep-admin/default1/js/plugins/timepicker/bootstrap-timepicker.min.js') }}
     <!-- AdminLTE for demo purposes -->
-    {{ HTML::script('ep-content/themes/ep-admin/default1/admin/js/AdminLTE/demo.js'); }}
+    {{ HTML::script('ep-content/themes/ep-admin/default1/admin/js/AdminLTE/demo.js') }}
 
     @yield('FooterInclude')
 </body>

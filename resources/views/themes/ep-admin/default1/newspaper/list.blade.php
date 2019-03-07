@@ -2,7 +2,7 @@
 @section('HeadInclude')
 <!-- DATA TABLES -->
 <!-- DATA TABLES -->
-{{ HTML::style('ep-content/themes/ep-admin/default1/css/datatables/dataTables.bootstrap.css'); }}
+{{ Html::style('ep-content/themes/ep-admin/default1/css/datatables/dataTables.bootstrap.css') }}
 
 <script type="text/javascript" src="https://code.jquery.com/jquery-2.1.1.js"></script>
 <script type="text/javascript" src="//cdn.datatables.net/1.10.4/js/jquery.dataTables.min.js"></script>
@@ -19,7 +19,7 @@
 <!-- breadcrumbs -->
 @section('breadcrumbs')
 <ol class="breadcrumb">
-    <li><a href="{{Route('home')}}"><i class="fa fa-dashboard"></i> Home</a></li>
+    <li><a href="{{ url('ep-admin/newspaper/list') }}"<i class="fa fa-dashboard"></i> Home</a></li>
     <li class="active">Newspaper</li>
     <li class="active">List</li>
 </ol>
@@ -74,18 +74,16 @@
     <!-- table -->
     <div class="box-body table-responsive">
         <!-- php syntax for calling the datatable method -->
-        {{ Datatable::table()
-    ->addColumn('ID','Date','No of pages','Action')       // these are the column headings to be shown
-     ->setUrl(route('ep-admin.newspaper.listajax'))       // this is the route where data will be retrieved
-    ->render() }}
+
+        
+     
 
     </div><!-- /.box-body -->
 </div><!-- /.box -->
 @stop
 @section('FooterInclude')
 <!-- DATA TABES SCRIPT -->
-{{ HTML::script('ep-content/themes/ep-admin/default1/admin/js/plugins/datatables/jquery.dataTables.js'); }}
-{{ HTML::script('ep-content/themes/ep-admin/default1/admin/js/plugins/datatables/dataTables.bootstrap.js'); }}
+{{ Html::script('ep-content/themes/ep-admin/default1/admin/js/plugins/datatables/jquery.dataTables.js') }}
+{{ Html::script('ep-content/themes/ep-admin/default1/admin/js/plugins/datatables/dataTables.bootstrap.js') }}
 
-@stop
 @stop
