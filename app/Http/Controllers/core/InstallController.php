@@ -1,5 +1,8 @@
 <?php
 
+namespace App\Http\Controllers\core;
+use  App\Http\Controllers\core\BaseController;
+
 /**
  * Class: InstallController
  * Class to perform various insstall operation

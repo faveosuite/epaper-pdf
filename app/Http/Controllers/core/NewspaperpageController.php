@@ -1,5 +1,13 @@
 <?php
 
+namespace App\Http\Controllers\core;
+use App\Http\Controllers\core\BaseController;
+use App\models\NewsPaper;
+use App\models\NewsPaperPage;
+use Illuminate\Support\Facades\Input;
+use Illuminate\Support\Facades\Validator;
+use Redirect;
+
 /**
  * Class: NewspaperpageController
  * Class to perform various authentication operation
@@ -17,9 +25,9 @@ class NewspaperpageController extends BaseController {
      */
     public function add(NewsPaper $newspaperID) {
         try {
-            return View::make('themes/ep-admin/default1/newspaperpage/add', compact('newspaperID'));
+            return view('themes/ep-admin/default1/newspaperpage/add', compact('newspaperID'));
         } catch (Exception $e) {
-            return View::make('themes/ep-admin/default1/newspaperpage/add', compact('newspaperID'));
+            return view('themes/ep-admin/default1/newspaperpage/add', compact('newspaperID'));
         }
     }
 
@@ -83,9 +91,9 @@ class NewspaperpageController extends BaseController {
      */
     public function edit(NewsPaperPage $Page) {
         try {
-            return View::make('themes/ep-admin/default1/newspaperpage/edit', compact('Page'));
+            return view('themes/ep-admin/default1/newspaperpage/edit', compact('Page'));
         } catch (Exception $e) {
-            return View::make('themes/ep-admin/default1/newspaperpage/edit', compact('Page'));
+            return view('themes/ep-admin/default1/newspaperpage/edit', compact('Page'));
         }
     }
 
@@ -138,9 +146,9 @@ class NewspaperpageController extends BaseController {
     public function pagelist(NewsPaper $newspaperID) {
         $NewsPaperPage = NewsPaperPage::all();
         try {
-            return View::make('themes/ep-admin/default1/newspaperpage/list', compact('newspaperID'), compact('NewsPaperPage'));
+            return view('themes/ep-admin/default1/newspaperpage/list', compact('newspaperID','NewsPaperPage'));
         } catch (Exception $e) {
-            return View::make('themes/ep-admin/default1/newspaperpage/list', compact('newspaperID'), compact('NewsPaperPage'));
+            return view('themes/ep-admin/default1/newspaperpage/list', compact('newspaperID','NewsPaperPage'));
         }
     }
 
@@ -165,9 +173,9 @@ class NewspaperpageController extends BaseController {
      */
     public function delete(NewsPaperPage $Page) {
         try {
-            return View::make('themes/ep-admin/default1/newspaperpage/delete', compact('Page'));
+            return view('themes/ep-admin/default1/newspaperpage/delete', compact('Page'));
         } catch (Exception $e) {
-            return View::make('themes/ep-admin/default1/newspaperpage/delete', compact('Page'));
+            return view('themes/ep-admin/default1/newspaperpage/delete', compact('Page'));
         }
     }
 

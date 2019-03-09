@@ -33,7 +33,7 @@
     <header class="header">
         <!-- <a href="#" class="logo"> -->
         <!-- Add the class icon to your logo image or logo icon to add the margining -->
-        <a href="/epaperlaravel/public/ep-admin/newspaper/list" class="logo">ePaper Manager PDF</a>
+        <a href="{{ url('ep-admin/newspaper/list') }}" class="logo">ePaper Manager PDF</a>
         <!-- </a> -->
         <!-- Header Navbar: style can be found in header.less -->
         <nav class="navbar navbar-static-top" role="navigation">
@@ -51,24 +51,20 @@
                     <!-- User Account: style can be found in dropdown.less -->
                     <li class="dropdown user user-menu">
                         <a href="#" class="dropdown-toggle" data-toggle="dropdown">
-                            <i class="glyphicon glyphicon-user"></i>
-                            @if(Auth::check())    
-                            <span>hello,{{Auth::user()->username}}<i class="caret"></i></span>
-                            @endif
+                            <i class="glyphicon glyphicon-user"></i> 
+                            <span>hello, Authenticated User Name<i class="caret"></i></span>
                         </a>
                         <ul class="dropdown-menu">
                             <!-- User image -->
                             <li class="user-header bg-light-blue">
                                 <img src="{{ URL::asset('ep-content/themes/ep-admin/default1/images/avatar5.png') }}" class="img-circle" alt="User Image" />
-                                <p>
-                                    @if(Auth::check())    
-                                    <span>{{Auth::user()->username}}</span>
+                                <p>  
+                                    <span>Authenticated User Name</span>
                             <spam><?php
-                                if (Auth::user()->authority == 'admin') {
+                                
                                     echo 'hello';
-                                }
-                                ?></spam>
-                            @endif      
+    
+                                ?></spam>    
                             </p>
                     </li>
 
@@ -105,7 +101,7 @@
                 <!-- sidebar menu: : style can be found in sidebar.less -->
                 <ul class="sidebar-menu">
                     <li class="active">
-                        <a href="/epaperlaravel/public/ep-admin/newspaper/list">
+                        <a href="{{ url('ep-admin/newspaper/list')}}">
                             <i class="fa fa-dashboard"></i> <span>Dashboard</span>
                         </a>
                     </li>
@@ -114,33 +110,28 @@
                             <i class="fa fa-file-text-o"></i> <span>Newspaper</span> <i class="fa fa-angle-left pull-right"></i>
                         </a>
                         <ul class="treeview-menu">
-                            <li><a href="/epaperlaravel/public/ep-admin/newspaper/add"><i class="fa fa-angle-double-right"></i> Add</a></li>
+                            <li><a href="{{ url('ep-admin/newspaper/add') }}"><i class="fa fa-angle-double-right"></i> Add</a></li>
                             <!-- <li><a href="/epaperlaravel/public/ep-admin/newspaper/edit"><i class="fa fa-angle-double-right"></i> Edit</a></li> -->
-                            <li><a href="/epaperlaravel/public/ep-admin/newspaper/list"><i class="fa fa-angle-double-right"></i> lists</a></li>
+                            <li><a href= "{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-angle-double-right"></i> lists</a></li>
                             <!-- <li><a href="#"><i class="fa fa-angle-double-right"></i> Search</a></li> -->
                         </ul>
                     </li>
-                    @if(Auth::check())    
-                    @if(Auth::user()->authority=="admin")
+                  
                     <li >
-                        <a href="/epaperlaravel/public/ep-admin/settings/general">
+                        <a href="{{ url('ep-admin/settings/general') }}">
                             <i class="fa fa-laptop"></i>
                             <span>Setting</span>
                         </a>
                     </li>
-                    @endif
-                    @endif 
+                  
 
-                    @if(Auth::check())    
-                    @if(Auth::user()->authority=="admin")
+                   
                     <li >
                         <a href="{{URL::route('account-create')}}">
                             <i class="fa fa-group"></i>
                             <span>Add User</span>
                         </a>
                     </li>
-                    @endif
-                    @endif 
 
                 </ul>
             </section>

@@ -1,12 +1,11 @@
 <?php
-use Illuminate\Auth\UserTrait;
-use Illuminate\Auth\UserInterface;
-use Illuminate\Auth\Reminders\RemindableTrait;
-use Illuminate\Auth\Reminders\RemindableInterface;
 
-class Zone extends Eloquent implements UserInterface, RemindableInterface {
+namespace App\models;
+use Illuminate\Database\Eloquent\Model as Eloquent;
+
+class Zone extends Eloquent {
 
     public $table = 'zone';
     protected $fillable = ['zone_id','country_code','zone_name'];
-    use UserTrait, RemindableTrait;   
+    
 }

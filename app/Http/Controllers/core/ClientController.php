@@ -214,6 +214,6 @@ class ClientController extends BaseController {
     |
     */
     public function NewspaperNotFound() {
-        return View::make('themes/ep-client/default1/NewspaperNotfound');
+        return view('themes/ep-client/default1/NewspaperNotfound');
     }
 }

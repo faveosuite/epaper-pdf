@@ -10,7 +10,7 @@
 <!-- breadcrumbs -->
 @section('breadcrumbs')
 <ol class="breadcrumb">
-    <li><a href="{{Route('home')}}"><i class="fa fa-dashboard"></i> Home</a></li>
+    <li><a href="{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> Home</a></li>
     <li class="active">Newspaperpage</li>
     <li class="active">Edit</li>
 </ol>
@@ -87,7 +87,7 @@
         <!-- status -->
         <div class="checkbox">
             <label for="exampleInputFile">Status</label>
-            {{ Form::select('Status', array('1' => 'Active', '0' => 'Inactive'), $Page->status,array('class' => 'form-control') ); }}
+            {{ Form::select('Status', array('1' => 'Active', '0' => 'Inactive'), $Page->status,array('class' => 'form-control') ) }}
         </div>
     </div><!-- /.box-body -->
     <!-- box-footer -->

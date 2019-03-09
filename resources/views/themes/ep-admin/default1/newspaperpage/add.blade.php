@@ -1,6 +1,6 @@
 <?php
-$publish_date = $newspaperID->publishing_time;          //publish date
-$newspaperID = $newspaperID->wrappedObject;             //newwspaper id
+//publish date   
+$publish_date = $newspaperID->publishing_time;               
 ?>
 @extends('themes.ep-admin.default1.layouts.admin')
 <!-- header -->
@@ -14,7 +14,7 @@ $newspaperID = $newspaperID->wrappedObject;             //newwspaper id
 <!-- breadcrumbs -->
 @section('breadcrumbs')
 <ol class="breadcrumb">
-    <li><a href="{{Route('home')}}"><i class="fa fa-dashboard"></i> Home</a></li>
+    <li><a href="{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> Home</a></li>
     <li class="active">Newspaper Page</li>
     <li class="active">Add</li>
 </ol>
@@ -82,7 +82,7 @@ $newspaperID = $newspaperID->wrappedObject;             //newwspaper id
             <!-- status -->
             <div class="checkbox">
                 <label for="exampleInputFile">Status</label>
-                {{ Form::select('Status', array('1' => 'Active', '0' => 'Inactive'), $newspaperID->status,array('class' => 'form-control') ); }}
+                {{ Form::select('Status', array('1' => 'Active', '0' => 'Inactive'), $newspaperID->status,array('class' => 'form-control') ) }}
             </div> 
         </div>
         <br>

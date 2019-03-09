@@ -6,8 +6,9 @@
 
 <script type="text/javascript" src="https://code.jquery.com/jquery-2.1.1.js"></script>
 <script type="text/javascript" src="//cdn.datatables.net/1.10.4/js/jquery.dataTables.min.js"></script>
-
+<link href="https://cdn.datatables.net/1.10.12/css/jquery.dataTables.min.css" rel="stylesheet">
 @stop
+
 <!-- header -->
 @section('PageHeader')
 <h1>
@@ -74,16 +75,45 @@
     <!-- table -->
     <div class="box-body table-responsive">
         <!-- php syntax for calling the datatable method -->
-
-        
-     
-
+        <div class="box-body">
+            <table id="index-list" class="table display" cellspacing="0" width="100%" styleClass="borderless">
+                   <thead><tr>
+                            <th>Id</th>
+                            <th>Date</th>
+                            <th>No of pages</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+            </table>
+        </div>
     </div><!-- /.box-body -->
 </div><!-- /.box -->
 @stop
+
 @section('FooterInclude')
 <!-- DATA TABES SCRIPT -->
 {{ Html::script('ep-content/themes/ep-admin/default1/admin/js/plugins/datatables/jquery.dataTables.js') }}
 {{ Html::script('ep-content/themes/ep-admin/default1/admin/js/plugins/datatables/dataTables.bootstrap.js') }}
 
+<script src="https://cdn.datatables.net/1.10.12/js/jquery.dataTables.min.js"></script>
+<script type="text/javascript">
+$(document).ready(function() {
+    $('#index-list').DataTable({
+        processing: true,
+        serverSide: true,
+        ajax: '{{ route('ep-admin.newspaper.listajax') }}',
+        columns: [
+            {data: 'id', name: 'id'},
+            {data: 'date', name: 'date'},
+            {data: 'no_of_pages', name: 'no_of_pages'},
+            {data: 'action', name: 'action'},
+        ]
+    });
+});
+</script>
+
 @stop
+
+
+
+

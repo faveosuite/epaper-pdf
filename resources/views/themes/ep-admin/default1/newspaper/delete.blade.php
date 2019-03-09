@@ -1,7 +1,3 @@
-<?php
-$newspaperID = $newspaperID->wrappedObject;
-?>
-
 @extends('themes.ep-admin.default1.layouts.admin')
 <!-- header -->
 @section('PageHeader')
@@ -14,7 +10,7 @@ $newspaperID = $newspaperID->wrappedObject;
 <!-- breadcrummbs -->
 @section('breadcrumbs')
 <ol class="breadcrumb">
-    <li><a href="{{Route('home')}}"><i class="fa fa-dashboard"></i> Home</a></li>
+    <li><a href="{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> Home</a></li>
     <li class="active">Newspaper</li>
     <li class="active">Delete</li>
 </ol>
@@ -38,7 +34,7 @@ $newspaperID = $newspaperID->wrappedObject;
         {{ Form::hidden('id', $newspaperID->id)}}
         <div class="form-group">
             {{ Form::submit('Delete Newspaper', ['class' => 'btn btn-primary']) }}&nbsp;&nbsp;  
-            <a href="/epaperlaravel/public/ep-admin/newspaper/list" class="btn btn-danger"> No </a>
+            <a href="{{ url('ep-admin/newspaper/list') }}" class="btn btn-danger"> No </a>
         </div>
 
         {{ Form::close() }} 

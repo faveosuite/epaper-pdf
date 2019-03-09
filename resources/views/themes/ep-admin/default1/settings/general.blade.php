@@ -9,7 +9,7 @@
 <!-- breadcrumbs -->
 @section('breadcrumbs')
 <ol class="breadcrumb">
-    <li><a href="{{Route('home')}}"><i class="fa fa-dashboard"></i> Home</a></li>
+    <li><a href="{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> Home</a></li>
     <li class="active">Setting</li>
 </ol>
 @stop
@@ -173,7 +173,10 @@ foreach ($options as $op) {
                                 </div>
                                 <select class="form-control" name="timezonestring"  id="timezonestring" >
                                     <option value="{{$timezonestring}}">{{$timezonestring}}</option>
-                                    {{$zones = Zone::orderBy('zone_name', 'ASC')->get();}}
+                                    <?php 
+                                        $zones = \App\models\Zone::orderBy('zone_name', 'ASC')->get();
+                                    ?>
+
                                     @foreach($zones as $zone)
                                     <option value="{{$zone->zone_name}}"<?php
                                     if ($timezonestring == '{{$zone->zone_name}}') {

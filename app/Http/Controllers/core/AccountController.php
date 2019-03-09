@@ -1,5 +1,9 @@
 <?php
 
+namespace App\Http\Controllers\core;
+use App\Http\Controllers\core\BaseController;
+use Auth;
+use Illuminate\Support\Facades\Redirect;
 /**
  * Class: AccountController
  * Class to perform various authentication operation
@@ -17,7 +21,7 @@ class AccountController extends BaseController {
      */
     public function getSignIn() {
         try {
-            return View::make('themes/ep-admin/default1/account/signIn');
+            return view('themes/ep-admin/default1/account/signIn');
         } catch (Exception $e) {
             return Redirect::Route('account-sign-In');
         }
@@ -97,20 +101,14 @@ class AccountController extends BaseController {
      */
     public function getCreate() {
         //checking for authentication
-        if (Auth::check()) {
-            if (Auth::user()->authority == "admin") {
+        // if (Auth::check()) {
+        //     if (Auth::user()->authority == "admin") {
                 try {
-                    return View::make('themes/ep-admin/default1/account.create');
+                     return view('themes/ep-admin/default1/account.create');
                 } catch (Exception $e) {
-                    return View::make('401');
+                     return Redirect::Route('401');
                 }
-            }
-        }
-        try {
-            return Redirect::Route('401');
-        } catch (Exception $e) {
-            return Redirect::Route('401');
-        }
+        //     }
     }
 
     /**
@@ -130,7 +128,7 @@ class AccountController extends BaseController {
         // if validation fails
         if ($validator->fails()) {
             try {
-                return View::make('/themes/ep-admin/default1/account.create')
+                return view('/themes/ep-admin/default1/account.create')
                                 ->withErrors($validator)
                                 ->with('Input');
             } catch (Exception $e) {
@@ -206,9 +204,9 @@ class AccountController extends BaseController {
      */
     public function getChangePassword() {
         try {
-            return View::make('themes/ep-admin/default1/account.password');
+            return view('themes/ep-admin/default1/account.password');
         } catch (Exception $e) {
-            return View::make('themes/ep-admin/default1/account.password');
+            return view('themes/ep-admin/default1/account.password');
         }
     }
 
@@ -275,9 +273,9 @@ class AccountController extends BaseController {
      */
     public function getForgotPassword() {
         try {
-            return View::make('themes/ep-admin/default1/account.forgot');
+            return view('themes/ep-admin/default1/account.forgot');
         } catch (Exception $e) {
-            return View::make('themes/ep-admin/default1/account.forgot');
+            return view('themes/ep-admin/default1/account.forgot');
         }
     }
 

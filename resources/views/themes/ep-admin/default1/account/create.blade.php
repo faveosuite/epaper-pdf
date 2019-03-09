@@ -9,7 +9,7 @@
 <!--breadcrumbs -->
 @section('breadcrumbs')
 <ol class="breadcrumb">
-    <li><a href="{{URL::route('home')}}"><i class="fa fa-dashboard"></i> Home</a></li>
+    <li><a href= "{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> Home</a></li>
     <li class="active">Creste User</li>
 </ol>
 @stop
@@ -53,7 +53,7 @@
 
             <!-- email -->
             <div class="form-group">                
-                <input type="text" name="email" class="form-control" placeholder="Email ID"{{(Input::old('email')) ? ' value="' . e(Input::old('email')) . '"' : '' }}>
+                <input type="text" name="email" class="form-control" placeholder="Email ID">
                 @if($errors->has('email'))
                 <div class="text-red">{{$errors->first('email')}}</div>
                 @endif
@@ -63,7 +63,7 @@
 
             <!-- username -->
             <div class="form-group">
-                <input type="text" name="username" class="form-control" placeholder="Username"{{(Input::old('username')) ? ' value="' . e(Input::old('username')) . '"' : ''}}>
+                <input type="text" name="username" class="form-control" placeholder="User Name">
                 @if($errors->has('username'))
                 <div class="text-red">{{$errors->first('username')}}</div>
                 @endif

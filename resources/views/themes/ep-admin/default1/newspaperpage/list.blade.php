@@ -1,10 +1,9 @@
 <?php
 $publish_date = $newspaperID->publishing_time;
-$newspaperID = $newspaperID->wrappedObject;
 ?>
 @extends('themes.ep-admin.default1.layouts.admin')
 @section('HeadInclude')
-{{ HTML::style('ep-content/themes/ep-admin/default1/css/datatables/dataTables.bootstrap.css'); }}
+{{ Html::style('ep-content/themes/ep-admin/default1/css/datatables/dataTables.bootstrap.css') }}
 <script type="text/javascript" src="https://code.jquery.com/jquery-2.1.1.js"></script>
 <script type="text/javascript" src="//cdn.datatables.net/1.10.4/js/jquery.dataTables.min.js"></script>
 @stop
@@ -19,7 +18,7 @@ $newspaperID = $newspaperID->wrappedObject;
 <!-- breadcrumbs -->
 @section('breadcrumbs')
 <ol class="breadcrumb">
-    <li><a href="{{Route('home')}}"><i class="fa fa-dashboard"></i> Home</a></li>
+    <li><a href="{{ url('p-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> Home</a></li>
     <li class="active">Newspaperpage</li>
     <li class="active">List</li>
 </ol>
@@ -93,8 +92,8 @@ $newspaperID = $newspaperID->wrappedObject;
                     </samp>
                     </td>
                     <td>
-                        <a href="{{action('NewspaperpageController@edit',$Page->id)}}" class="btn btn-warning btn-flat">Edit</a>&nbsp;&nbsp;
-                        <a href="{{action('NewspaperpageController@delete',$Page->id)}}" class="btn btn-danger btn-flat">Delete</a></td>
+                        <a href="{{action('core\NewspaperpageController@edit',$Page->id)}}" class="btn btn-warning btn-flat">Edit</a>&nbsp;&nbsp;
+                        <a href="{{action('core\NewspaperpageController@delete',$Page->id)}}" class="btn btn-danger btn-flat">Delete</a></td>
                     </tr>
                 <?php } ?>
                 @endforeach
@@ -126,9 +125,9 @@ $(function() {
 </div><!-- /.box -->
 @section('FooterInclude')
 <!-- DATA TABES SCRIPT -->
-{{ HTML::script('ep-content/themes/ep-admin/default1/admin/js/plugins/datatables/jquery.dataTables.js'); }}
-{{ HTML::script('ep-content/themes/ep-admin/default1/admin/js/plugins/datatables/dataTables.bootstrap.js'); }}
+{{ Html::script('ep-content/themes/ep-admin/default1/admin/js/plugins/datatables/jquery.dataTables.js') }}
+{{ Html::script('ep-content/themes/ep-admin/default1/admin/js/plugins/datatables/dataTables.bootstrap.js') }}
 
 @stop
-@stop
+
 <!-- /content -->

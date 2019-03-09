@@ -33,7 +33,7 @@
 
             <!-- email -->
             <div class="form-group">
-                <input type="text" name="email" class="form-control" placeholder="Email ID"{{ (Input::old('email')) ? ' value="' . e(Input::old('email')) . '"' : '' }}>
+                <input type="text" name="email" class="form-control" placeholder="Email ID">
                 @if($errors->has('email'))
                 {{$errors->first('email')}}
                 @endif

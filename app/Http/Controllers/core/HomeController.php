@@ -1,5 +1,6 @@
 <?php
-
+namespace App\Http\Controllers\core;
+use  App\Http\Controllers\core\BaseController;
 /**
  * Class: HometController
  * This is just a home controller

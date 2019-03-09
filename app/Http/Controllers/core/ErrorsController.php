@@ -1,5 +1,8 @@
 <?php
 
+namespace App\Http\Controllers\core;
+use App\Http\Controllers\core\BaseController;
+
 /**
  * Class: ErrorsController
  * Class to perform various Error operation
@@ -17,9 +20,9 @@ class ErrorsController extends BaseController {
      */
     public function badrequest() {
         try {
-            return View::make('themes/ep-admin/default1/errors/400');
+            return view('themes/ep-admin/default1/errors/400');
         } catch (Exception $e) {
-            return View::make('themes/ep-admin/default1/errors/400');
+            return view('themes/ep-admin/default1/errors/400');
         }
     }
 
@@ -30,9 +33,9 @@ class ErrorsController extends BaseController {
      */
     public function unauthorised() {
         try {
-            return View::make('themes/ep-admin/default1/errors/401');
+            return view('themes/ep-admin/default1/errors/401');
         } catch (Exception $e) {
-            return View::make('themes/ep-admin/default1/errors/401');
+            return view('themes/ep-admin/default1/errors/401');
         }
     }
 
@@ -43,9 +46,9 @@ class ErrorsController extends BaseController {
      */
     public function forbidden() {
         try {
-            return View::make('themes/ep-admin/default1/errors/403');
+            return view('themes/ep-admin/default1/errors/403');
         } catch (Exception $e) {
-            return View::make('themes/ep-admin/default1/errors/403');
+            return view('themes/ep-admin/default1/errors/403');
         }
     }
 
@@ -56,9 +59,9 @@ class ErrorsController extends BaseController {
      */
     public function notfound() {
         try {
-            return View::make('themes/ep-admin/default1/errors/404');
+            return view('themes/ep-admin/default1/errors/404');
         } catch (Exception $e) {
-            return View::make('themes/ep-admin/default1/errors/404');
+            return view('themes/ep-admin/default1/errors/404');
         }
     }
 
@@ -69,9 +72,9 @@ class ErrorsController extends BaseController {
      */
     public function servererror() {
         try {
-            return View::make('themes/ep-admin/default1/errors/500');
+            return view('themes/ep-admin/default1/errors/500');
         } catch (Exception $e) {
-            return View::make('themes/ep-admin/default1/errors/500');
+            return view('themes/ep-admin/default1/errors/500');
         }
     }
 

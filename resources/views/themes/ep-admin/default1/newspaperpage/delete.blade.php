@@ -9,7 +9,7 @@
 <!-- breadcrumbs -->
 @section('breadcrumbs')
 <ol class="breadcrumb">
-    <li><a href="{{Route('home')}}"><i class="fa fa-dashboard"></i> Home</a></li>
+    <li><a href="{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> Home</a></li>
     <li class="active">Newspaperpage</li>
     <li class="active">Delete</li>
 </ol>
@@ -31,7 +31,7 @@
     <div class="form-group">
         <p><br>
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{ Form::submit('Delete Newspaperpage', ['class' => 'btn btn-primary']) }}&nbsp;&nbsp;&nbsp;
-            <a href="/epaperlaravel/public/ep-admin/newspaperpage/list/{{$Page->newspaper_id}}" class="btn btn-danger btn-flat"> No </a><br><p><br>
+            <a href="{{ url('ep-admin/newspaperpage/list/'.$Page->newspaper_id) }}" class="btn btn-danger btn-flat"> No </a><br><p><br>
     </div>
     {{ Form::close() }} 
     <!-- /form -->

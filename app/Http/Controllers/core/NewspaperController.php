@@ -4,6 +4,10 @@ namespace App\Http\Controllers\core;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use App\Http\Controllers\core\BaseController;
 use App\models\NewsPaper;
+use App\models\Option;
+use Illuminate\Support\Facades\Input;
+use Illuminate\Support\Facades\Validator;
+use Redirect;
 
 /**
  * Class: NewspaperController
@@ -40,14 +44,28 @@ class NewspaperController extends BaseController {
      * @return View
      */
     public function listAjax() {
-        return Datatable::collection(NewsPaper::all(array('id', 'date', 'no_of_pages')))
-                        ->showColumns('id', 'date', 'no_of_pages')
-                        ->addColumn('Add', function($model) {
-                            return '<a href=../newspaperpage/add/' . $model->id . ' class="btn btn-success btn-flat">Add Page</a>&nbsp;<a href=../newspaper/edit/' . $model->id . ' class="btn btn-warning btn-flat">Edit</a>&nbsp;<a href=../newspaper/delete/' . $model->id . ' class="btn btn-danger btn-flat">Delete</a>&nbsp;<a href=../newspaperpage/list/' . $model->id . ' class="btn btn-info btn-flat">Manage</a>';
-                        })
-                        ->searchColumns('date')
-                        ->orderColumns('date', 'id')
-                        ->make();
+
+            return \DataTables::Collection(NewsPaper::all(array('id', 'date', 'no_of_pages')))
+        
+                    ->addColumn('id', function($model) {
+                        return '<span>'. $model->id .'</span>';   
+                    })
+                    ->addColumn('date', function($model){
+                        return '<span>'. $model->date  .'</span>';
+                    })
+                    ->addColumn('no_of_pages', function($model) {
+                        return '<span>' . $model->no_of_pages . '</span>';                
+                    })
+                    ->addColumn('action', function($model) {
+                                
+                        $add    ='<a href=../newspaperpage/add/' . $model->id . ' class="btn btn-success btn-flat">Add Page</a>&nbsp;';
+                        $edit   ='<a href=../newspaper/edit/' . $model->id . ' class="btn btn-warning btn-flat">Edit</a>&nbsp;';
+                        $delete = '<a href=../newspaper/delete/' . $model->id . ' class="btn btn-danger btn-flat">Delete</a>&nbsp;';
+                        $manage = '<a href=../newspaperpage/list/' . $model->id . ' class="btn btn-info btn-flat">Manage</a>&nbsp;';
+                        return $add.$edit.$delete.$manage;
+                    })
+                    ->rawColumns(['id', 'date', 'no_of_pages', 'action'])
+                    ->make();
     }
 
     /**
@@ -58,9 +76,9 @@ class NewspaperController extends BaseController {
     public function add() {
         $options = Option::all();
         try {
-            return View::make('themes/ep-admin/default1/newspaper/add', compact('options'), compact('date'));
+            return view('themes/ep-admin/default1/newspaper/add', compact('options','date'));
         } catch (Exception $e) {
-            return View::make('themes/ep-admin/default1/newspaper/add', compact('options'));
+            return view('themes/ep-admin/default1/newspaper/add', compact('options'));
         }
     }
 
@@ -124,9 +142,9 @@ class NewspaperController extends BaseController {
     public function edit(NewsPaper $newspaperID) {
         $options = Option::all();
         try {
-            return View::make('themes/ep-admin/default1/newspaper/edit', compact('newspaperID'), compact('options'));
+            return view('themes/ep-admin/default1/newspaper/edit', compact('newspaperID', 'options'));
         } catch (Exception $e) {
-            return View::make('themes/ep-admin/default1/newspaper/edit', compact('newspaperID'));
+            return view('themes/ep-admin/default1/newspaper/edit', compact('newspaperID'));
         }
     }
 
@@ -183,9 +201,9 @@ class NewspaperController extends BaseController {
      */
     public function delete(NewsPaper $newspaperID) {
         try {
-            return View::make('themes/ep-admin/default1/newspaper/delete', compact('newspaperID'));
+            return view('themes/ep-admin/default1/newspaper/delete', compact('newspaperID'));
         } catch (Exception $e) {
-            return View::make('themes/ep-admin/default1/newspaper/delete', compact('newspaperID'));
+            return view('themes/ep-admin/default1/newspaper/delete', compact('newspaperID'));
         }
     }
 

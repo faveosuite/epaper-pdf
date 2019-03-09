@@ -1,5 +1,12 @@
 <?php
 
+namespace App\Http\Controllers\core;
+use App\Http\Controllers\core\BaseController;
+use App\models\Option;
+use Auth;
+use Illuminate\Support\Facades\Redirect;
+use App\Http\Controllers\core\BaseController as  NewBaseController ;
+
 /**
  * Class: SettingsController
  * Class to perform various authentication operation
@@ -8,7 +15,7 @@
  * @subpackage Controller
  * @author     Ladybird <info@ladybirdweb.com>
  */
-class SettingController extends BaseController {
+class SettingController extends NewBaseController {
 
     /**
      * get generalEdit
@@ -18,15 +25,15 @@ class SettingController extends BaseController {
     public function generalEdit() {
 
         $options = Option::all();
-        if (Auth::check()) {
-            if (Auth::user()->authority == "admin") {
+        //if (Auth::check()) {
+            // if (Auth::user()->authority == "admin") {
                 try {
-                    return View::make('themes/ep-admin/default1/settings/general', compact('options'));
+                    return view('themes/ep-admin/default1/settings/general', compact('options'));
                 } catch (Exception $e) {
                     return Redirect::route('401');
                 }
-            }
-        }
+            // }
+        //}
         return Redirect::route('401');
     }
 
