@@ -8,6 +8,8 @@ use App\models\Option;
 use Illuminate\Support\Facades\Input;
 use Illuminate\Support\Facades\Validator;
 use Redirect;
+use Illuminate\Http\Request;
+use Carbon\Carbon;
 
 /**
  * Class: NewspaperController
@@ -87,52 +89,24 @@ class NewspaperController extends BaseController {
      *
      * @return View
      */
-    public function saveAdd() {
-        // date format from database
-        $results = DB::table('options')->where('option_name', '=', 'date_format')->first();
-        $date = $results->option_value;
-        // datetime format from database
-        $results = DB::table('options')->where('option_name', '=', 'date_time_format')->first();
-        $datetime = $results->option_value;
-        // checking from validation
-        $data = Input::all();
-        $rules = array(
-            'NewspaperDate' => array('required', 'date_format:"' . $date . '"'),
-            //'NewspaperDate' => 'required|date_format:"'.$date.'"',
-            'PublishDate' => array('required', 'date_format:"' . $datetime . '"'),
-            'NoOfPages' => 'required|integer|min:1'
-        );
-        $validator = Validator::make($data, $rules);
-        // if validation fails
-        if ($validator->fails()) {
-            try {
-                return Redirect::route('newspaperadd')->with('fails', 'Unable to Add')->withErrors($validator);
-            } catch (Exception $e) {
-                return Redirect::route('400');
-            }
-        }
-        //  if validation succeed
-        else {
+    public function saveAdd(Request $request) {
+        //dd($request->all());
+            
             try {
                 $newspaper = new NewsPaper;
-                $newspaper->date = $this->change2ymd(Input::get('NewspaperDate'));
-                $newspaper->publishing_time = $this->change2utc($this->change2ymdhm(Input::get('PublishDate')));
-                $newspaper->no_of_pages = Input::get('NoOfPages');
-                $newspaper->status = Input::get('Status');
-
-                $date = NewsPaper::where('date', '=', $newspaper->date)->first(); //check if date is exits in to database
-                if (!$date) {
-                    $newspaper->save();
-                    return Redirect::route('newspaperadd')->with('success', 'Newspaper Added Successfully');
-                } else {
-                    return Redirect::route('newspaperadd')->with('fails', 'Date already exits');
-                }
-                // return Redirect::route('newspaperadd')->with('success','Added Successfully');
+                $date =  date("Y-m-d", strtotime($request->NewspaperDate));
+                $publishedDate = date("Y-m-d", strtotime($request->PublishDate));
+                $newspaper->date = $date;
+                $newspaper->publishing_time = $publishedDate;
+                $newspaper->no_of_pages = $request->NoOfPages;
+                $newspaper->status = $request->Status;
+                $newspaper->save();
+           
+                return Redirect::route('newspaperadd')->with('success','Added Successfully');
             } catch (Exception $e) {
                 return Redirect::route('newspaperadd')->with('fails', 'Please Enter a valid Date');
             }
         }
-    }
 
     /**
      * get edit
