@@ -7,6 +7,8 @@ use App\models\NewsPaperPage;
 use Illuminate\Support\Facades\Input;
 use Illuminate\Support\Facades\Validator;
 use Redirect;
+use Illuminate\Http\Request;
+use File;
 
 /**
  * Class: NewspaperpageController
@@ -36,45 +38,35 @@ class NewspaperpageController extends BaseController {
      *
      * @return View
      */
-    public function upload() {
-        $validator = Validator::make(Input::all(), [
-                    'file' => 'required|mimes:pdf', //to check the uploadedfile is in pdf or not
-                    'hid_Date' => 'required'   //get date to make the directory for the file to be uploaded
-        ]);
-        if ($validator->fails()) {
-            try {
-                return Redirect::route('newspaperpageadd', Input::get('newspaper_id'))->withErrors($validator)->with('fails', 'Check the required fields');
-            } catch (Exception $e) {
-                return Redirect::route('newspaperpageadd', Input::get('newspaper_id'))->withErrors($validator)->with('fails', 'Check the required fields');
-            }
-        } else {
+    public function upload(Request $request) {
+            //dd($request->all());
+            $request->validate([
+                  'file' => 'required|mimes:pdf',
+                  'hid_Date' => 'required',
+                ]);
+
             $des_folder = explode('-', $_REQUEST['hid_Date']);  //date is separated in the following order
             $year = $des_folder[0] . "/";        //year is named as the folder created
             $month = $des_folder[1] . "/";        //similarly month
             $day = $des_folder[2] . "/";        //& day
-            $upload_path = '../../../../public/ep-content/uploads/';      //Upload path is stored in a variable
-
-            if (is_dir("$upload_path" . $year))      //checking the directory for the uploaded path
-                mkdir(__DIR__ . "$upload_path" . $year);    //if not create path
-
-            if (is_dir("$upload_path" . $year . $month))
-                mkdir(__DIR__ . "$upload_path" . $year . $month);
-
-            if (is_dir("$upload_path" . $year . $month . $day))
-                mkdir(__DIR__ . "$upload_path" . $year . $month . $day);   //untill the last folder of the day
-
-
-
-
-                
-//moving the uploaded pdf file in the uploads/year/month/day directory    
-            $suc = Input::file('file')->move(__DIR__ . '../../../../public/ep-content/uploads/' . $year . $month . $day, Input::file('file')->getClientOriginalName());
+            $upload_path = public_path().'/ep-content/uploads/';      //Upload path is stored in a variable
+            
+            if($year && $month && $day) {
+               File::makeDirectory($upload_path. $year . $month . $day, $mode = 0755, true, true);
+            }
+                                                       
+            $file = $request->file('file');   //moving the uploaded pdf file in the uploads/year/month/day directory  
+            $uploadFolder = $upload_path. $year . $month . $day;
+            if($uploadFolder){
+               $file->move($uploadFolder, $file->getClientOriginalName());
+            } 
+            
             try {
                 $page = new NewsPaperPage;
-                $page->newspaper_id = Input::get('newspaper_id');
-                $page->page_no = Input::get('page_no');
-                $page->file_name = Input::file('file')->getClientOriginalName();
-                $page->status = Input::get('Status');
+                $page->newspaper_id = $request->newspaper_id;
+                $page->page_no =  $request->page_no;
+                $page->file_name = $request->file('file')->getClientOriginalName();
+                $page->status = $request->status;
                 $page->save();
 
                 return Redirect::route('newspaperpageadd', Input::get('newspaper_id'))->with('success', 'Page Uploaded Successfully');
@@ -82,7 +74,6 @@ class NewspaperpageController extends BaseController {
                 return Redirect::route('400');
             }
         }
-    }
 
     /**
      * get edit

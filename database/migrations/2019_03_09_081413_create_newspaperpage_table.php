@@ -18,7 +18,7 @@ class CreateNewspaperpageTable extends Migration
             $table->integer('page_no');
             $table->integer('newspaper_id')->unsigned();
             $table->foreign('newspaper_id')->references('id')->on('newspaper');
-            $table->datetime('file_name');
+            $table->string('file_name');
             $table->boolean('status');
             $table->timestamps();
         });

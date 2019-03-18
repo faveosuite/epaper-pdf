@@ -1,6 +1,6 @@
 <?php
-$date = $newspaperID->newspaper_date;           //Read from presenter
-$publish_date = $newspaperID->publishing_time; //Read from presenter
+$date = $newspaperID->date;          
+$publish_date = date("Y-m-d", strtotime($newspaperID->publishing_time));
 ?>
 
 @extends('themes.ep-admin.default1.layouts.admin')
@@ -34,32 +34,6 @@ $publish_date = $newspaperID->publishing_time; //Read from presenter
     {{ Form::open(['url'=> 'ep-admin/newspaper/edit']) }}
     <!-- body -->
     <div class="box-body">
-        <?php
-        foreach ($options as $op) {       //option table read from model
-            if ($op->option_name == "date_format") {   //to read the value of the dateformat
-                $dateformat = $op->option_value;
-            }
-            if ($op->option_name == "date_time_format") {   //to read the value of the datetimeformat
-                $datetimeformat = $op->option_value;
-            }
-        }
-        if ($dateformat == 'd/m/Y') {                //  to check which date format is used
-            $dateformat1 = 'dd/mm/yyyy';          //format for placeholder
-        } elseif ($dateformat == 'm/d/Y') {            //  to check which date format is used
-            $dateformat1 = 'mm/dd/yyyy';          //format for placeholder
-        } elseif ($dateformat == 'Y/m/d') {           //  to check which  date format is used
-            $dateformat1 = 'yyyy/mm/dd';          //format for placeholder
-        }
-
-
-        if ($datetimeformat == 'd/m/Y H:i') {          //  to check which datetime format is used
-            $datetimeformat1 = 'd/m/y h:m';        //format for placeholder
-        } elseif ($datetimeformat == 'm/d/Y H:i') {        //  to check which datetime format is used
-            $datetimeformat1 = 'm/d/y h:m';            //format for placeholder
-        } elseif ($datetimeformat == 'Y/m/d H:i') {        //  to check which datetime format is used
-            $datetimeformat1 = 'y/m/d h:m';            //format for placeholder
-        }
-        ?>
         <!-- to check success or fails message from response from controller -->
         <!-- success -->
         @if(Session::has('success'))
@@ -93,11 +67,11 @@ $publish_date = $newspaperID->publishing_time; //Read from presenter
                 <div class="input-group-addon">
                     <i class="fa fa-calendar"></i>
                 </div>                   
-                <input type="text" class="form-control pull-right" id="NewspaperDate" name="NewspaperDate" value="{{$date}}" required/>
+                <input type="date" class="form-control pull-right" id="date" name="date" value="{{$date}}" required/>
             </div>
             <!-- check for error in sessions -->
-            @if($errors->has('NewspaperDate'))
-            <div class="text-red">{{$errors->first('NewspaperDate')}}</div>
+            @if($errors->has('date'))
+            <div class="text-red">{{$errors->first('date')}}</div>
             @endif
         </div>
         <!-- number of pages -->
@@ -107,11 +81,11 @@ $publish_date = $newspaperID->publishing_time; //Read from presenter
                 <div class="input-group-addon">
                     <i class="fa fa-file-o"></i>
                 </div>       
-                <input type="text" class="form-control pull-right" id="NoOfPages" name="NoOfPages" value="{{$newspaperID->no_of_pages}}" required/>
+                <input type="number" class="form-control pull-right" id="no_of_pages" name="no_of_pages" value="{{$newspaperID->no_of_pages}}" required/>
             </div><!-- /.input group -->
             <!-- check for error in sessions -->
-            @if($errors->has('NoOfPages'))
-            <div class="text-red">{{$errors->first('NoOfPages')}}</div>
+            @if($errors->has('no_of_pages'))
+            <div class="text-red">{{$errors->first('no_of_pages')}}</div>
             @endif
         </div>
         <!-- publish date -->
@@ -121,17 +95,17 @@ $publish_date = $newspaperID->publishing_time; //Read from presenter
                 <div class="input-group-addon">
                     <i class="fa fa-clock-o"></i>
                 </div>
-                <input type="text" class="form-control pull-right" id="PublishDate" name="PublishDate" value="{{$publish_date}}"required/>
+                <input type="date" class="form-control pull-right" id="publishing_time" name="publishing_time" value="{{$publish_date}}"required/>
             </div><!-- /.input group -->
             <!-- check for error in sessions -->
-            @if($errors->has('PublishDate'))
-            <div class="text-red">{{$errors->first('PublishDate')}}</div>
+            @if($errors->has('publishing_time'))
+            <div class="text-red">{{$errors->first('publishing_time')}}</div>
             @endif
         </div>
         <!-- checkbox -->
         <div class="checkbox">
             <label for="exampleInputFile">Status</label>
-            {{ Form::select('Status', array('1' => 'Active', '0' => 'Inactive'), $newspaperID->status,array('class' => 'form-control')) }}        
+            {{ Form::select('status', array('1' => 'Active', '0' => 'Inactive'), $newspaperID->status,array('class' => 'form-control')) }}        
         </div>
     </div><!-- /.box-body -->
     <!-- footer -->
@@ -143,14 +117,6 @@ $publish_date = $newspaperID->publishing_time; //Read from presenter
 </div><!-- /.box -->
 
 @section('FooterInclude')
-<script type="text/javascript">
-// place holders for NewspaperDate & PublishDate input fields
-    $(document).ready(function() {
-        $("#NewspaperDate").inputmask("{{$dateformat1}}", {"placeholder": "*"});
-    });
-    $(document).ready(function() {
-        $("#PublishDate").inputmask("{{$datetimeformat1}}", {"placeholder": "*"});
-    });
-</script>
+
 @stop
 @stop

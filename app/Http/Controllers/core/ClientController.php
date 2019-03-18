@@ -6,6 +6,9 @@ use DateTime;
 use App\models\NewsPaper;
 use App\models\NewsPaperPage;
 Use DB;
+use Illuminate\Http\Request;
+use Carbon\Carbon;
+use Redirect;
 /*
  * Class: ClientController
  * Class to perform various authentication operation
@@ -58,10 +61,12 @@ class ClientController extends BaseController {
         //var_dump($newspaperPageCount);
         //return View::make('themes/ep-client/default1/view', compact($newspaperPages));
         //Read website URL structure
-        $results = DB::table('options')->where('option_name', '=', 'siteurl')->first();
-        if($results){
-        $siteurl = $results->option_value;
-        }
+        
+        // $results = DB::table('options')->where('option_name', '=', 'siteurl')->first();
+        // if($results){
+        // $siteurl = $results->option_value;
+        // }
+         $siteurl = public_path();
         try{
         return view('themes/ep-client/default1/view',compact('newspaperPages','dateFormat','newspaperPages1','siteurl','d1'));
 
@@ -106,7 +111,7 @@ class ClientController extends BaseController {
         //Create date from url
         $date1 = $year . "-" . $month . "-" . $date;
         //Get Current UTC time
-        $nowUtc = new DateTime('now', new DateTimeZone('UTC'));
+        $nowUtc = Carbon::now('UTC');
         //Check pdateif the date/Newspaper passed has crossed the publish time
         $newspaperDate = NewsPaper::where('publishing_time', '<=', $nowUtc)->where('status', '=', 1)->where('date', '=', $date1)->first();
 
@@ -122,12 +127,11 @@ class ClientController extends BaseController {
 
         //Read website URL structure
         $results = DB::table('options')->where('option_name', '=', 'siteurl')->first();
-        $siteurl = $results->option_value;
-
-
-//Create View
+        // $siteurl = $results->option_value;
+        $siteurl = public_path();
+        //Create View
         try{
-        return View::make('themes/ep-client/default1/view')->with('newspaperPages', $newspaperPages)->with('d1', $d1)->with('dateFormat', $dateFormat)->with('newspaperPages1', $newspaperPages1)->with('siteurl', $siteurl);
+        return view('themes/ep-client/default1/view',compact('newspaperPages','d1','dateFormat','newspaperPages1','siteurl'));
     
     }catch (Exception $e) {
         return Redirect::Route('404');
@@ -153,57 +157,41 @@ class ClientController extends BaseController {
      *
      * @return View
      */
-    public function search() {
+    public function search(Request $request) {
+        try{
+                $request->validate([
+                    'date' => 'required',
+                ]);
+                      //Convert date timezone to UTC
+                     //Check if this date record exist and publish time is passed
+                     //Retrive the records for the date
+                    //Convert the date to MySql format     
+                $date = $request->date;
+                //Get now time based on UTC
+                $nowUtc = Carbon::now('UTC');
+                //Check if the date/Newspaper passed has crossed the publish time
+                $newspaperDate = NewsPaper::where('publishing_time', '<=', $nowUtc)->where('status', '=', 1)->where('date', '=', $date)->first();
 
-        $data = Input::all();
-        $rules = array(
-            'datepicker' => 'required',
-        );
+            if($newspaperDate){
+              
+                $d1 = new DateTime($newspaperDate->date);
+                $dateFormat = $d1->format('Y/m/d');
 
-        //Convert date timezone to UTC
-        //Check if this date record exist and publish time is passed
-        //Retrive the records for the date
-        $validator = Validator::make($data, $rules);
-        if ($validator->passes()) {
-            //Convert the date to MySql format        
-            $datepicker1 = $this->change2ymd(Input::get('datepicker'));
+                $newspaperID = NewsPaper::where('date', '=', $d1)->select('id')->first();
 
-            //Get now time based on UTC
-            $nowUtc = new DateTime('now', new DateTimeZone('UTC'));
-
-            //Check if the date/Newspaper passed has crossed the publish time
-            $newspaperDate = NewsPaper::where('publishing_time', '<=', $nowUtc)->where('status', '=', 1)->where('date', '=', $datepicker1)->first();
-//var_dump($newspaperDate);
-            try{   
-            $newspaper = NewsPaper::find($newspaperDate->id);
-            } catch (Exception $e) {
-                    return Redirect::Route('notfound');
-                }
-
-            $d1 = new DateTime($newspaperDate->date);
-            $dateFormat = $d1->format('Y/m/d');
-            $newspaperID = NewsPaper::where('date', '=', $d1)
-                    ->select('id')
-                    ->first();
-
-            //Get the page selected
-            $newspaperPages = NewsPaperPage::where('newspaper_id', '=', $newspaperID->id)->orderBy('page_no', 'asc')->first();
-            //Get all the page no of this date
-            $newspaperPages1 = NewsPaperPage::where('newspaper_id', '=', $newspaperDate->id)->orderBy('page_no', 'asc')->get();
-//Read website URL structure
-            $results = DB::table('options')->where('option_name', '=', 'siteurl')->first();
-            $siteurl = $results->option_value;
-
-
-//Create View
-            try {
-                return View::make('themes/ep-client/default1/view')->with('d1', $d1)->with('dateFormat', $dateFormat)->with('newspaperPages', $newspaperPages)->with('newspaperPages1', $newspaperPages1)->with('siteurl', $siteurl);
-            } catch (Exception $e) {
-     
-            return Redirect::Route('notfound');
+                //Get the page selected
+                $newspaperPages = NewsPaperPage::where('newspaper_id', '=', $newspaperID->id)->orderBy('page_no', 'asc')->first();
+                //Get all the page no of this date
+                $newspaperPages1 = NewsPaperPage::where('newspaper_id', '=', $newspaperDate->id)->orderBy('page_no', 'asc')->get();
+                $siteurl = public_path();
+               return view('themes/ep-client/default1/view', compact('d1','newspaperPages', 'newspaperPages1','dateFormat','siteurl'));
+            }else{
+               return redirect()->back()->with('fails','Not Found');
             }
-            
-        }
+
+        }catch(Exception $e){
+            dd('here');
+        }               
     }
 
 

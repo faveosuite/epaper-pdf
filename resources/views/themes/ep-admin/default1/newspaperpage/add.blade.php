@@ -82,7 +82,7 @@ $publish_date = $newspaperID->publishing_time;
             <!-- status -->
             <div class="checkbox">
                 <label for="exampleInputFile">Status</label>
-                {{ Form::select('Status', array('1' => 'Active', '0' => 'Inactive'), $newspaperID->status,array('class' => 'form-control') ) }}
+                {{ Form::select('status', array('1' => 'Active', '0' => 'Inactive'), $newspaperID->status,array('class' => 'form-control') ) }}
             </div> 
         </div>
         <br>

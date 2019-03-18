@@ -4,14 +4,18 @@
     date_format($d1, 'l jS F Y')
     }}
 </span>
+<span>
+    <a href="{{ url('/') }}" class="btn btn-primary btn-xs">Home</a></h2>
+</span>
+
 
 @stop
 @section('search')
 <b>Search By Date</b>
 {!! Form::open(['url'=> '/search']) !!}
-<input type="text"   id="datepicker" name="datepicker" >&nbsp;
-<input type="submit" value="Search">
-{!! Form::close() !!}
+<input type="date"   id="date" name="date" required>&nbsp;
+<input type="submit" value="Search"  class="btn btn-primary btn-xs">
+{!! Form::close() !!}<h2>
 @stop
 @section('content')
 @if($newspaperPages)
@@ -24,7 +28,7 @@
         <ul class="pagination pagination-lg">
             @if($newspaperPages1)
             @foreach($newspaperPages1 as $newspaperPages2)
-            <li><a href="{{$siteurl}}/{{$dateFormat}}/{{$newspaperPages2->page_no}}">{{$newspaperPages2->page_no}}</a></li>
+            <li><a href="{{  URL::to('/')}}/{{$dateFormat}}/{{$newspaperPages2->page_no}}">{{$newspaperPages2->page_no}}</a></li>
             @endforeach
             @endif
         </ul>
@@ -36,7 +40,7 @@
 <script type="text/javascript">
     $(function() {
         // $('#NewspaperDate').daterangepicker();
-        $("#datepicker").inputmask("dd/mm/yyyy", {"placeholder": "dd/mm/yyyy"});
+        $("#date").inputmask("dd/mm/yyyy", {"placeholder": "dd/mm/yyyy"});
         //$("#PublishDate").inputmask("datetime");
 
         //Money Euro

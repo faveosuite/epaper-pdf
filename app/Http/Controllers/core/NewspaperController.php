@@ -91,8 +91,13 @@ class NewspaperController extends BaseController {
      */
     public function saveAdd(Request $request) {
         //dd($request->all());
-            
             try {
+                $request->validate([
+                  'NewspaperDate' => 'required',
+                  'NoOfPages' => 'required',
+                  'PublishDate'=>'required',
+                  'Status' => 'required'
+                ]);
                 $newspaper = new NewsPaper;
                 $date =  date("Y-m-d", strtotime($request->NewspaperDate));
                 $publishedDate = date("Y-m-d", strtotime($request->PublishDate));
@@ -101,10 +106,10 @@ class NewspaperController extends BaseController {
                 $newspaper->no_of_pages = $request->NoOfPages;
                 $newspaper->status = $request->Status;
                 $newspaper->save();
-           
-                return Redirect::route('newspaperadd')->with('success','Added Successfully');
+                //return Redirect::route('newspaperadd')->with('success','Added Successfully');
+                return redirect()->back()->with('success','Added Successfully');
             } catch (Exception $e) {
-                return Redirect::route('newspaperadd')->with('fails', 'Please Enter a valid Date');
+                return redirect()->back()->with('fails', $e->getMessage());
             }
         }
 
@@ -114,9 +119,9 @@ class NewspaperController extends BaseController {
      * @return View
      */
     public function edit(NewsPaper $newspaperID) {
-        $options = Option::all();
+        
         try {
-            return view('themes/ep-admin/default1/newspaper/edit', compact('newspaperID', 'options'));
+            return view('themes/ep-admin/default1/newspaper/edit', compact('newspaperID'));
         } catch (Exception $e) {
             return view('themes/ep-admin/default1/newspaper/edit', compact('newspaperID'));
         }
@@ -127,45 +132,26 @@ class NewspaperController extends BaseController {
      *
      * @return View
      */
-    public function doEdit() {
-        // get date format from  database
-        $results = DB::table('options')->where('option_name', '=', 'date_format')->first();
-        $date = $results->option_value;
-        // get datetime fromat from dataabase
-        $results = DB::table('options')->where('option_name', '=', 'date_time_format')->first();
-        $datetime = $results->option_value;
-        // checking for validation
-        $data = Input::all();
-        $rules = array(
-            'NewspaperID' => 'required',
-            'NewspaperDate' => array('required', 'date_format:"' . $date . '"'),
-            'NoOfPages' => 'required|integer|between:1,100',
-            'PublishDate' => array('required', 'date_format:"' . $datetime . '"'),
-            'Status' => 'required|min:0|max:1'
-        );
-        // if validation fails
-        $validator = Validator::make($data, $rules);
-        if ($validator->fails()) {
+    public function doEdit(Request $request) {
+        //dd($request->all());
             try {
-                return Redirect::route('newspaperedit', Input::get('NewspaperID'))->withErrors($validator)->with('fails', ' Please Check the fields');
-            } catch (Exception $e) {
-                return Redirect::route('newspaperedit', Input::get('NewspaperID'))->withErrors($validator)->with('fails', ' Please Check the fields');
-            }
-        }
-        // if validation succeed
-        else {
-            try {
-                $newspaper = NewsPaper::find(Input::get('NewspaperID'));
-                $newspaper->date = $this->change3ymd(Input::get('NewspaperDate'));
-                $newspaper->publishing_time = $this->change2utc($this->change2ymdhm(Input::get('PublishDate')));
-                $newspaper->no_of_pages = Input::get('NoOfPages');
-                $newspaper->status = Input::get('Status');
-                $newspaper->save();
+                $request->validate([
+                  'date' => 'required',
+                  'no_of_pages' => 'required',
+                  'publishing_time'=>'required',
+                  'status' => 'required'
+                ]);
+                $NewspaperID = $request->NewspaperID;
+                $newspaper = NewsPaper::find($NewspaperID);
+                $newspaper->fill($request->except('date','publishing_time'))->save();
+                $date =  date("Y-m-d", strtotime($request->date));
+                $publishedDate = date("Y-m-d", strtotime($request->publishing_time));
+                NewsPaper::where('id', $NewspaperID)->Update([ 'date'=> $date, 'publishing_time' => $publishedDate ]);
+                
                 return Redirect::route('newspaperedit', Input::get('NewspaperID'))->with('success', 'Updated Successfully');
             } catch (Exception $e) {
                 return Redirect::route('newspaperedit', Input::get('NewspaperID'))->with('fails', 'Invalid Date fields');
             }
-        }
     }
 
     /**
