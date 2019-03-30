@@ -20,6 +20,8 @@
         <!-- daterange picker -->
         {{ Html::style('ep-content/themes/ep-admin/default1/css/timepicker/bootstrap-timepicker.min.css') }}
         <!DOCTYPE html>
+        <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
+
     <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
     <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
     <!--[if lt IE 9]>
@@ -187,6 +189,8 @@
     {{ HTML::script('ep-content/themes/ep-admin/default1/js/plugins/timepicker/bootstrap-timepicker.min.js') }}
     <!-- AdminLTE for demo purposes -->
     {{ HTML::script('ep-content/themes/ep-admin/default1/admin/js/AdminLTE/demo.js') }}
+
+    {{ HTML::script('ep-content/themes/ep-admin/default1/js/plugins/chunk/resumable.js') }}
 
     @yield('FooterInclude')
 </body>

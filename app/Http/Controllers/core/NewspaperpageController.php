@@ -9,6 +9,11 @@ use Illuminate\Support\Facades\Validator;
 use Redirect;
 use Illuminate\Http\Request;
 use File;
+use Pion\Laravel\ChunkUpload\Receiver\FileReceiver;
+use Pion\Laravel\ChunkUpload\Handler\HandlerFactory;
+use Illuminate\Http\UploadedFile;
+use Exception;
+use App\Http\Requests\NewsPaperPage\UpdateNewsPaperPageRequest;
 
 /**
  * Class: NewspaperpageController
@@ -20,247 +25,201 @@ use File;
  */
 class NewspaperpageController extends BaseController {
 
-    /**
-     * get add
-     *
-     * @return View
-     */
-    public function add(NewsPaper $newspaperID) {
-        try {
-            return view('themes/ep-admin/default1/newspaperpage/add', compact('newspaperID'));
-        } catch (Exception $e) {
-            return view('themes/ep-admin/default1/newspaperpage/add', compact('newspaperID'));
-        }
-    }
-
-    /**
-     * post add
-     *
-     * @return View
-     */
-    public function upload(Request $request) {
-            //dd($request->all());
-            $request->validate([
-                  'file' => 'required|mimes:pdf',
-                  'hid_Date' => 'required',
-                ]);
-
-            $des_folder = explode('-', $_REQUEST['hid_Date']);  //date is separated in the following order
-            $year = $des_folder[0] . "/";        //year is named as the folder created
-            $month = $des_folder[1] . "/";        //similarly month
-            $day = $des_folder[2] . "/";        //& day
-            $upload_path = public_path().'/ep-content/uploads/';      //Upload path is stored in a variable
-            
-            if($year && $month && $day) {
-               File::makeDirectory($upload_path. $year . $month . $day, $mode = 0755, true, true);
-            }
-                                                       
-            $file = $request->file('file');   //moving the uploaded pdf file in the uploads/year/month/day directory  
-            $uploadFolder = $upload_path. $year . $month . $day;
-            if($uploadFolder){
-               $file->move($uploadFolder, $file->getClientOriginalName());
-            } 
-            
+        /**
+         * get add
+         *
+         * @return View
+         */
+        public function add(NewsPaper $newspaperID) {
             try {
-                $page = new NewsPaperPage;
-                $page->newspaper_id = $request->newspaper_id;
-                $page->page_no =  $request->page_no;
-                $page->file_name = $request->file('file')->getClientOriginalName();
-                $page->status = $request->status;
+                return view('themes/ep-admin/default1/newspaperpage/add', compact('newspaperID'));
+            } catch (Exception $e) {
+                return view('themes/ep-admin/default1/newspaperpage/add', compact('newspaperID'));
+            }
+        }
+
+        /**
+         * post add
+         *
+         * @return View
+         */
+        public function update(UpdateNewsPaperPageRequest $request) { 
+            try{
+                $news = $request->toArray();
+                NewsPaperPage::updateOrCreate(['newspaper_id' => $request->newspaper_id, 'page_no'=> $request->page_no ], $news);
+                return response()->json(['success' => 'Successfully Updated']);
+            }catch(\Exception $ex){
+                return response()->json(['errors', $ex->getMessage()]);
+            }             
+        }
+
+        /**
+         * Handles the file upload
+         *
+         * @param Request $request
+         *
+         * @return \Illuminate\Http\JsonResponse
+         *
+         * @throws UploadMissingFileException
+         * @throws \Pion\Laravel\ChunkUpload\Exceptions\UploadFailedException
+         */
+        public function uploadFile(Request $request) {
+            
+            // create the file receiver
+            $receiver = new FileReceiver("file", $request, HandlerFactory::classFromRequest($request));
+
+            // check if the upload is success, throw exception or return response you need
+            if ($receiver->isUploaded() === false) {
+                throw new UploadMissingFileException();
+            }
+
+            // receive the file
+            $save = $receiver->receive();
+
+            // check if the upload has finished (in chunk mode it will send smaller files)
+            if ($save->isFinished()) {
+                // save the file and return any response you need, current example uses `move` function. If you are
+                // not using move, you need to manually delete the file by unlink($save->getFile()->getPathname()
+                    return $this->saveFile($save->getFile(), $request);
+            }
+
+            // we are in chunk mode, lets send the current progress
+            /** @var AbstractHandler $handler */
+            $handler = $save->handler();
+
+            return response()->json([
+                "done" => $handler->getPercentageDone(),
+            ]);
+        }
+
+        /**
+         * Saves the file
+         *
+         * @param UploadedFile $file
+         *
+         * @return \Illuminate\Http\JsonResponse
+         */
+        protected function saveFile(UploadedFile $file, $request)
+        {
+                    $fileName = $file->getClientOriginalName();
+                    $des_folder = explode('-', $request->hid_Date);  //date is separated in the following order
+                    $year = $des_folder[0];        //year is named as the folder created
+                    $month = $des_folder[1];       //similarly month
+                    $day = $des_folder[2];        //& day
+                    $upload_path = public_path().'/ep-content/uploads/';      //Upload path is stored in a variable
+                    
+                    if($year && $month && $day) {
+
+                       File::makeDirectory($upload_path.'/'. $year .'/'. $month .'/'. $day, $mode = 0755, true, true);
+                    }
+
+                    $path = $upload_path.'/'.$year.'/'.$month.'/'.$day;
+                    if($path){
+                       $file->move($path, $file->getClientOriginalName());
+                    } 
+
+                    return response()->json([
+                        'path' => $path,
+                        'name' => $fileName,
+                        'mime_type' => 'pdf',
+                    ]);  
+        }
+       
+        /**
+         * get edit
+         *
+         * @return View
+         */
+        public function edit(NewsPaperPage $Page) {
+            try {
+                return view('themes/ep-admin/default1/newspaperpage/edit', compact('Page'));
+            } catch (Exception $e) {
+                return view('themes/ep-admin/default1/newspaperpage/edit', compact('Page'));
+            }
+        }
+
+        /**
+         * post edit
+         *
+         * @return View
+         */
+        public function doedit() {
+            //checking for validation 
+            $data = Input::all();
+            $rules = array(
+                'NewspaperpageID' => 'required',
+                'newspaperid' => 'required',
+                'pageno' => 'required|integer|between:1,100',
+                'filename' => 'required',
+                'Status' => 'required'
+            );
+            $validator = Validator::make($data, $rules);
+            //  if validation fails
+            if ($validator->fails()) {
+                try {
+                    return Redirect::route('newspaperpagelist', Input::get('newspaperid'))->with('fails', 'Unable to edit please check the required fields');
+                } catch (Exception $e) {
+                    return Redirect::route('newspaperpagelist', Input::get('newspaperid'))->with('fails', 'Unable to edit please check the required fields');
+                }
+            }
+            //  if validation succeed
+            else {
+                $page = NewsPaperPage::find(Input::get('NewspaperpageID'));
+                $page->page_no = Input::get('pageno');
+                $page->newspaper_id = Input::get('newspaperid');
+                $page->file_name = Input::get('filename');
+                $page->status = Input::get('Status');
                 $page->save();
 
-                return Redirect::route('newspaperpageadd', Input::get('newspaper_id'))->with('success', 'Page Uploaded Successfully');
-            } catch (Exception $e) {
-                return Redirect::route('400');
+                try {
+                    return Redirect::route('newspaperpagelist', Input::get('newspaperid'))->with('success', 'Edited Successfully');
+                } catch (Exception $e) {
+                    return Redirect::route('newspaperpagelist', Input::get('newspaperid'))->with('success', 'Edited Successfully');
+                }
             }
         }
 
-    /**
-     * get edit
-     *
-     * @return View
-     */
-    public function edit(NewsPaperPage $Page) {
-        try {
-            return view('themes/ep-admin/default1/newspaperpage/edit', compact('Page'));
-        } catch (Exception $e) {
-            return view('themes/ep-admin/default1/newspaperpage/edit', compact('Page'));
-        }
-    }
-
-    /**
-     * post edit
-     *
-     * @return View
-     */
-    public function doedit() {
-        //checking for validation 
-        $data = Input::all();
-        $rules = array(
-            'NewspaperpageID' => 'required',
-            'newspaperid' => 'required',
-            'pageno' => 'required|integer|between:1,100',
-            'filename' => 'required',
-            'Status' => 'required'
-        );
-        $validator = Validator::make($data, $rules);
-        //  if validation fails
-        if ($validator->fails()) {
+        /**
+         * get newspaperlist
+         *
+         * @return View
+         */
+        public function pagelist(NewsPaper $newspaperID) {
+            $NewsPaperPage = NewsPaperPage::all();
             try {
-                return Redirect::route('newspaperpagelist', Input::get('newspaperid'))->with('fails', 'Unable to edit please check the required fields');
+                return view('themes/ep-admin/default1/newspaperpage/list', compact('newspaperID','NewsPaperPage'));
             } catch (Exception $e) {
-                return Redirect::route('newspaperpagelist', Input::get('newspaperid'))->with('fails', 'Unable to edit please check the required fields');
+                return view('themes/ep-admin/default1/newspaperpage/list', compact('newspaperID','NewsPaperPage'));
             }
         }
-        //  if validation succeed
-        else {
-            $page = NewsPaperPage::find(Input::get('NewspaperpageID'));
-            $page->page_no = Input::get('pageno');
-            $page->newspaper_id = Input::get('newspaperid');
-            $page->file_name = Input::get('filename');
-            $page->status = Input::get('Status');
-            $page->save();
 
+        /**
+         *  get delete
+         *
+         * @return View
+         */
+        public function delete(NewsPaperPage $Page) {
             try {
-                return Redirect::route('newspaperpagelist', Input::get('newspaperid'))->with('success', 'Edited Successfully');
+                return view('themes/ep-admin/default1/newspaperpage/delete', compact('Page'));
             } catch (Exception $e) {
-                return Redirect::route('newspaperpagelist', Input::get('newspaperid'))->with('success', 'Edited Successfully');
+                return view('themes/ep-admin/default1/newspaperpage/delete', compact('Page'));
             }
         }
-    }
 
-    /**
-     * get newspaperlist
-     *
-     * @return View
-     */
-    public function pagelist(NewsPaper $newspaperID) {
-        $NewsPaperPage = NewsPaperPage::all();
-        try {
-            return view('themes/ep-admin/default1/newspaperpage/list', compact('newspaperID','NewsPaperPage'));
-        } catch (Exception $e) {
-            return view('themes/ep-admin/default1/newspaperpage/list', compact('newspaperID','NewsPaperPage'));
+        /**
+         * post delete
+         *
+         * @return View
+         */
+        public function dodelete() {
+            $newspaperpage = NewsPaperPage::findOrFail(Input::get('id'));
+            $newspaperpage->delete();
+            try {
+                return Redirect::route('newspaperpagelist', Input::get('newspaperID'))->with('success', 'Deleted Successfully');
+            } catch (Exception $e) {
+                return Redirect::route('newspaperpagelist', Input::get('newspaperID'))->with('success', 'Deleted Successfully');
+            }
         }
-    }
 
-    // /**
-    //  * 
-    //  *
-    //  * @return View
-    //  */
-    // public function listfunction() {
-    //     $NewsPaperPage = NewsPaperPage::all();
-    //     try {
-    //         return View::make('themes/ep-admin/default1/newspaperpage/edit', compact('NewsPaperPage'));
-    //     } catch (Exception $e) {
-    //         return View::make('themes/ep-admin/default1/newspaperpage/edit', compact('NewsPaperPage'));
-    //     }
-    // }
 
-    /**
-     *  get delete
-     *
-     * @return View
-     */
-    public function delete(NewsPaperPage $Page) {
-        try {
-            return view('themes/ep-admin/default1/newspaperpage/delete', compact('Page'));
-        } catch (Exception $e) {
-            return view('themes/ep-admin/default1/newspaperpage/delete', compact('Page'));
-        }
-    }
-
-    /**
-     * post delete
-     *
-     * @return View
-     */
-    public function dodelete() {
-        $newspaperpage = NewsPaperPage::findOrFail(Input::get('id'));
-        $newspaperpage->delete();
-        try {
-            return Redirect::route('newspaperpagelist', Input::get('newspaperID'))->with('success', 'Deleted Successfully');
-        } catch (Exception $e) {
-            return Redirect::route('newspaperpagelist', Input::get('newspaperID'))->with('success', 'Deleted Successfully');
-        }
-    }
-
-//<?php //This function separates the extension from the rest of the file name and returns it 
-// function findexts($filename) {
-//  	$filename = strtolower($filename) ;
-//  	$exts = split("[/\\.]", $filename) ;
-//  	$n = count($exts)-1; $exts = $exts[$n];
-// return $exts;
-// } 
-// //This applies the function to our file 
-// $ext = findexts ($_FILES['uploaded']['name']) ;
-// //This line assigns a random number to a variable. You could also use a timestamp here if you prefer. 
-// $ran = rand () ; 
-// //This takes the random number (or timestamp) you generated and adds a . on the end, so it is ready of the file extension to be appended. 
-// $ran2 = $ran."."; 
-// //This assigns the subdirectory you want to save into... make sure it exists! 
-// $target = "images/";
-//  //This combines the directory, the random file name, and the extension 
-// $target = $target . $ran2.$ext;
-// if(move_uploaded_file($_FILES['uploaded']['tmp_name'], $target)) 
-// 	{ 
-// 		echo "The file has been uploaded as ".$ran2.$ext; 
-// 	} 
-// 	else 
-// 	{ 
-// 		echo "Sorry, there was a problem uploading your file."; 
-// 	} 
-//  public function postAdd()
-// {
-//     $path = 'uploads/noticias';
-//     $file = Input::file('archivo'); 
-//     $archivo = value(function() use ($file){
-//         $filename = str_random(10) . '.' . $file->getClientOriginalExtension();
-//         return strtolower($filename);
-//     });
-//     $tamano = $file->getSize();
-//     $upload = $file->move($path, $archivo);
-//     if($upload) {
-//         $inputs=Input::All();
-//         $n= new Noticias;
-//         $n->titulo = $inputs["titulo"];
-//         $n->contenido=$inputs["contenido"];
-//         $n->seo_slug=$inputs["titulo"];
-//         $n->fecha=date("Y-m-d");
-//         $n->foto=$archivo;
-//         $n->save();
-//         return Redirect::to('add');
-//     } else {
-//         return Redirect::to('add');
-//     }
-// } 
-// 'NewspaperID'=>'required',		//added lately
-    //'pageno'=>'required',
-    // $newspaperpage=new NewsPaperPage;   //added lately
-    // $newspaperpage->newspaper_id= Input::get('NewspaperID');
-    // $newspaperpage->page_no= Input::get('NoOfPages');
-    // $newspaperpage->status= Input::get('Status');
-    //    $newspaperpage->save();
-    // $file=Input::file('myfile'); 
-    // $archivo = value(function() use ($file){
-    //    $filename = str_random(10) . '.' . $file->getClientOriginalExtension();
-    //    return strtolower($filename);
-    //    });
-// public function destroy($id)
-//     {
-//     $file = Upload::find($id);
-//     $filename = Input::get('database field name for file');
-//     $path = public_path().'/path/to/file/';
-//     if (!File::delete($path.$filename))
-//       {
-//       	Session::flash('flash_message', 'ERROR deleted the File!');
-//       	return Redirect::to('page name');
-//       }
-//     else
-//       {
-//       	$file->delete();
-//       Session::flash('flash_message', 'Successfully deleted the File!');
-//       return Redirect::to('page name');
-//       }
-//   }
 }

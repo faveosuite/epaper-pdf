@@ -29,27 +29,20 @@ $publish_date = $newspaperID->publishing_time;
         <h3 class="box-title">Add Newspaperpage</h3> 
     </div><!-- /.box-header -->
     <!-- form -->
-    {{Form::open(['url'=>'ep-admin/newspaperpage/add','files'=>true])}} 
     {{Form::hidden('id',$newspaperID->id)}}
+    
     <!-- if session  has errors -->
-    <!-- success -->
-    @if(Session::has('success'))
-    <div class="alert alert-success alert-dismissable">
-        <i class="fa fa-ban"></i>
-        <b>Alert!</b> Success.
+        <div class="alert alert-success" style="display: none;">
+        <strong>Success!</strong> &nbsp;&nbsp;<span class="success-msg"></span>
         <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-        {{Session::get('success')}}
-    </div>
-    @endif
-    <!-- failure -->
-    @if(Session::has('fails'))
-    <div class="alert alert-danger alert-dismissable">
-        <i class="fa fa-ban"></i>
-        <b>Alert!</b> Failed.
+        </div>
+    <!-- fail message -->
+        <div class="alert alert-danger alert-dismissable print-error-msg" style="display: none;">
+        <strong>Danger!</strong>
         <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-        {{Session::get('fails')}}                
-    </div>
-    @endif
+        <ul></ul>
+        </div>    
+       
     <!-- box-body -->
     <div class="box-body">
         <!-- newspaper id -->
@@ -70,28 +63,149 @@ $publish_date = $newspaperID->publishing_time;
                 <?php for ($x = 1; $x <= $newspaperID->no_of_pages; $x++) { ?><option value=" <?php echo $x; ?>"><?php echo $x; ?></option><?php } ?>                                              
             </select>
         </div>
-        <!-- upload file(pdf) -->
-        <div>
-            <label  for="myfile" >uploadfile(pdf)</label><br>
-            @if($errors->has('file'))
-            <div class="text-red"> {{$errors->first('file')}}</div>
-            @endif
-            <div   class="btn btn-default btn-file" style="color:blue">uploadfile
-                <input  type ="file" name="file" id="" style="color:blue" > 
-            </div>
-            <!-- status -->
-            <div class="checkbox">
-                <label for="exampleInputFile">Status</label>
-                {{ Form::select('status', array('1' => 'Active', '0' => 'Inactive'), $newspaperID->status,array('class' => 'form-control') ) }}
-            </div> 
+        <!-- status -->
+        <div class="checkbox">
+            <label for="exampleInputFile">Status</label>
+                {{ Form::select('status', ['1' => 'Active', '0' => 'Inactive'], $newspaperID->status,['class' => 'form-control', 'id'=>'status'] ) }}
         </div>
-        <br>
-        <input type="submit" value="submit" class="btn btn-primary btn-flat">
-        {{Form::close()}}
-        <!-- /form -->
-        </p>
+        <!-- upload file(pdf) -->
+        <div class="form-group">
+            <label>Upload PDF</label>
+            <div class="text-left" >
+                    <div id="resumable-error" style="display: none">
+                        Resumable not supported
+                    </div>
+                    <div id="resumable-drop" style="display: none">
+                        <p><button id="resumable-browse" data-url="{{ url('ep-admin/upload-advanced') }}">Upload</button> or drop here
+                        </p>
+                    </div>
+                    <ul id="file-upload-list" class="list-unstyled"  style="display: none">
+                    </ul>
+                    <br/>
+                </div>
+          </div>
+
+        <input type="hidden" name="file_name" id="file_name" value="">
+
+        <div class="box-footer" style="margin-left:-9px">
+                <input type="submit" id="uploadDetails" value="submit" class="btn btn-primary btn-flat">
+        </div>
     </div>
+    
     <!-- /box-body -->
 </div>
 <!-- /.box -->
+
+<script type="text/javascript">
+        
+    jQuery(document).ready(function($){
+
+            var $ = window.$; // use the global jQuery instance
+            var $fileUpload = $('#resumable-browse');
+            var $fileUploadDrop = $('#resumable-drop');
+            var $uploadList = $("#file-upload-list");
+            var newsId = $('#newspaper_id').val();
+            var hidDate = $('#hid_Date').val();
+
+            if ($fileUpload.length > 0 && $fileUploadDrop.length > 0) {
+                var resumable = new Resumable({
+                    // Use chunk size that is smaller than your maximum limit due a resumable issue
+                    // https://github.com/23/resumable.js/issues/51
+                    chunkSize: 1 * 1024 * 1024, // 1MB
+                    simultaneousUploads: 3,
+                    testChunks: false,
+                    throttleProgressCallbacks: 1,
+                    // Get the url from data-url tag
+                    target: $fileUpload.data('url'),
+                    fileType:['pdf'],
+                    // Append token to the request - required for web routes
+                    query:{
+                        
+                        _token : "{{ csrf_token() }}",
+                         newspaper_id :newsId,
+                         hid_Date :hidDate,
+
+                    }
+                });
+
+            // Resumable.js isn't supported, fall back on a different method
+                if (!resumable.support) {
+                    $('#resumable-error').show();
+                } else {
+                    // Show a place for dropping/selecting files
+                    $fileUploadDrop.show();
+                    resumable.assignDrop($fileUpload[0]);
+                    resumable.assignBrowse($fileUploadDrop[0]);
+
+                    // Handle file add event
+                    resumable.on('fileAdded', function (file) {
+                        // Show progress pabr
+                        $uploadList.show();
+                        // Show pause, hide resume
+                        $('.resumable-progress .progress-resume-link').hide();
+                        $('.resumable-progress .progress-pause-link').show();
+                        // Add the file to the list
+                        $uploadList.append('<li class="resumable-file-' + file.uniqueIdentifier + '">Uploading <span class="resumable-file-name"></span> <span class="resumable-file-progress"></span>');
+                        $('.resumable-file-' + file.uniqueIdentifier + ' .resumable-file-name').html(file.fileName);
+                        // Actually start the upload
+                        resumable.upload();
+                    });
+                    resumable.on('fileSuccess', function (file, message) {
+                        // Reflect that the file upload has completed
+                        $("#file_name").val(JSON.parse(message).name);
+                        $('.resumable-file-' + file.uniqueIdentifier + ' .resumable-file-progress').html('(completed)');
+                    });
+                    resumable.on('fileError', function (file, message) {
+                        // Reflect that the file upload has resulted in error
+                        $('.resumable-file-' + file.uniqueIdentifier + ' .resumable-file-progress').html('(file could not be uploaded: ' + message + ')');
+                    });
+                    resumable.on('fileProgress', function (file) {
+                        // Handle progress for both the file and the overall upload
+                        $('.resumable-file-' + file.uniqueIdentifier + ' .resumable-file-progress').html(Math.floor(file.progress() * 100) + '%');
+                        $('.progress-bar').css({width: Math.floor(resumable.progress() * 100) + '%'});
+                    });
+                }
+
+            }  
+     });
+
+    $("#uploadDetails").on('click',function(){
+
+        $(".print-error-msg").find("ul").html('');
+        var file_name = $('#file_name').val();
+        var newspaper_id = $('#newspaper_id').val();
+        var hid_Date = $('#hid_Date').val();
+        var page_no = $('#page_no').val();
+        var status = $("#status option:selected" ).val();
+
+        $.ajax({
+
+            type:'post',
+            url:'{{ url("ep-admin/newspaperpage/add") }}',
+            data: {
+                '_token': '{{ csrf_token() }}',
+                 file_name:file_name,
+                 newspaper_id:newspaper_id,
+                 hid_Date:hid_Date,
+                 page_no:page_no,
+                 status:status,
+            },
+            success: function(result){         
+                    $('.success-msg').html(result.success);
+                    $('.alert-success').css('display', 'block');
+            },
+            error: function(result){
+                    var myJSON = result.responseText;
+                    var jsonResponse = JSON.parse(myJSON);
+                    var error = jsonResponse.errors;
+                        for (var i in error) {
+                                     $(".print-error-msg").find("ul").append('<li>' + error[i][0] + '</li>');
+                                  }
+                    $('.alert-danger').css('display', 'block');                 
+            },
+         });   
+ });
+
+</script>
+
 @stop

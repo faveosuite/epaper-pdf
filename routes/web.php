@@ -73,7 +73,10 @@ Route::group(array('before' => 'auth'), function() {
     Route::model('Page', 'App\models\NewsPaperPage');
 //Newspaper page add
     Route::get('ep-admin/newspaperpage/add/{newspaperID}',['as' => 'newspaperpageadd', 'uses' => 'core\NewspaperpageController@add']);
-    Route::post('ep-admin/newspaperpage/add', 'core\NewspaperpageController@upload');
+    Route::post('ep-admin/newspaperpage/add', 'core\NewspaperpageController@update');
+    
+    Route::post('ep-admin/upload-advanced', 'core\NewspaperpageController@uploadFile');
+    
 //Newspaper page list
     Route::get('ep-admin/newspaperpage/list/{newspaperID}', ['as' => 'newspaperpagelist', 'uses' => 'core\NewspaperpageController@pagelist']);
 //Newspaper page edit
