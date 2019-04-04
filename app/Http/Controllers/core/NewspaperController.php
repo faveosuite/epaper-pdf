@@ -21,6 +21,14 @@ use Carbon\Carbon;
  */
 class NewspaperController extends BaseController {
 
+
+    public function __construct(){
+
+    $this->middleware('auth');    
+    $this->middleware('admin');
+
+    }
+
     /**
      * get listAll
      *

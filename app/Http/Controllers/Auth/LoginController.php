@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use Auth;
+use Illuminate\Http\Request;
 
 class LoginController extends Controller
 {
@@ -25,15 +27,32 @@ class LoginController extends Controller
      *
      * @var string
      */
-    protected $redirectTo = '/home';
 
     /**
      * Create a new controller instance.
      *
      * @return void
      */
-    public function __construct()
-    {
-        $this->middleware('guest')->except('logout');
+    // public function __construct()
+    // {
+    //     $this->middleware('guest')->except('logout');
+    // }
+
+    protected function redirectTo() {
+
+        if (Auth::check() && Auth::user()->authority == 'admin') {
+            return '/ep-admin/newspaper/list';
+        }
+        else {
+            return '/login';
+        }
     }
+
+
+    public function logout(Request $request) {
+
+        Auth::logout();
+        return redirect('/');
+    }
+ 
 }

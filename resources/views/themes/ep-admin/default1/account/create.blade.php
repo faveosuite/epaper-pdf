@@ -10,7 +10,7 @@
 @section('breadcrumbs')
 <ol class="breadcrumb">
     <li><a href= "{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> Home</a></li>
-    <li class="active">Creste User</li>
+    <li class="active">Create Admin</li>
 </ol>
 @stop
 <!--/breadcrumbs -->
@@ -24,11 +24,11 @@
 
 
     <!-- form -->
-    <form action="{{URL::route('account-create-post')}}" method="post">
+    <form action="{{ url('ep-admin/admin/create') }}" method="post">
 
         <!-- box-body -->
         <div class="box-body">
-            <h3 class="box-title">Create User</h3><br>
+            <h3 class="box-title">Create Admin</h3><br>
             <!-- if there are any errors in page post -->
             <!-- success -->
             @if(Session::has('success'))
@@ -51,21 +51,27 @@
             @endif
             <!-- /fails -->
 
+               <!-- first_name -->
+            <div class="form-group">
+                <input type="text" name="first_name" class="form-control" placeholder="First Name">
+                @if($errors->has('first_name'))
+                <div class="text-red">{{$errors->first('first_name')}}</div>
+                @endif
+            </div>
+
+               <!-- last_name -->
+            <div class="form-group">
+                <input type="text" name="last_name" class="form-control" placeholder="Last Name">
+                @if($errors->has('last_name'))
+                <div class="text-red">{{$errors->first('last_name')}}</div>
+                @endif
+            </div>
+
             <!-- email -->
             <div class="form-group">                
                 <input type="text" name="email" class="form-control" placeholder="Email ID">
                 @if($errors->has('email'))
                 <div class="text-red">{{$errors->first('email')}}</div>
-                @endif
-
-            </div>
-            <!-- /email -->
-
-            <!-- username -->
-            <div class="form-group">
-                <input type="text" name="username" class="form-control" placeholder="User Name">
-                @if($errors->has('username'))
-                <div class="text-red">{{$errors->first('username')}}</div>
                 @endif
 
             </div>
@@ -94,10 +100,8 @@
             <!-- authority -->
             <div class="form-group">
                 <select name="authority" id="authority" class="form-control">
-                    <option value="user">User</option>
-                    <option value="admin">Administrator</option>
+                    <option value="admin">Admin</option>
                 </select>
-
             </div>
             <!-- /authority -->
         </div>

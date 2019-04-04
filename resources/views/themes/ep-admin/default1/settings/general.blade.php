@@ -172,18 +172,7 @@ foreach ($options as $op) {
                                     <i class="fa  fa-repeat"></i>
                                 </div>
                                 <select class="form-control" name="timezonestring"  id="timezonestring" >
-                                    <option value="{{$timezonestring}}">{{$timezonestring}}</option>
-                                    <?php 
-                                        $zones = \App\models\Zone::orderBy('zone_name', 'ASC')->get();
-                                    ?>
-
-                                    @foreach($zones as $zone)
-                                    <option value="{{$zone->zone_name}}"<?php
-                                    if ($timezonestring == '{{$zone->zone_name}}') {
-                                        echo ' selected="selected"';
-                                    }
-                                    ?> >{{$zone->zone_name}}</option>
-                                    @endforeach
+                                   
                                 </select>
                             </div>
                         </div>

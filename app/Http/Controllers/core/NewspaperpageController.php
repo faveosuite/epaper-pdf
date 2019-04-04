@@ -25,6 +25,14 @@ use App\Http\Requests\NewsPaperPage\UpdateNewsPaperPageRequest;
  */
 class NewspaperpageController extends BaseController {
 
+
+        public function __construct(){
+
+        $this->middleware('auth');    
+        $this->middleware('admin');
+
+        }
+
         /**
          * get add
          *

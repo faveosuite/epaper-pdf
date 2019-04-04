@@ -54,20 +54,20 @@
                     <li class="dropdown user user-menu">
                         <a href="#" class="dropdown-toggle" data-toggle="dropdown">
                             <i class="glyphicon glyphicon-user"></i> 
-                            <span>hello, Authenticated User Name<i class="caret"></i></span>
+                            @if(Auth::check())     
+                            <span>Hello,  &nbsp;&nbsp; {{ ucfirst(Auth::user()->first_name) .'    '. ucfirst(Auth::user()->last_name) }}   <i class="caret"></i></span>
+                            @endif
                         </a>
                         <ul class="dropdown-menu">
                             <!-- User image -->
                             <li class="user-header bg-light-blue">
                                 <img src="{{ URL::asset('ep-content/themes/ep-admin/default1/images/avatar5.png') }}" class="img-circle" alt="User Image" />
-                                <p>  
-                                    <span>Authenticated User Name</span>
-                            <spam><?php
-                                
-                                    echo 'hello';
-    
-                                ?></spam>    
+                            <div>
+                               @if(Auth::check())    
+                                    <h3>{{   ucfirst(Auth::user()->first_name) .'   ' . ucfirst(Auth::user()->last_name)  }}</h3>
+                               @endif      
                             </p>
+                        </div>
                     </li>
 
                     <!-- Menu Body -->
@@ -78,7 +78,7 @@
                             <a href="{{ URL::route('account-change-password') }}" class="btn btn-default">Change password</a>
                         </div>
                         <div class="pull-right">
-                            <a href="{{ URL::route('account-sign-out') }}" class="btn btn-default">Sign out</a>
+                            <a href="{{  url('/logout') }}" class="btn btn-default">Sign out</a>
                         </div>
                     </li>
                 </ul>

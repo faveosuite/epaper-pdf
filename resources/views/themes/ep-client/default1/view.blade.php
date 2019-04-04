@@ -3,10 +3,11 @@
 <span>{{ 
     date_format($d1, 'l jS F Y')
     }}
-</span>
-<span>
-    <a href="{{ url('/') }}" class="btn btn-primary btn-xs">Home</a></h2>
-</span>
+</span><br><br>
+<div>
+    <a href="{{ url('/') }}" class="btn btn-primary btn-xs">Home</a></h2>&nbsp;
+    <a href="{{ url('/login') }}" class="btn btn-primary btn-xs">Login</a></h2>
+</div>
 
 
 @stop

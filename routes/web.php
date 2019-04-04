@@ -15,7 +15,7 @@
 //     return view('welcome');
 // });
 
-// Auth::routes();
+ Auth::routes();
 
 // Route::get('/home', 'HomeController@index')->name('home');
 
@@ -23,31 +23,36 @@
 //Authenticated Group-----------------------------------
 Route::group(array('before' => 'auth'), function() {
 
+
 //CSRF Protection Group----------------------------------
     Route::group(array('before' => 'csrf'), function() {
-
-//Change password(post)----------------------------------
-        Route::post('ep-admin/account/change-password', array(
-            'as' => 'account-change-password-post',
-            'uses' => 'AccountController@postChangePassword'
-        ));
-    });
-
-//Create Account(POST)------------------------------------
-    Route::post('ep-admin/account/create', array(
-        'as' => 'account-create-post',
-        'uses' => 'core\AccountController@postCreate'
-    ));
-//Create Account(GET)-------------------------------------
-    Route::get('ep-admin/account/create', array(
-        'as' => 'account-create',
-        'uses' => 'core\AccountController@getCreate'
-    ));
 //Change Password(get)-----------------------------------
     Route::get('ep-admin/account/change-password', array(
         'as' => 'account-change-password',
         'uses' => 'core\AccountController@getChangePassword'
     ));
+//Change password(post)----------------------------------
+        Route::post('ep-admin/account/change-password', array(
+            'as' => 'account-change-password-post',
+            'uses' => 'core\AccountController@postChangePassword'
+        ));
+    });
+//Create Account(GET)-------------------------------------
+    Route::get('ep-admin/account/create', array(
+        'as' => 'account-create',
+        'uses' => 'core\AccountController@getCreate'
+    ));    
+//Create Account(POST)------------------------------------
+    Route::post('ep-admin/account/create', array(
+        'as' => 'account-create-post',
+        'uses' => 'core\AccountController@postCreate'
+    ));
+//Create Admin without activation link
+    Route::post('ep-admin/admin/create',[ 'as' => 'admin.create', 'uses' => 'core\AccountController@postAdmin' ]);
+
+//logout
+    Route::get('logout', '\App\Http\Controllers\Auth\LoginController@logout');   
+
 //home--------------------------------------------------
     Route::get('ep-admin/newspaper/list', ['as' => 'home', 'uses' => 'core\HomeController@home']);
 

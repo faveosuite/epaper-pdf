@@ -17,6 +17,13 @@ use App\Http\Controllers\core\BaseController as  NewBaseController ;
  */
 class SettingController extends NewBaseController {
 
+    public function __construct(){
+
+    $this->middleware('auth');    
+    $this->middleware('admin');
+
+    }
+
     /**
      * get generalEdit
      *

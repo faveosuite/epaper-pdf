@@ -4,6 +4,11 @@ namespace App\Http\Controllers\core;
 use App\Http\Controllers\core\BaseController;
 use Auth;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Input;
+use App\User;
+use Hash;
+use Illuminate\Http\Request;
 /**
  * Class: AccountController
  * Class to perform various authentication operation
@@ -13,6 +18,14 @@ use Illuminate\Support\Facades\Redirect;
  * @author     Ladybird <info@ladybirdweb.com>
  */
 class AccountController extends BaseController {
+
+    
+    public function __construct(){
+
+    $this->middleware('auth');    
+    $this->middleware('admin');
+
+    }
 
     /**
      * Get sign in
@@ -100,16 +113,47 @@ class AccountController extends BaseController {
      * @return View
      */
     public function getCreate() {
-        //checking for authentication
-        // if (Auth::check()) {
-        //     if (Auth::user()->authority == "admin") {
                 try {
                      return view('themes/ep-admin/default1/account.create');
                 } catch (Exception $e) {
                      return Redirect::Route('401');
                 }
-        //     }
     }
+
+    
+    /**
+     * Create Admin Account
+     *
+     * @return View
+     */
+    public function postAdmin(Request $request){
+        // dd($request->active);
+        try {
+                //checking for validation 
+                $validator = Validator::make($request->all(),[
+                            'first_name' =>'required',
+                            'last_name' =>'required',
+                            'email' => 'required|max:50|email|unique:users',
+                            'password' => 'required|min:8',
+                            'password_again' => 'required|same:password',
+                            'authority' => 'required',
+                ]);
+                if ($validator->fails()) {
+                        return view('/themes/ep-admin/default1/account.create')
+                                    ->withErrors($validator)
+                                    ->with('Input');
+                }
+                User::create([ 'name' => $request->name, 'first_name' => $request->first_name, 
+                               'last_name'=>$request->last_name, 'email' => $request->email, 
+                               'user_name'=> $request->user_name, 'password' => Hash::make($request->password), 
+                               'authority' => $request->authority ]);
+                return Redirect::route('account-create')->with('success', 'Account has been created!');
+                    
+        } catch (Exception $e) {
+                return Redirect::route('account-create')->with('fails', $e->getMessage());  
+        }
+    }
+
 
     /**
      * Post Create Account
@@ -242,8 +286,8 @@ class AccountController extends BaseController {
                 //if password saved redirect to succcesss
                 if ($user->save()) {
                     try {
-                        return Redirect::route('home')
-                                        ->with('success', 'your password has been changed.');
+                        return redirect('ep-admin/account/change-password')->with('success', 'Your password has been changed.');
+
                     } catch (Exception $e) {
                         return Redirect::route('400');
                     }
