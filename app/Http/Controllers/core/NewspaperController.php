@@ -68,10 +68,10 @@ class NewspaperController extends BaseController {
                     })
                     ->addColumn('action', function($model) {
                                 
-                        $add    ='<a href=../newspaperpage/add/' . $model->id . ' class="btn btn-success btn-flat">Add Page</a>&nbsp;';
-                        $edit   ='<a href=../newspaper/edit/' . $model->id . ' class="btn btn-warning btn-flat">Edit</a>&nbsp;';
-                        $delete = '<a href=../newspaper/delete/' . $model->id . ' class="btn btn-danger btn-flat">Delete</a>&nbsp;';
-                        $manage = '<a href=../newspaperpage/list/' . $model->id . ' class="btn btn-info btn-flat">Manage</a>&nbsp;';
+                        $add    ='<a href=../newspaperpage/add/' . $model->id . ' class="btn btn-success btn-flat">'. trans('sentence.add_page') .'</a>&nbsp;&nbsp;&nbsp;';
+                        $edit   ='<a href=../newspaper/edit/' . $model->id . ' class="btn btn-warning btn-flat">'. trans('sentence.edit') .'</a>&nbsp;&nbsp;&nbsp;';
+                        $delete = '<a href=../newspaper/delete/' . $model->id . ' class="btn btn-danger btn-flat">'.trans('sentence.delete') .'</a>&nbsp;&nbsp;&nbsp;';
+                        $manage = '<a href=../newspaperpage/list/' . $model->id . ' class="btn btn-info btn-flat">'. trans('sentence.manage') .'</a>&nbsp;&nbsp;&nbsp;';
                         return $add.$edit.$delete.$manage;
                     })
                     ->rawColumns(['id', 'date', 'no_of_pages', 'action'])
@@ -115,7 +115,7 @@ class NewspaperController extends BaseController {
                 $newspaper->status = $request->Status;
                 $newspaper->save();
                 //return Redirect::route('newspaperadd')->with('success','Added Successfully');
-                return redirect()->back()->with('success','Added Successfully');
+                return redirect()->back()->with('success',trans('sentence.added_successfully'));
             } catch (Exception $e) {
                 return redirect()->back()->with('fails', $e->getMessage());
             }
@@ -156,9 +156,9 @@ class NewspaperController extends BaseController {
                 $publishedDate = date("Y-m-d", strtotime($request->publishing_time));
                 NewsPaper::where('id', $NewspaperID)->Update([ 'date'=> $date, 'publishing_time' => $publishedDate ]);
                 
-                return Redirect::route('newspaperedit', Input::get('NewspaperID'))->with('success', 'Updated Successfully');
+                return Redirect::route('newspaperedit', Input::get('NewspaperID'))->with('success', trans('sentence.updated_successfully'));
             } catch (Exception $e) {
-                return Redirect::route('newspaperedit', Input::get('NewspaperID'))->with('fails', 'Invalid Date fields');
+                return Redirect::route('newspaperedit', Input::get('NewspaperID'))->with('fails', trans('sentence.invalid_date_fields'));
             }
     }
 
@@ -186,9 +186,9 @@ class NewspaperController extends BaseController {
             try {
                 $newspaper = NewsPaper::findOrFail(Input::get('id'));
                 $newspaper->delete();
-                return Redirect::route('npl')->with('success', 'success');
+                return Redirect::route('npl')->with('success', trans('sentence.deleted_successfully'));
             } catch (Exception $e) {
-                return Redirect::route('npl')->with('fails', 'first files are needed to be deleted');
+                return Redirect::route('npl')->with('fails', trans('sentence.first_files_are_needed_to_be_deleted'));
                 // return Redirect::route('404')->with('message', 'fail');
             }
         }

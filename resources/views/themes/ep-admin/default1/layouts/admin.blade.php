@@ -1,7 +1,8 @@
-<html>
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <meta charset="UTF-8">
-        <title>ePaper Manager | Dashboard</title>
+        <title>{{ trans('sentence.epaper_manager') }} | {{ trans('sentence.dashboard') }}</title>
         <meta content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no' name='viewport'>
         <!-- bootstrap 3.0.2 -->
         {{ Html::style('ep-content/themes/ep-admin/default1/css/bootstrap.min.css') }}
@@ -35,7 +36,7 @@
     <header class="header">
         <!-- <a href="#" class="logo"> -->
         <!-- Add the class icon to your logo image or logo icon to add the margining -->
-        <a href="{{ url('ep-admin/newspaper/list') }}" class="logo">ePaper Manager PDF</a>
+        <a href="{{ url('ep-admin/newspaper/list') }}" class="logo">{{ trans('sentence.epaper_manager_pdf') }}</a>
         <!-- </a> -->
         <!-- Header Navbar: style can be found in header.less -->
         <nav class="navbar navbar-static-top" role="navigation">
@@ -47,6 +48,7 @@
                 <span class="icon-bar"></span>
             </a>
             <div class="navbar-right">
+                
                 <ul class="nav navbar-nav">
                     <!-- Messages: style can be found in dropdown.less-->
 
@@ -55,7 +57,7 @@
                         <a href="#" class="dropdown-toggle" data-toggle="dropdown">
                             <i class="glyphicon glyphicon-user"></i> 
                             @if(Auth::check())     
-                            <span>Hello,  &nbsp;&nbsp; {{ ucfirst(Auth::user()->first_name) .'    '. ucfirst(Auth::user()->last_name) }}   <i class="caret"></i></span>
+                            <span>{{ trans('sentence.hello') }},  &nbsp;&nbsp; {{ ucfirst(Auth::user()->first_name) .'    '. ucfirst(Auth::user()->last_name) }}   <i class="caret"></i></span>
                             @endif
                         </a>
                         <ul class="dropdown-menu">
@@ -75,17 +77,36 @@
                     <!-- Menu Footer-->
                     <li class="user-footer">
                         <div class="pull-left">
-                            <a href="{{ URL::route('account-change-password') }}" class="btn btn-default">Change password</a>
+                            <a href="{{ URL::route('account-change-password') }}" class="btn btn-default">{{ trans('sentence.change_password') }}</a>
                         </div>
                         <div class="pull-right">
-                            <a href="{{  url('/logout') }}" class="btn btn-default">Sign out</a>
+                            <a href="{{  url('/logout') }}" class="btn btn-default">{{ trans('sentence.sign_out') }}</a>
                         </div>
                     </li>
                 </ul>
                 </li>
                 </ul>
             </div>
-        </nav>
+
+            <div class="navbar-right">
+                <div class="dropdown">
+                <?php
+                    $currentLang = Lang::getLocale().'.png';  
+                 ?>
+                <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="true"><img src="{{ url('/ep-content/common/flags/'.$currentLang ) }}"></img> &nbsp;<span class="caret"></span></a>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="{{ url('lang/en') }}"><img src="{{ url('/ep-content/common/flags/en.png') }}" width="20px" height="12x"> English</a></li>
+                    <li><a class="dropdown-item" href="{{ url('lang/ar') }}"><img src="{{ url('/ep-content/common/flags/ar.png') }}" width="20px" height="12x"> Arabic</a></li>
+                    <li><a class="dropdown-item" href="{{ url('lang/es') }}"><img src="{{ url('/ep-content/common/flags/es.png') }}" width="20px" height="12x"> Spanish</a></li>
+                    <li><a class="dropdown-item" href="{{ url('lang/hi') }}"><img src="{{ url('/ep-content/common/flags/hi.png') }}" width="20px" height="12x">Hindi</a></li>
+                </ul>
+                </div>
+            </div>
+
+                
+            </div>
+
+            </nav>
     </header>
     <div class="wrapper row-offcanvas row-offcanvas-left">
         <!-- Left side column. contains the logo and sidebar -->
@@ -104,17 +125,17 @@
                 <ul class="sidebar-menu">
                     <li class="active">
                         <a href="{{ url('ep-admin/newspaper/list')}}">
-                            <i class="fa fa-dashboard"></i> <span>Dashboard</span>
+                            <i class="fa fa-dashboard"></i> <span>{{ trans('sentence.dashboard') }}</span>
                         </a>
                     </li>
                     <li class="treeview">
                         <a href="#">
-                            <i class="fa fa-file-text-o"></i> <span>Newspaper</span> <i class="fa fa-angle-left pull-right"></i>
+                            <i class="fa fa-file-text-o"></i> <span>{{ trans('sentence.newspaper') }}</span> <i class="fa fa-angle-left pull-right"></i>
                         </a>
                         <ul class="treeview-menu">
-                            <li><a href="{{ url('ep-admin/newspaper/add') }}"><i class="fa fa-angle-double-right"></i> Add</a></li>
+                            <li><a href="{{ url('ep-admin/newspaper/add') }}"><i class="fa fa-angle-double-right"></i> {{ trans('sentence.add') }}</a></li>
                             <!-- <li><a href="/epaperlaravel/public/ep-admin/newspaper/edit"><i class="fa fa-angle-double-right"></i> Edit</a></li> -->
-                            <li><a href= "{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-angle-double-right"></i> lists</a></li>
+                            <li><a href= "{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-angle-double-right"></i> {{ trans('sentence.lists') }}</a></li>
                             <!-- <li><a href="#"><i class="fa fa-angle-double-right"></i> Search</a></li> -->
                         </ul>
                     </li>
@@ -122,7 +143,7 @@
                     <li >
                         <a href="{{ url('ep-admin/settings/general') }}">
                             <i class="fa fa-laptop"></i>
-                            <span>Setting</span>
+                            <span>{{ trans('sentence.settings') }}</span>
                         </a>
                     </li>
                   
@@ -131,7 +152,7 @@
                     <li >
                         <a href="{{URL::route('account-create')}}">
                             <i class="fa fa-group"></i>
-                            <span>Add User</span>
+                            <span>{{ trans('sentence.create_admin') }}</span>
                         </a>
                     </li>
 

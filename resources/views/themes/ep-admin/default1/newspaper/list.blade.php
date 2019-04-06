@@ -12,7 +12,7 @@
 <!-- header -->
 @section('PageHeader')
 <h1>
-    Newspaper
+    {{ trans('sentence.newspaper') }}
    <!-- <small>Add</small> -->
 </h1>
 @stop
@@ -20,9 +20,9 @@
 <!-- breadcrumbs -->
 @section('breadcrumbs')
 <ol class="breadcrumb">
-    <li><a href="{{ url('ep-admin/newspaper/list') }}"<i class="fa fa-dashboard"></i> Home</a></li>
-    <li class="active">Newspaper</li>
-    <li class="active">List</li>
+    <li><a href="{{ url('ep-admin/newspaper/list') }}"<i class="fa fa-dashboard"></i> {{ trans('sentence.home') }}</a></li>
+    <li class="active">{{ trans('sentence.newspaper') }}</li>
+    <li class="active">{{ trans('sentence.list') }}</li>
 </ol>
 @stop
 <!-- /breadcrumbs -->
@@ -32,7 +32,7 @@
 <div class="box">
     <!-- box-header -->
     <div class="box-header">
-        <h3 class="box-title">Newspaper List</h3> <a href="add" class="btn btn-primary btn-flat" style="margin-left:8px;margin-top:4px;">Add New</a>
+        <h3 class="box-title">{{ trans('sentence.newspaper_list') }}</h3> <a href="add" class="btn btn-primary btn-flat" style="margin-left:8px;margin-top:4px;">{{ trans('sentence.add_new') }}</a>
     </div><!-- /.box-header -->
 
     <!-- if session has error message -->
@@ -78,16 +78,17 @@
         <div class="box-body">
             <table id="index-list" class="table display" cellspacing="0" width="100%" styleClass="borderless">
                    <thead><tr>
-                            <th>Id</th>
-                            <th>Date</th>
-                            <th>No of pages</th>
-                            <th>Action</th>
+                            <th>{{ trans('sentence.id') }}</th>
+                            <th>{{ trans('sentence.date') }}</th>
+                            <th>{{ trans('sentence.no_of_pages') }}</th>
+                            <th>{{ trans('sentence.action') }}</th>
                         </tr>
                     </thead>
             </table>
         </div>
     </div><!-- /.box-body -->
 </div><!-- /.box -->
+
 @stop
 
 @section('FooterInclude')

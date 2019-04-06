@@ -9,8 +9,8 @@
 <!--breadcrumbs -->
 @section('breadcrumbs')
 <ol class="breadcrumb">
-    <li><a href= "{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> Home</a></li>
-    <li class="active">Create Admin</li>
+    <li><a href= "{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> {{ trans('sentence.home') }}</a></li>
+    <li class="active">{{ trans('sentence.create_admin') }}</li>
 </ol>
 @stop
 <!--/breadcrumbs -->
@@ -28,7 +28,7 @@
 
         <!-- box-body -->
         <div class="box-body">
-            <h3 class="box-title">Create Admin</h3><br>
+            <h3 class="box-title">{{ trans('sentence.create_admin') }}</h3><br>
             <!-- if there are any errors in page post -->
             <!-- success -->
             @if(Session::has('success'))
@@ -53,7 +53,7 @@
 
                <!-- first_name -->
             <div class="form-group">
-                <input type="text" name="first_name" class="form-control" placeholder="First Name">
+                <input type="text" name="first_name" class="form-control" placeholder="{{ trans('sentence.first_name') }}">
                 @if($errors->has('first_name'))
                 <div class="text-red">{{$errors->first('first_name')}}</div>
                 @endif
@@ -61,7 +61,7 @@
 
                <!-- last_name -->
             <div class="form-group">
-                <input type="text" name="last_name" class="form-control" placeholder="Last Name">
+                <input type="text" name="last_name" class="form-control" placeholder="{{ trans('sentence.last_name') }}">
                 @if($errors->has('last_name'))
                 <div class="text-red">{{$errors->first('last_name')}}</div>
                 @endif
@@ -69,7 +69,7 @@
 
             <!-- email -->
             <div class="form-group">                
-                <input type="text" name="email" class="form-control" placeholder="Email ID">
+                <input type="text" name="email" class="form-control" placeholder="{{ trans('sentence.email_id') }}">
                 @if($errors->has('email'))
                 <div class="text-red">{{$errors->first('email')}}</div>
                 @endif
@@ -79,7 +79,7 @@
 
             <!-- password -->
             <div class="form-group">
-                <input type="password" name="password" class="form-control" placeholder="Password">
+                <input type="password" name="password" class="form-control" placeholder="{{ trans('sentence.password') }}">
                 @if($errors->has('password'))
                 <div class="text-red">{{$errors->first('password')}}</div>
                 @endif
@@ -89,7 +89,7 @@
 
             <!-- password again -->
             <div class="form-group">
-                <input type="password" name="password_again" class="form-control" placeholder="Repeat Password">
+                <input type="password" name="password_again" class="form-control" placeholder="{{ trans('sentence.repeat_password') }}">
                 @if($errors->has('password_again'))
                 <div class="text-red">{{$errors->first('password_again')}}</div>
                 @endif
@@ -100,7 +100,7 @@
             <!-- authority -->
             <div class="form-group">
                 <select name="authority" id="authority" class="form-control">
-                    <option value="admin">Admin</option>
+                    <option value="admin">{{ trans('sentence.admin') }}</option>
                 </select>
             </div>
             <!-- /authority -->
@@ -108,7 +108,7 @@
         <!-- /body -->
         <!-- footer -->
         <div class="box-footer">
-            <button type="submit" class="btn-primary btn">Create account</button>
+            <button type="submit" class="btn-primary btn">{{ trans('sentence.create_account') }}</button>
         </div>
 
         <!-- /footer -->

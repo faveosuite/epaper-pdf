@@ -1,12 +1,10 @@
-
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <meta charset="utf-8">
 
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Ladybird E-Paper</title>
+        <title> {{ trans('sentence.ladybird_epaper') }}</title>
 
         <!-- Bootstrap -->
         {{ Html::style('ep-content/themes/ep-admin/default1/css/bootstrap.min.css') }}
@@ -19,18 +17,25 @@
 
         <!-- Theme style -->
         {{ Html::style('ep-content/themes/ep-admin/default1/admin/css/AdminLTE.css') }}
-
-
-        <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-        <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-        <!--[if lt IE 9]>
-          <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
-          <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-        <![endif]-->
     </head>
     <body>
-        <!-- Main Container Begins -->
+        <!-- Language Section -->
         <section id="page-frame" class="container">
+         <div class="navbar-right">
+                <div class="dropdown">
+                <?php
+                    $currentLang = Lang::getLocale().'.png';  
+                 ?>
+                 <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="true"><img src="{{ url('/ep-content/common/flags/'.$currentLang ) }}"></img> &nbsp;<span class="caret"></span></a>
+                 <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="{{ url('lang/en') }}"><img src="{{ url('/ep-content/common/flags/en.png') }}" width="20px" height="12x"> English</a></li>
+                    <li><a class="dropdown-item" href="{{ url('lang/ar') }}"><img src="{{ url('/ep-content/common/flags/ar.png') }}" width="20px" height="12x"> Arabic</a></li>
+                    <li><a class="dropdown-item" href="{{ url('lang/es') }}"><img src="{{ url('/ep-content/common/flags/es.png') }}" width="20px" height="12x"> Spanish</a></li>
+                    <li><a class="dropdown-item" href="{{ url('lang/hi') }}"><img src="{{ url('/ep-content/common/flags/hi.png') }}" width="20px" height="12x">Hindi</a></li>
+                 </ul>
+                </div>
+            </div>
+        </div>
 
 <div id="header" class="font-timesroman ">
 
@@ -118,7 +123,7 @@
                         <!--  Footer Power By Section  -->
                         <div id="powered-section" class="col-sm-7 clearfix ">
                             
-                               Copyright © {{date('Y')}}. {{ $optionValue }} All rights reserved.<a href="http://www.ladybirdweb.com/"> Powered By Ladybird
+                               {{ trans('sentence.copyright_@') }} {{date('Y')}} {{ $optionValue }} {{ trans('sentence.all_rights_reserved') }} <a href="http://www.ladybirdweb.com/">  {{ trans('sentence.powered_by_ladybird') }}
                                <img src="{{ URL::asset('ep-content/themes/ep-admin/default1/images/ladybird.png') }}" alt="Ladybird web" title="Click Here to visit Ladybird Web Solution"/>
                             </a>
                         </div>

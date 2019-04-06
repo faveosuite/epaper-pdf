@@ -1,14 +1,14 @@
 @extends('themes.ep-admin.default1.layouts.admin')
 <!-- section header -->
 @section('PageHeader')
-<h1>User</h1>
+<h1>{{ trans('sentence.user') }}</h1>
 @stop
 <!-- /section header -->
 <!-- breadcrumbs -->
 @section('breadcrumbs')
 <ol class="breadcrumb">
-    <li><a href="{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> Home</a></li>
-    <li class="active">Change Password</li>
+    <li><a href="{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> {{ trans('sentence.home') }}</a></li>
+    <li class="active">{{ trans('sentence.change_password') }}</li>
 </ol>
 @stop
 <!-- /breadcrumbs -->
@@ -19,7 +19,7 @@
     <!-- form -->
     <form action="{{URL::route('account-change-password-post')}}" method="post">
         <!-- header -->
-        <div class="box-header"><h1 class="box-title">Change Password</h1></div>   
+        <div class="box-header"><h1 class="box-title">{{ trans('sentence.change_password') }}</h1></div>   
         <!-- /header -->
         <!-- body -->
         <div class="box-body">     
@@ -48,21 +48,21 @@
             <div class="white">
                 <!-- old password -->
                 <div class="form-group">
-                    <input type="password" name="old_password" class="form-control" placeholder="Old Password">
+                    <input type="password" name="old_password" class="form-control" placeholder="{{ trans('sentence.old_password') }}">
                     @if($errors->has('old_password'))
                     <div class="text-red">{{$errors->first('old_password')}}</div>
                     @endif
                 </div>
                 <!-- neww password -->
                 <div class="form-group">
-                    <input  type="password" name="password" class="form-control" placeholder="New Password">
+                    <input  type="password" name="password" class="form-control" placeholder="{{ trans('sentence.new_password') }}">
                     @if($errors->has('password'))
                     <div class="text-red">{{$errors->first('password')}}</div>
                     @endif
                 </div>
                 <!-- confirm password -->
                 <div class="form-group">
-                    <input  type="password" name="confirm_password" class="form-control" placeholder="Confirm Password"> 
+                    <input  type="password" name="confirm_password" class="form-control" placeholder="{{ trans('sentence.confirm_password') }}"> 
                     @if($errors->has('confirm_password'))
                     <div class="text-red">{{$errors->first('confirm_password')}}</div>
                     @endif
@@ -72,7 +72,7 @@
         <!-- /body -->
         <!-- footeer -->
         <div class="box-footer">
-            <button type="submit" class="btn-primary btn">Change Password</button>	
+            <button type="submit" class="btn-primary btn">{{ trans('sentence.change_password') }}</button>	
             {{Form::token()}}            
         </div>
         <!-- /fooetr -->

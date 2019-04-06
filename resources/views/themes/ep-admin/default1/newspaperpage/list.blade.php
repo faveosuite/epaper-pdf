@@ -10,7 +10,7 @@ $publish_date = $newspaperID->publishing_time;
 <!-- header -->
 @section('PageHeader')
 <h3>
-    Newspaper Page
+    {{ trans('sentence.newspaper_page') }}
    <!-- <small>Add</small> -->
 </h3>
 @stop
@@ -18,9 +18,9 @@ $publish_date = $newspaperID->publishing_time;
 <!-- breadcrumbs -->
 @section('breadcrumbs')
 <ol class="breadcrumb">
-    <li><a href="{{ url('p-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> Home</a></li>
-    <li class="active">Newspaperpage</li>
-    <li class="active">List</li>
+    <li><a href="{{ url('p-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> {{ trans('sentence.home') }}</a></li>
+    <li class="active">{{ trans('sentence.newspaper_page') }}</li>
+    <li class="active">{{ trans('sentence.list') }}</li>
 </ol>
 @stop
 <!-- /breadcrumbs -->
@@ -29,7 +29,7 @@ $publish_date = $newspaperID->publishing_time;
 <!-- box -->
 <div class="box">    
     <!-- box-header -->
-    <h4>&nbsp;&nbsp;Newspaperpage List</h4><br>
+    <h4>&nbsp;&nbsp;{{ trans('sentence.newspaper_page_list') }}</h4><br>
 
     <!-- if session has errors -->
     <!-- success -->
@@ -57,12 +57,12 @@ $publish_date = $newspaperID->publishing_time;
             <!-- table header -->
             <thead>
                 <tr>
-                    <th class="bg-blue"><h5><b>ID</b></h5></th>
-            <th class="bg-blue"><h5><b>Page no.</b></h5></th>
-            <th class="bg-blue"><h5><b>Newspaper ID</b></h5></th>
-            <th class="bg-blue"><h5><b>Filename</b></h5></th>
-            <th class="bg-blue"><h5><b>Status</b></h5></th>
-            <th class="bg-blue"><h5><b>Action</b></h5></th>  
+                    <th class="bg-blue"><h5><b>{{ trans('sentence.id') }}</b></h5></th>
+            <th class="bg-blue"><h5><b>{{ trans('sentence.page_no') }}</b></h5></th>
+            <th class="bg-blue"><h5><b>{{ trans('sentence.newspaper_id') }}</b></h5></th>
+            <th class="bg-blue"><h5><b>{{ trans('sentence.file_name') }}</b></h5></th>
+            <th class="bg-blue"><h5><b>{{ trans('sentence.status') }}</b></h5></th>
+            <th class="bg-blue"><h5><b>{{ trans('sentence.action') }}</b></h5></th>  
             </tr>
             </thead>
             <!-- /table header -->
@@ -81,19 +81,19 @@ $publish_date = $newspaperID->publishing_time;
                                 ?>
                     <spam class="label label-success">
                         <?php
-                        echo "Active";
+                        echo trans('sentence.active');
                     } else {
                         ?>
                         <samp class="label label-warning">
                             <?php
-                            echo "Inactive";
+                           echo trans('sentence.inactive');
                         }
                         ?>
                     </samp>
                     </td>
                     <td>
-                        <a href="{{action('core\NewspaperpageController@edit',$Page->id)}}" class="btn btn-warning btn-flat">Edit</a>&nbsp;&nbsp;
-                        <a href="{{action('core\NewspaperpageController@delete',$Page->id)}}" class="btn btn-danger btn-flat">Delete</a></td>
+                        <a href="{{action('core\NewspaperpageController@edit',$Page->id)}}" class="btn btn-warning btn-flat">{{ trans('sentence.edit') }}</a>&nbsp;&nbsp;
+                        <a href="{{action('core\NewspaperpageController@delete',$Page->id)}}" class="btn btn-danger btn-flat">{{ trans('sentence.delete') }}</a></td>
                     </tr>
                 <?php } ?>
                 @endforeach

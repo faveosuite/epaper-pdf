@@ -14,9 +14,9 @@ $publish_date = $newspaperID->publishing_time;
 <!-- breadcrumbs -->
 @section('breadcrumbs')
 <ol class="breadcrumb">
-    <li><a href="{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> Home</a></li>
-    <li class="active">Newspaper Page</li>
-    <li class="active">Add</li>
+    <li><a href="{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> {{ trans('sentence.home') }}</a></li>
+    <li class="active">{{ trans('sentence.newspaper_page') }}</li>
+    <li class="active">{{ trans('sentence.add') }}</li>
 </ol>
 @stop
 <!-- /breadcrumbs -->
@@ -26,7 +26,7 @@ $publish_date = $newspaperID->publishing_time;
 <div class="box box-primary">
     <!-- bbox-header -->
     <div class="box-header">
-        <h3 class="box-title">Add Newspaperpage</h3> 
+        <h3 class="box-title">{{ trans('sentence.add_newspaper_page') }}</h3> 
     </div><!-- /.box-header -->
     <!-- form -->
     {{Form::hidden('id',$newspaperID->id)}}
@@ -47,36 +47,36 @@ $publish_date = $newspaperID->publishing_time;
     <div class="box-body">
         <!-- newspaper id -->
         <div class="form-group">
-            <label>Newspaper ID</label>
+            <label>{{ trans('sentence.newspaper_id') }}</label>
             <input type="text"   name="newspaper_id" id="newspaper_id" placeholder="Enter ..." class="form-control" value="{{$newspaperID->id}}" readonly>
         </div>
         <!-- newspaperdate -->
         <div class="form-group">
-            <label>Newspaper Date</label> <!-- cant disable else upload error -->
+            <label>{{ trans('sentence.newspaper_date') }}</label> <!-- cant disable else upload error -->
             <input type="date" class="form-control pull-right" id="hid_Date" name="hid_Date" value="{{$newspaperID->date}}" readonly><br>
         </div>
         <!-- page  number -->
         <p><br>
         <div class="form-group">
-            <label>Page No.</label>
+            <label>{{ trans('sentence.page_no') }}</label>
             <select class="form-control" name="page_no" id="page_no">
                 <?php for ($x = 1; $x <= $newspaperID->no_of_pages; $x++) { ?><option value=" <?php echo $x; ?>"><?php echo $x; ?></option><?php } ?>                                              
             </select>
         </div>
         <!-- status -->
         <div class="checkbox">
-            <label for="exampleInputFile">Status</label>
+            <label for="exampleInputFile">{{ trans('sentence.status') }}</label>
                 {{ Form::select('status', ['1' => 'Active', '0' => 'Inactive'], $newspaperID->status,['class' => 'form-control', 'id'=>'status'] ) }}
         </div>
         <!-- upload file(pdf) -->
         <div class="form-group">
-            <label>Upload PDF</label>
+            <label>{{ trans('sentence.upload_pdf') }}</label>
             <div class="text-left" >
                     <div id="resumable-error" style="display: none">
                         Resumable not supported
                     </div>
                     <div id="resumable-drop" style="display: none">
-                        <p><button id="resumable-browse" data-url="{{ url('ep-admin/upload-advanced') }}">Upload</button> or drop here
+                        <p><button id="resumable-browse" data-url="{{ url('ep-admin/upload-advanced') }}">{{ trans('sentence.upload') }}</button> {{ trans('sentence.drop_here') }}
                         </p>
                     </div>
                     <ul id="file-upload-list" class="list-unstyled"  style="display: none">
@@ -88,7 +88,7 @@ $publish_date = $newspaperID->publishing_time;
         <input type="hidden" name="file_name" id="file_name" value="">
 
         <div class="box-footer" style="margin-left:-9px">
-                <input type="submit" id="uploadDetails" value="submit" class="btn btn-primary btn-flat">
+                <input type="submit" id="uploadDetails" value="{{ trans('sentence.submit') }}" class="btn btn-primary btn-flat">
         </div>
     </div>
     

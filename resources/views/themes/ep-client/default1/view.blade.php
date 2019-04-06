@@ -5,17 +5,17 @@
     }}
 </span><br><br>
 <div>
-    <a href="{{ url('/') }}" class="btn btn-primary btn-xs">Home</a></h2>&nbsp;
-    <a href="{{ url('/login') }}" class="btn btn-primary btn-xs">Login</a></h2>
+    <a href="{{ url('/') }}" class="btn btn-primary btn-xs">{{ trans('sentence.home') }}</a></h2>&nbsp;
+    <a href="{{ url('/login') }}" class="btn btn-primary btn-xs">{{ trans('sentence.login') }}</a></h2>
 </div>
 
 
 @stop
 @section('search')
-<b>Search By Date</b>
+<b>{{ trans('sentence.search_by_date') }}</b>
 {!! Form::open(['url'=> '/search']) !!}
 <input type="date"   id="date" name="date" required>&nbsp;
-<input type="submit" value="Search"  class="btn btn-primary btn-xs">
+<input type="submit" value="{{ trans('sentence.search') }}"  class="btn btn-primary btn-xs">
 {!! Form::close() !!}<h2>
 @stop
 @section('content')

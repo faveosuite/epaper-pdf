@@ -9,9 +9,9 @@
 <!-- breadcrumbs -->
 @section('breadcrumbs')
 <ol class="breadcrumb">
-    <li><a href="{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> Home</a></li>
-    <li class="active">Newspaperpage</li>
-    <li class="active">Delete</li>
+    <li><a href="{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i>{{ trans('sentence.home') }}</a></li>
+    <li class="active">{{ trans('sentence.newspaper_page') }}</li>
+    <li class="active">{{ trans('sentence.delete') }}</li>
 </ol>
 @stop
 <!-- /breacrumbs -->
@@ -21,17 +21,17 @@
 <div class="box box-primary">
     <!-- box-header -->
     <div class="box-header">
-        <h3 class="box-title">Delete Newspaperpage</h3>
+        <h3 class="box-title">{{ trans('sentence.delete_newspaperpage') }}</h3>
     </div><!-- /.box-header -->
-    &nbsp;&nbsp;&nbsp;&nbsp;Are you sure you want to Delete Page  No. <?php echo $Page->page_no; ?> of  ID. <?php echo $Page->id; ?> ?
+    &nbsp;&nbsp;&nbsp;&nbsp;{{ trans('sentence.are_you_sure_you_want_to_delete_page_no') }}. <?php echo $Page->page_no; ?> of  ID. <?php echo $Page->id; ?> ?
     <!-- form -->
     {{ Form::open(['url'=> '/ep-admin/newspaperpage/delete', 'class'=>'form']) }}
     {{ Form::hidden('id',$Page->id)}}
     {{Form::hidden('newspaperID',$Page->newspaper_id)}}
     <div class="form-group">
         <p><br>
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{ Form::submit('Delete Newspaperpage', ['class' => 'btn btn-primary']) }}&nbsp;&nbsp;&nbsp;
-            <a href="{{ url('ep-admin/newspaperpage/list/'.$Page->newspaper_id) }}" class="btn btn-danger btn-flat"> No </a><br><p><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{ Form::submit(trans('sentence.delete_newspaperpage'), ['class' => 'btn btn-primary']) }}&nbsp;&nbsp;&nbsp;
+            <a href="{{ url('ep-admin/newspaperpage/list/'.$Page->newspaper_id) }}" class="btn btn-danger btn-flat">{{trans('sentence.no')}} </a><br><p><br>
     </div>
     {{ Form::close() }} 
     <!-- /form -->

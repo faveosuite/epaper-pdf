@@ -14,9 +14,9 @@ $publish_date = date("Y-m-d", strtotime($newspaperID->publishing_time));
 <!-- breadcrumbs -->
 @section('breadcrumbs')
 <ol class="breadcrumb">
-    <li><a href="{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> Home</a></li>
-    <li class="active">Newspaper</li>
-    <li class="active">Edit</li>
+    <li><a href="{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> {{ trans('sentence.home') }}</a></li>
+    <li class="active">{{ trans('sentence.newspaper') }}</li>
+    <li class="active">{{ trans('sentence.edit') }}</li>
 </ol>
 @stop
 <!-- /breadcrumbs -->
@@ -26,7 +26,7 @@ $publish_date = date("Y-m-d", strtotime($newspaperID->publishing_time));
 <div class="box box-primary">
     <!-- box-header -->
     <div class="box-header">
-        <h3 class="box-title">Edit Newspaper</h3>
+        <h3 class="box-title">{{ trans('sentence.edit_newspaper') }}</h3>
     </div><!-- /.box-header -->
     <!-- form start -->
     <!-- <form role="form"> -->
@@ -57,12 +57,12 @@ $publish_date = date("Y-m-d", strtotime($newspaperID->publishing_time));
 
         <!-- newspaperid -->
         <div class="form-group">
-            <label>Newspaper ID</label>
+            <label>{{ trans('sentence.newspaper_id') }}</label>
             <input type="text" id="NewspaperID" name="NewspaperID" placeholder="Enter ..." class="form-control" value="{{$newspaperID->id}}" readonly="">
         </div>
         <!-- newspaper date -->
         <div class="form-group">
-            <label for="exampleInputEmail1">Newspaper date</label>
+            <label for="exampleInputEmail1">{{ trans('sentence.newspaper_date') }}</label>
             <div class="input-group">
                 <div class="input-group-addon">
                     <i class="fa fa-calendar"></i>
@@ -76,7 +76,7 @@ $publish_date = date("Y-m-d", strtotime($newspaperID->publishing_time));
         </div>
         <!-- number of pages -->
         <div class="form-group">
-            <label for="exampleInputPassword1">No of pages</label>
+            <label for="exampleInputPassword1">{{ trans('sentence.no_of_pages') }}</label>
             <div class="input-group">
                 <div class="input-group-addon">
                     <i class="fa fa-file-o"></i>
@@ -90,7 +90,7 @@ $publish_date = date("Y-m-d", strtotime($newspaperID->publishing_time));
         </div>
         <!-- publish date -->
         <div class="form-group">
-            <label for="exampleInputFile">Publish date & time</label>
+            <label for="exampleInputFile">{{ trans('sentence.publish_date_and_time') }}</label>
             <div class="input-group">
                 <div class="input-group-addon">
                     <i class="fa fa-clock-o"></i>
@@ -104,13 +104,13 @@ $publish_date = date("Y-m-d", strtotime($newspaperID->publishing_time));
         </div>
         <!-- checkbox -->
         <div class="checkbox">
-            <label for="exampleInputFile">Status</label>
-            {{ Form::select('status', array('1' => 'Active', '0' => 'Inactive'), $newspaperID->status,array('class' => 'form-control')) }}        
+            <label for="exampleInputFile">{{ trans('sentence.status') }}</label>
+            {{ Form::select('status', array('1' => trans('sentence.active'), '0' => trans('sentence.inactive')), $newspaperID->status,array('class' => 'form-control')) }}        
         </div>
     </div><!-- /.box-body -->
     <!-- footer -->
     <div class="box-footer">
-        <button type="submit" class="btn btn-primary">Update</button>
+        <button type="submit" class="btn btn-primary">{{ trans('sentence.update') }}</button>
     </div>
     {{ Form::close() }}
     <!-- /form -->

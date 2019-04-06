@@ -286,7 +286,7 @@ class AccountController extends BaseController {
                 //if password saved redirect to succcesss
                 if ($user->save()) {
                     try {
-                        return redirect('ep-admin/account/change-password')->with('success', 'Your password has been changed.');
+                        return redirect('ep-admin/account/change-password')->with('success', trans('sentence.your_password_has_been_changed'));
 
                     } catch (Exception $e) {
                         return Redirect::route('400');
@@ -296,7 +296,7 @@ class AccountController extends BaseController {
             else {
                 try {
                     return Redirect::route('account-change-password')
-                                    ->with('fails', 'your old password is incorrect.');
+                                    ->with('fails', trans('sentence.your_old_password_is_incorrect'));
                 } catch (Exception $e) {
                     return Redirect::route('500');
                 }
@@ -304,7 +304,7 @@ class AccountController extends BaseController {
         }
         try {
             return Redirect::route('account-change-password')
-                            ->with('fails', 'your password could not be changed.');
+                            ->with('fails',trans('sentence.your_password_could_not_be_changed'));
         } catch (Exception $e) {
             return Redirect::route('500');
         }

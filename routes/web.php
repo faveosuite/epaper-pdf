@@ -51,7 +51,7 @@ Route::group(array('before' => 'auth'), function() {
     Route::post('ep-admin/admin/create',[ 'as' => 'admin.create', 'uses' => 'core\AccountController@postAdmin' ]);
 
 //logout
-    Route::get('logout', '\App\Http\Controllers\Auth\LoginController@logout');   
+    Route::get('logout', '\App\Http\Controllers\Auth\LoginController@logout'); 
 
 //home--------------------------------------------------
     Route::get('ep-admin/newspaper/list', ['as' => 'home', 'uses' => 'core\HomeController@home']);
@@ -166,6 +166,5 @@ Route::get('/{year}/{month}/{date}/{pageno}', 'core\ClientController@listPageno'
 
 Route::get('/NewspaperNotFound' , ['as'=>'notfound','uses'=>'core\ClientController@NewspaperNotfound']);
 
-// App::error(function(Exception $e) {
-//     return Redirect::route('404');
-// });
+//to change langugae
+Route::get('lang/{locale}', 'core\LanguageController@lang');  

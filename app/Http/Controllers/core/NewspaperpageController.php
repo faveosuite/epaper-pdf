@@ -55,7 +55,7 @@ class NewspaperpageController extends BaseController {
             try{
                 $news = $request->toArray();
                 NewsPaperPage::updateOrCreate(['newspaper_id' => $request->newspaper_id, 'page_no'=> $request->page_no ], $news);
-                return response()->json(['success' => 'Successfully Updated']);
+                return response()->json(['success' => trans('sentence.updated_successfully')]);
             }catch(\Exception $ex){
                 return response()->json(['errors', $ex->getMessage()]);
             }             
@@ -180,9 +180,9 @@ class NewspaperpageController extends BaseController {
                 $page->save();
 
                 try {
-                    return Redirect::route('newspaperpagelist', Input::get('newspaperid'))->with('success', 'Edited Successfully');
+                    return Redirect::route('newspaperpagelist', Input::get('newspaperid'))->with('success', trans('sentence.updated_successfully'));
                 } catch (Exception $e) {
-                    return Redirect::route('newspaperpagelist', Input::get('newspaperid'))->with('success', 'Edited Successfully');
+                    return Redirect::route('newspaperpagelist', Input::get('newspaperid'))->with('success', trans('sentence.updated_successfully'));
                 }
             }
         }
@@ -223,9 +223,9 @@ class NewspaperpageController extends BaseController {
             $newspaperpage = NewsPaperPage::findOrFail(Input::get('id'));
             $newspaperpage->delete();
             try {
-                return Redirect::route('newspaperpagelist', Input::get('newspaperID'))->with('success', 'Deleted Successfully');
+                return Redirect::route('newspaperpagelist', Input::get('newspaperID'))->with('success',trans('sentence.deleted_successfully'));
             } catch (Exception $e) {
-                return Redirect::route('newspaperpagelist', Input::get('newspaperID'))->with('success', 'Deleted Successfully');
+                return Redirect::route('newspaperpagelist', Input::get('newspaperID'))->with('success', trans('sentence.deleted_successfully'));
             }
         }
 

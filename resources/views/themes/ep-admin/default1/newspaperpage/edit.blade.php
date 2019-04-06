@@ -10,9 +10,9 @@
 <!-- breadcrumbs -->
 @section('breadcrumbs')
 <ol class="breadcrumb">
-    <li><a href="{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> Home</a></li>
-    <li class="active">Newspaperpage</li>
-    <li class="active">Edit</li>
+    <li><a href="{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i>{{ trans('sentence.home') }}</a></li>
+    <li class="active">{{ trans('sentence.newspaper_page') }}</li>
+    <li class="active">{{ trans('sentence.edit') }}</li>
 </ol>
 @stop
 <!-- /breadcrumbs -->
@@ -22,7 +22,7 @@
 <div class="box box-primary">
     <!-- box-header -->
     <div class="box-header">
-        <h3 class="box-title">Edit Newspaperpage</h3>
+        <h3 class="box-title">{{ trans('sentence.edit_newspaper_page') }}</h3>
     </div><!-- /.box-header -->
     <!-- if session has errors -->
     <!-- success -->
@@ -51,12 +51,12 @@
     <div class="box-body">
         <!-- newspaperpage id -->
         <div class="form-group">
-            <label>Newspaperpage ID</label>
+            <label>{{ trans('sentence.newspaper_page_id') }}</label>
             <input type="text" id="NewspaperpageID" name="NewspaperpageID" placeholder="Enter ..." class="form-control" value="{{$Page->id}}" readonly=""/>
         </div>
         <!-- newspaper id -->
         <div class="form-group">
-            <label for="exampleInputPassword1">NewspaperID</label>
+            <label for="exampleInputPassword1">{{ trans('sentence.newspaper_id') }}</label>
             <div class="input-group">
                 <div class="input-group-addon">
                     <i class="fa fa-newspaper-o"></i>
@@ -66,7 +66,7 @@
         </div>
         <!-- oage number -->
         <div class="form-group">
-            <label for="exampleInputEmail1">Page No.</label>
+            <label for="exampleInputEmail1">{{ trans('sentence.page_no') }}</label>
             <div class="input-group">
                 <div class="input-group-addon">
                     <i class="fa fa-calendar"></i>
@@ -76,7 +76,7 @@
         </div>
         <!-- filename -->
         <div class="form-group">
-            <label for="exampleInputFile">File Name</label>
+            <label for="exampleInputFile">{{ trans('sentence.file_name') }}</label>
             <div class="input-group">
                 <div class="input-group-addon">
                     <i class="fa fa-clock-o"></i>
@@ -86,13 +86,13 @@
         </div>
         <!-- status -->
         <div class="checkbox">
-            <label for="exampleInputFile">Status</label>
-            {{ Form::select('Status', array('1' => 'Active', '0' => 'Inactive'), $Page->status,array('class' => 'form-control') ) }}
+            <label for="exampleInputFile">{{ trans('sentence.status') }}</label>
+            {{ Form::select('Status', array('1' => trans('sentence.active'), '0' => trans('sentence.inactive')), $Page->status,array('class' => 'form-control') ) }}
         </div>
     </div><!-- /.box-body -->
     <!-- box-footer -->
     <div class="box-footer">
-        <button type="submit" class="btn btn-primary">Update</button>
+        <button type="submit" class="btn btn-primary">{{ trans('sentence.update') }}</button>
     </div>
     <!-- /boxfooter -->
     {{ Form::close() }}
