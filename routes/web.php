@@ -159,7 +159,7 @@ Route::group(array('before' => 'guest'), function() {
 });
 
 //Client
-Route::get('/', 'core\ClientController@listall');
+Route::get('/', 'core\ClientController@listall')->name('list');
 Route::post('/search', 'core\ClientController@search');
 Route::get('/{year}/{month}/{date}/{pageno}', 'core\ClientController@listPageno');
 

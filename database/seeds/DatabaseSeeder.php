@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Seeder;
 use App\models\Country;
+use App\models\Timezone;
 
 class DatabaseSeeder extends Seeder
 {
@@ -12,23 +13,36 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        // $this->call(UsersTableSeeder::class);
-       // $this->countrySeeder();
+          // $this->call(UsersTableSeeder::class);
+          $this->countrySeeder();
+          $this->TimezoneSeeder();
     }
     
 
-    public function countrySeeder(){
+     public function countrySeeder(){
             $countryData = $this->getCountryData();
             if($countryData){
                  foreach ($countryData  as  $value) {
                     $countryCode = $value['country_code'];
                     $countryName =  $value['country_name'];
-                     Country::updateOrCreate( [ 'country_code'=>$countryCode, 'country_name'=>$countryName] ); 
+                     Country::updateOrCreate( [ 'country_code'=> $countryCode, 'country_name'=> $countryName] ); 
                  }         
             } 
-        }
+     }
 
-    public function getCountryData(){
+     public function TimezoneSeeder(){
+            $timezoneData = $this->getTimezoneData();
+            if($timezoneData){
+                 foreach ($timezoneData   as  $value) {
+                    $timezoneName = $value['name'];
+                    $timezoneLocation =  $value['location'];
+                    Timezone::updateOrCreate( [ 'name'=> $timezoneName , 'location'=> $timezoneLocation ] ); 
+                 }         
+            } 
+     }
+
+
+     public function getCountryData(){
         $data = [                       
                     ['country_code'=>'AD', 'country_name'=>'Andorra'],
                     ['country_code'=>'AE', 'country_name'=>'United Arab Emirates'],
@@ -286,6 +300,132 @@ class DatabaseSeeder extends Seeder
             ];
         return $data;  
     }
+
+
+     public function getTimezoneData(){
+
+          $timezone = [
+
+                 ['name' => 'Pacific/Midway','location' => '(GMT-11:00) Midway Island'],
+                 ['name' => 'US/Samoa','location' => '(GMT-11:00) Samoa'],
+                 ['name' => 'US/Hawaii','location' => '(GMT-10:00) Hawaii'],
+                 ['name' => 'US/Alaska','location' => '(GMT-09:00) Alaska'],
+                 ['name' => 'US/Pacific','location' => '(GMT-08:00) Pacific Time (US &amp; Canada)'],
+                 ['name' => 'America/Tijuana','location' => '(GMT-08:00) Tijuana'],
+                 ['name' => 'US/Arizona','location' => '(GMT-07:00) Arizona'],
+                 ['name' => 'US/Mountain','location' => '(GMT-07:00) Mountain Time (US &amp; Canada)'],
+                 ['name' => 'America/Chihuahua','location' => '(GMT-07:00) Chihuahua'],
+                 ['name' => 'America/Mazatlan','location' => '(GMT-07:00) Mazatlan'],
+                 ['name' => 'America/Mexico_City','location' => '(GMT-06:00) Mexico City'],
+                 ['name' => 'America/Monterrey','location' => '(GMT-06:00) Monterrey'],
+                 ['name' => 'America/Santo_Domingo','location' => '(GMT-04:00) Santo_Domingo'],
+                 ['name' => 'Canada/Saskatchewan','location' => '(GMT-06:00) Saskatchewan'],
+                 ['name' => 'US/Central','location' => '(GMT-06:00) Central Time (US &amp; Canada)'],
+                 ['name' => 'US/Eastern','location' => '(GMT-05:00) Eastern Time (US &amp; Canada)'],
+                 ['name' => 'US/East-Indiana','location' => '(GMT-05:00) Indiana (East)'],
+                 ['name' => 'America/Bogota','location' => '(GMT-05:00) Bogota'],
+                 ['name' => 'America/Lima','location' => '(GMT-05:00) Lima'],
+                 ['name' => 'America/Caracas','location' => '(GMT-04:30) Caracas'],
+                 ['name' => 'Canada/Atlantic','location' => '(GMT-04:00) Atlantic Time (Canada)'],
+                 ['name' => 'America/La_Paz','location' => '(GMT-04:00) La Paz'],
+                 ['name' => 'America/Santiago','location' => '(GMT-04:00) Santiago'],
+                 ['name' => 'Canada/Newfoundland','location' => '(GMT-03:30) Newfoundland'],
+                 ['name' => 'America/Buenos_Aires','location' => '(GMT-03:00) Buenos Aires'],
+                 ['name' => 'Greenland','location' => '(GMT-03:00) Greenland'],
+                 ['name' => 'Atlantic/Stanley','location' => '(GMT-02:00) Stanley'],
+                 ['name' => 'Atlantic/Azores','location' => '(GMT-01:00) Azores'],
+                 ['name' => 'Atlantic/Cape_Verde','location' => '(GMT-01:00) Cape Verde Is.'],
+                 ['name' => 'Africa/Casablanca','location' => '(GMT) Casablanca'],
+                 ['name' => 'Europe/Dublin','location' => '(GMT) Dublin'],
+                 ['name' => 'Europe/Lisbon','location' => '(GMT) Lisbon'],
+                 ['name' => 'Europe/London','location' => '(GMT) London'],
+                 ['name' => 'Africa/Monrovia','location' => '(GMT) Monrovia'],
+                 ['name' => 'Europe/Amsterdam','location' => '(GMT+01:00) Amsterdam'],
+                 ['name' => 'Europe/Belgrade','location' => '(GMT+01:00) Belgrade'],
+                 ['name' => 'Europe/Berlin','location' => '(GMT+01:00) Berlin'],
+                 ['name' => 'Europe/Bratislava','location' => '(GMT+01:00) Bratislava'],
+                 ['name' => 'Europe/Brussels','location' => '(GMT+01:00) Brussels'],
+                 ['name' => 'Europe/Budapest','location' => '(GMT+01:00) Budapest'],
+                 ['name' => 'Europe/Copenhagen','location' => '(GMT+01:00) Copenhagen'],
+                 ['name' => 'Europe/Ljubljana','location' => '(GMT+01:00) Ljubljana'],
+                 ['name' => 'Europe/Madrid','location' => '(GMT+01:00) Madrid'],
+                 ['name' => 'Europe/Paris','location' => '(GMT+01:00) Paris'],
+                 ['name' => 'Europe/Prague','location' => '(GMT+01:00) Prague'],
+                 ['name' => 'Europe/Rome','location' => '(GMT+01:00) Rome'],
+                 ['name' => 'Europe/Sarajevo','location' => '(GMT+01:00) Sarajevo'],
+                 ['name' => 'Europe/Skopje','location' => '(GMT+01:00) Skopje'],
+                 ['name' => 'Europe/Stockholm','location' => '(GMT+01:00) Stockholm'],
+                 ['name' => 'Europe/Vienna','location' => '(GMT+01:00) Vienna'],
+                 ['name' => 'Europe/Warsaw','location' => '(GMT+01:00) Warsaw'],
+                 ['name' => 'Europe/Zagreb','location' => '(GMT+01:00) Zagreb'],
+                 ['name' => 'Europe/Athens','location' => '(GMT+02:00) Athens'],
+                 ['name' => 'Europe/Bucharest','location' => '(GMT+02:00) Bucharest'],
+                 ['name' => 'Africa/Cairo','location' => '(GMT+02:00) Cairo'],
+                 ['name' => 'Africa/Harare','location' => '(GMT+02:00) Harare'],
+                 ['name' => 'Europe/Helsinki','location' => '(GMT+02:00) Helsinki'],
+                 ['name' => 'Europe/Istanbul','location' => '(GMT+02:00) Istanbul'],
+                 ['name' => 'Asia/Jerusalem','location' => '(GMT+02:00) Jerusalem'],
+                 ['name' => 'Europe/Kiev','location' => '(GMT+02:00) Kyiv'],
+                 ['name' => 'Europe/Minsk','location' => '(GMT+02:00) Minsk'],
+                 ['name' => 'Europe/Riga','location' => '(GMT+02:00) Riga'],
+                 ['name' => 'Europe/Sofia','location' => '(GMT+02:00) Sofia'],
+                 ['name' => 'Europe/Tallinn','location' => '(GMT+02:00) Tallinn'],
+                 ['name' => 'Europe/Vilnius','location' => '(GMT+02:00) Vilnius'],
+                 ['name' => 'Asia/Baghdad','location' => '(GMT+03:00) Baghdad'],
+                 ['name' => 'Asia/Kuwait','location' => '(GMT+03:00) Kuwait'],
+                 ['name' => 'Africa/Nairobi','location' => '(GMT+03:00) Nairobi'],
+                 ['name' => 'Asia/Riyadh','location' => '(GMT+03:00) Riyadh'],
+                 ['name' => 'Asia/Tehran','location' => '(GMT+03:30) Tehran'],
+                 ['name' => 'Europe/Moscow','location' => '(GMT+04:00) Moscow'],
+                 ['name' => 'Asia/Baku','location' => '(GMT+04:00) Baku'],
+                 ['name' => 'Europe/Volgograd','location' => '(GMT+04:00) Volgograd'],
+                 ['name' => 'Asia/Muscat','location' => '(GMT+04:00) Muscat'],
+                 ['name' => 'Asia/Dubai','location' => '(GMT+04:00) Dubai'],
+                 ['name' => 'Asia/Tbilisi','location' => '(GMT+04:00) Tbilisi'],
+                 ['name' => 'Asia/Yerevan','location' => '(GMT+04:00) Yerevan'],
+                 ['name' => 'Asia/Kabul','location' => '(GMT+04:30) Kabul'],
+                 ['name' => 'Asia/Karachi','location' => '(GMT+05:00) Karachi'],
+                 ['name' => 'Asia/Tashkent','location' => '(GMT+05:00) Tashkent'],
+                 ['name' => 'Asia/Kolkata','location' => '(GMT+05:30) Kolkata'],
+                 ['name' => 'Asia/Kathmandu','location' => '(GMT+05:45) Kathmandu'],
+                 ['name' => 'Asia/Yekaterinburg','location' => '(GMT+06:00) Ekaterinburg'],
+                 ['name' => 'Asia/Almaty','location' => '(GMT+06:00) Almaty'],
+                 ['name' => 'Asia/Dhaka','location' => '(GMT+06:00) Dhaka'],
+                 ['name' => 'Asia/Novosibirsk','location' => '(GMT+07:00) Novosibirsk'],
+                 ['name' => 'Asia/Bangkok','location' => '(GMT+07:00) Bangkok'],
+                 ['name' => 'Asia/Ho_Chi_Minh','location' => '(GMT+07.00) Ho Chi Minh'],
+                 ['name' => 'Asia/Jakarta','location' => '(GMT+07:00) Jakarta'],
+                 ['name' => 'Asia/Krasnoyarsk','location' => '(GMT+08:00) Krasnoyarsk'],
+                 ['name' => 'Asia/Chongqing','location' => '(GMT+08:00) Chongqing'],
+                 ['name' => 'Asia/Hong_Kong','location' => '(GMT+08:00) Hong Kong'],
+                 ['name' => 'Asia/Kuala_Lumpur','location' => '(GMT+08:00) Kuala Lumpur'],
+                 ['name' => 'Australia/Perth','location' => '(GMT+08:00) Perth'],
+                 ['name' => 'Asia/Singapore','location' => '(GMT+08:00) Singapore'],
+                 ['name' => 'Asia/Taipei','location' => '(GMT+08:00) Taipei'],
+                 ['name' => 'Asia/Ulaanbaatar','location' => '(GMT+08:00) Ulaan Bataar'],
+                 ['name' => 'Asia/Urumqi','location' => '(GMT+08:00) Urumqi'],
+                 ['name' => 'Asia/Irkutsk','location' => '(GMT+09:00) Irkutsk'],
+                 ['name' => 'Asia/Seoul','location' => '(GMT+09:00) Seoul'],
+                 ['name' => 'Asia/Tokyo','location' => '(GMT+09:00) Tokyo'],
+                 ['name' => 'Australia/Adelaide','location' => '(GMT+09:30) Adelaide'],
+                 ['name' => 'Australia/Darwin','location' => '(GMT+09:30) Darwin'],
+                 ['name' => 'Asia/Yakutsk','location' => '(GMT+10:00) Yakutsk'],
+                 ['name' => 'Australia/Brisbane','location' => '(GMT+10:00) Brisbane'],
+                 ['name' => 'Australia/Canberra','location' => '(GMT+10:00) Canberra'],
+                 ['name' => 'Pacific/Guam','location' => '(GMT+10:00) Guam'],
+                 ['name' => 'Australia/Hobart','location' => '(GMT+10:00) Hobart'],
+                 ['name' => 'Australia/Melbourne','location' => '(GMT+10:00) Melbourne'],
+                 ['name' => 'Pacific/Port_Moresby','location' => '(GMT+10:00) Port Moresby'],
+                 ['name' => 'Australia/Sydney','location' => '(GMT+10:00) Sydney'],
+                 ['name' => 'Asia/Vladivostok','location' => '(GMT+11:00) Vladivostok'],
+                 ['name' => 'Asia/Magadan','location' => '(GMT+12:00) Magadan'],
+                 ['name' => 'Pacific/Auckland','location' => '(GMT+12:00) Auckland'],
+                 ['name' => 'Pacific/Fiji','location' => '(GMT+12:00) Fiji']
+
+            ];
+
+          return $timezone;  
+     }
 
 
 
