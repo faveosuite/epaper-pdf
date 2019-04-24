@@ -1,6 +1,10 @@
 <?php
 
 
+Route::post('pre-license', [
+    'as' => 'licAgreement',
+    'uses' => 'Installer\InstallController@licAgreement'
+]);
  
 //Installation
 Route::get('/step1', [

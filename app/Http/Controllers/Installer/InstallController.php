@@ -40,6 +40,39 @@ use App\Http\Controllers\core\LanguageController;
 class InstallController extends Controller
 {
 
+   
+    /**
+     * Get License Agreement Page
+     * @return type view
+     */
+    public function licAgreement(Request $request)
+    {
+        dd('fgdg');
+         if (Session::has('fails')) {
+            Session::flush();
+         }
+          $count = 0;
+        //Check if any errors are being sent from probe.php
+        $errorCount = $request->input('count');
+        if($errorCount == "0" && $errorCount == 0) {
+             if (Cache::get('step4') == 'step4') {
+            return Redirect::route('account');
+        }
+        // checking if the installation is running for the first time or not
+        if (isInstall()) {
+            return redirect('/auth/login');
+        } else {
+                \Cache::flush();
+                Artisan::call('config:clear');
+                \Cache::forever('pre-license', 'pre-license');
+                 return Redirect::route('licence');
+         }
+        } else {
+            return redirect()->back();
+        }
+    }
+
+
     /**
      * Get Licence (step 1).
      *
@@ -161,7 +194,7 @@ class InstallController extends Controller
         // Set variables fetched from input request
         $email = $request->email;
         Session::put('email', $email);
-
+        $path = url('/');
         $lang_path = base_path('resources/lang');
 
         //check user input language package is available or not in the system
@@ -174,10 +207,11 @@ class InstallController extends Controller
         $options = [ ['option_name'=>'admin_email', 'option_value'=> $request->email],
                      ['option_name'=>'password', 'option_value'=> Hash::make($request->email)],
                      ['option_name'=>'timezone_string', 'option_value'=> $request->timezone],
-                     ['option_name'=>'sitename', 'option_value'=> 'e Paper manage'],
+                     ['option_name'=>'sitename', 'option_value'=> 'e Paper manager'],
                      ['option_name'=>'sitedescription', 'option_value'=> 'Beta version'],
                      ['option_name'=>'date_time_format', 'option_value'=> $request->datetime],
-                     ['option_name'=>'footer', 'option_value'=> 'Ladybirdweb'] ];
+                     ['option_name'=>'footer', 'option_value'=> 'Ladybirdweb'],
+                     ['option_name'=>'url', 'option_value'=> $path] ];
         
         foreach ($options as $key => $value) {
         	Option::create($value);
