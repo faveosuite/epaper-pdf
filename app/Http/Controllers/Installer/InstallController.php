@@ -47,7 +47,6 @@ class InstallController extends Controller
      */
     public function licAgreement(Request $request)
     {
-        dd('fgdg');
          if (Session::has('fails')) {
             Session::flush();
          }
