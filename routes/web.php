@@ -19,6 +19,7 @@
 
 // Route::get('/home', 'HomeController@index')->name('home');
 
+Route::group(['middleware' => ['redirect']], function () {
 
 //Authenticated Group-----------------------------------
 Route::group(array('before' => 'auth'), function() {
@@ -168,3 +169,5 @@ Route::get('/NewspaperNotFound' , ['as'=>'notfound','uses'=>'core\ClientControll
 
 //to change langugae
 Route::get('lang/{locale}', 'core\LanguageController@lang');  
+
+});

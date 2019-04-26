@@ -25,21 +25,21 @@ $extensions = [
     <head>
          <meta name="viewport" content="width=device-width">
          <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-                    <title>HELPDESK</title>
-                    <link href="themes/default/common/images/whitefavicon.png"  rel="shortcut icon" />
-                    <img src="themes/default/common/images/whitelabel.png" alt="faveo" width="200px" height="130px">
+                    <title>Epaper</title>
+                    <link href="ep-content/uploads/media/whitefavicon.png"  rel="shortcut icon" />
+                    <img src="ep-content/uploads/media/logo.png" alt="faveo" width="200px" height="130px">
 
         <!-- <link href="//code.jquery.com/ui/1.11.4/themes/smoothness/jquery.ui.css" rel="stylesheet" /> -->
-        <link href="{{asset('ep-content/installer/css/load-styles.css')}}" rel="stylesheet" type="text/css" />
-        <link href="{{asset('ep-content/installer/css/css.css')}}" rel="stylesheet" type="text/css" />
-        <link href="{{asset('ep-content/installer/css/admin.css')}}" rel="stylesheet" type="text/css" />
-        <link href="{{asset('ep-content/installer/css/setup.css')}}" rel="stylesheet" type="text/css" />
-        <link href="{{asset('ep-content/installer/css/activation.css')}}" rel="stylesheet" type="text/css" />
+        <link href="ep-content/installer/css/load-styles.css" rel="stylesheet" type="text/css" />
+        <link href="ep-content/installer/css/css.css" rel="stylesheet" type="text/css" />
+        <link href="ep-content/installer/css/admin.css" rel="stylesheet" type="text/css" />
+        <link href="ep-content/installer/css/setup.css" rel="stylesheet" type="text/css" />
+        <link href="ep-content/installer/css/activation.css" rel="stylesheet" type="text/css" />
         <!-- <link href="themes/default/common/css/style.css" rel="stylesheet" type="text/css" /> -->
         <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
-        <link href="{{asset('ep-content/installer/css/ggpopover.css')}}" rel="stylesheet" type="text/css" />
-        <link href="{{asset('ep-content/installer/css/prism.css')}}" rel="stylesheet" type="text/css" />
-        <link href="{{asset('ep-content/installer/css/chosen.css')}}" rel="stylesheet" type="text/css" />
+        <link href="ep-content/installer/css/ggpopover.css" rel="stylesheet" type="text/css" />
+        <link href="ep-content/installer/css/prism.css" rel="stylesheet" type="text/css" />
+        <link href="ep-content/installer/css/chosen.css" rel="stylesheet" type="text/css" />
         <ol class="setup-steps">
          <li class="active">Server Requirements</li>     
         <li class="@yield('license')">License Agreement</li>
@@ -111,7 +111,7 @@ $extensions = [
     <body>
         <div class="setup-content">
         <div style="height: auto; width: 500; margin: auto;">
-            <h1 style="text-align: center; color: #71BEE3">Faveo Probe</h1>
+            <h1 style="text-align: center; color: #71BEE3">Epaper Probe</h1>
             <?php
             $errorCount = 0;
             // var_export(__DIR__);
@@ -221,7 +221,7 @@ $extensions = [
                 <tr>
                     <td style="border: 1px solid #ffffff;"> </td>
                     <td style="border: 1px solid #ffffff;">
-                    <form action="{{ url('pre-license') }}" method="post"  class="border-line">
+                    <form action="pre-license" method="post"  class="border-line">
                          <input type="hidden" name="count" value="<?php echo $errorCount ;?>">
                     <p class="setup-actions step"><?= $display ?></p>                                                                                                   
                     </form>
@@ -234,15 +234,15 @@ $extensions = [
                   <span class="hide" style="text-align: center;"> Copyright &copy; 2015 - <?php echo date('Y')?>. Ladybird Web Solution Pvt Ltd. All rights reserved. Powered by <a target="_blank" href="https://www.faveohelpdesk.com/">Faveo </a></span>
 
  </body>
-        <script src="themes/default/common/js/ggpopover.js" type="text/javascript"></script>
+        <script src="ep-content/installer/js/ggpopover.js" type="text/javascript"></script>
 
     <script type="text/javascript">
         $('[data-toggle="popover"]').ggpopover();
     </script>
   
-    <script src="{{asset('ep-content/installer/js/chosen-jquery.js')}}" type="text/javascript"></script>
-    <script src="{{asset('ep-content/installer/js/prism.js')}}" type="text/javascript"></script>
-    <script src="{{asset('ep-content/installer/js/bootstrap.js')}}" type="text/javascript"></script>
+    <script src="ep-content/installer/js/chosen-jquery.js" type="text/javascript"></script>
+    <script src="ep-content/installer/js/prism.js" type="text/javascript"></script>
+    <script src="ep-content/installer/js/bootstrap.js" type="text/javascript"></script>
          <script type="text/javascript">
         localStorage.setItem('LANGUAGE', '{{Lang::getLocale()}}');
         var config = {

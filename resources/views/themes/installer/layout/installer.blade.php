@@ -3,7 +3,7 @@
         <meta name="viewport" content="width=device-width">
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         
-        <link href="{{asset('css','ep-content/installer/css/jquery.ui.css')}}" rel="stylesheet" />
+        <link href="{{asset('ep-content/installer/css/jquery.ui.css')}}" rel="stylesheet" />
         <link href="{{asset('ep-content/installer/css/load-styles.css')}}" rel="stylesheet" type="text/css" />
         <link href="{{asset('ep-content/installer/css/css.css')}}" rel="stylesheet" type="text/css" />
         <link href="{{asset('ep-content/installer/css/admin.css')}}" rel="stylesheet" type="text/css" />
@@ -15,12 +15,9 @@
         <link href="{{asset('ep-content/installer/css/prism.css')}}" rel="stylesheet" type="text/css" />
         <link href="{{asset('ep-content/installer/css/chosen.css')}}" rel="stylesheet" type="text/css" />
         <script src="{{asset('ep-content/installer/js/jquery-3.1.1.min.js')}}" type="text/javascript"></script>
-
-
-
     </head>
     <body class="setup wp-core-ui">
-        <center><a href="http://www.faveohelpdesk.com">
+        <center><a href="#">
         <img src="{{ asset('ep-content/uploads/media/logo.png') }}" alt="faveo" width="200px" height="130px" style="margin-bottom: 20px;">
 
 
@@ -38,8 +35,9 @@
     </div>
 
 
-    <p style="text-align: center;"> Copyright &copy; 2015 - <?php echo date('Y')?> · Ladybird Web Solution Pvt Ltd.  {!! Lang::get('lang.all_rights_reserved') !!}. {!! Lang::get('lang.powered_by') !!} <a target="_blank" href="http://www.faveohelpdesk.com">Faveo </a></p>
+    <p style="text-align: center;"> Copyright &copy; 2015 - <?php echo date('Y')?> · Ladybird Web Solution Pvt Ltd.   {{ trans('sentence.all_rights_reserved') }} {!! trans('sentence.powered_by_ladybird') !!} <a target="_blank" href="#">LWS </a></p>
         
+
 
     <script src="{{asset('ep-content/installer/js/ggpopover')}}" type="text/javascript"></script>
     <script type="text/javascript">
