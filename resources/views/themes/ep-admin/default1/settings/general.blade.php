@@ -21,10 +21,11 @@
 {{ Form::open(['url'=> 'ep-admin/settings/general','POST','files'=>true]) }}
 
 <?php
+
 foreach ($options as $op) {
 
     // dateformat
-    if ($op->option_name == "date_format") {
+    if ($op->option_name == "date_time_format") {
         $dateformat = $op->option_value;
     }
     // datetimeformat
@@ -46,10 +47,8 @@ foreach ($options as $op) {
     // timezone
     if ($op->option_name == "timezone_string") {
         $timezonestring = $op->option_value;
-    }
-    // week start
-    if ($op->option_name == "start_of_week") {
-        $startofweek = $op->option_value;
+        $timezonLoc = \App\Models\Timezone::where('name',$timezonestring)->first();
+        $location = $timezonLoc->location;
     }
     // footer
     if ($op->option_name == "footer") {
@@ -155,7 +154,7 @@ foreach ($options as $op) {
                                 <div class="input-group-addon">
                                     <i class="fa fa-envelope"></i>
                                 </div>
-                                <input type="text" class="form-control pull-right" name="adminemail" id="adminemail" value="{{$adminemail}}"/>
+                                <input type="text" class="form-control pull-right" name="admin_email" id="adminemail" value="{{$adminemail}}"/>
                             </div><!-- /.input group -->
                             @if($errors->has('adminemail'))
                             <div class="text-red">    {{$errors->first('adminemail')}}</div>
@@ -171,80 +170,23 @@ foreach ($options as $op) {
                                 <div class="input-group-addon">
                                     <i class="fa  fa-repeat"></i>
                                 </div>
-                                <select class="form-control" name="timezonestring"  id="timezonestring" >
-                                   
+                                <select class="form-control" name="timezone_string"  id="timezonestring" >
+                                <option value="{{$timezonestring}}">&nbsp; {{$location}}&nbsp;&nbsp;{{$timezonestring}}</option>
+                                    @foreach($zones as $zone)
+                                        <option value="{{$zone['name']}}" 
+                                        <?php
+                                             if ($timezonestring == '{{$zone["name"]}}') {
+                                                echo ' selected="selected"';
+                                              } 
+                                        ?> 
+                                        > {{$zone['location']}}  &nbsp;  {{$zone['name']}} </option>
+                                    @endforeach
                                 </select>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-12">
-                    <!-- col-md-6 -->
-                    <div class="col-md-6">
-                        <!-- dateformat -->
-                        <div class="form-group">
-                            <label>Date Format</label>
-                            <div class="radio">
-                                <label class="">
-                                    <input type="radio"  <?php
-                                    if ($dateformat == 'd/m/Y') {
-                                        echo ' checked="checked"';
-                                    }
-                                    ?> value="d/m/Y" name="dateformat" id="dateformat" style="position: absolute; opacity: 0;">
-                                    DD/MM/YYYY
-                                </label>
-                            </div>
-                            <div class="radio">
-                                <label class="">
-                                    <input type="radio"  <?php
-                                    if ($dateformat == 'm/d/Y') {
-                                        echo ' checked="checked"';
-                                    }
-                                    ?> value="m/d/Y" name="dateformat" id="dateformat" style="position: absolute; opacity: 0;">
-                                    MM/DD/YYYY                      
-                                </label>
-                            </div>
-                            <div class="radio">
-                                <label class="">
-                                    <input type="radio"  <?php
-                                    if ($dateformat == 'Y/m/d') {
-                                        echo ' checked="checked"';
-                                    }
-                                    ?> value="Y/m/d" name="dateformat" id="dateformat" style="position: absolute; opacity: 0;">
-                                    YYYY/MM/DD                    
-                                </label>
-                            </div>
-                            <!--   <div class="radio">
-                                                  <label class="">
-                                                      <input type="radio"  <?php
-                            if ($dateformat == 'd.m.Y') {
-                                echo ' checked="checked"';
-                            }
-                            ?> value="d.m.Y" name="dateformat" id="dateformat" style="position: absolute; opacity: 0;">
-                                                      DD.MM.YYYY               
-                                                  </label>
-                              </div>
-                              <div class="radio">
-                                                  <label class="">
-                                                      <input type="radio"  <?php
-                            if ($dateformat == 'm.d.Y') {
-                                echo ' checked="checked"';
-                            }
-                            ?> value="m.d.Y" name="dateformat" id="dateformat" style="position: absolute; opacity: 0;">
-                                                      MM.DD.YYYY              
-                                                  </label>
-                              </div>
-                              <div class="radio">
-                                                  <label class="">
-                                                      <input type="radio"  <?php
-                            if ($dateformat == 'Y.m.d') {
-                                echo ' checked="checked"';
-                            }
-                            ?> value="Y.m.d" name="dateformat" id="dateformat" style="position: absolute; opacity: 0;">
-                                                      YYYY.MM.DD               
-                                                  </label>
-                              </div> -->
-                        </div>
-                    </div>
+                  
                     <!-- col-md-6 -->
                     <div class="col-md-6">
                         <!-- datetime format -->
@@ -256,7 +198,7 @@ foreach ($options as $op) {
                                     if ($datetimeformat == 'd/m/Y H:i') {
                                         echo ' checked="checked"';
                                     }
-                                    ?> value="d/m/Y H:i"  name="datetimeformat" id="datetimeformat" style="position: absolute; opacity: 0;">
+                                    ?> value="d/m/Y H:i"  name="date_time_format" id="datetimeformat" style="position: absolute; opacity: 0;">
                                     DD/MM/YYYY &nbsp;  H:I 
                                 </label>
                             </div>
@@ -266,7 +208,7 @@ foreach ($options as $op) {
                                     if ($datetimeformat == 'm/d/Y H:i') {
                                         echo ' checked="checked"';
                                     }
-                                    ?> value="m/d/Y H:i" name="datetimeformat" id="datetimeformat" style="position: absolute; opacity: 0;">
+                                    ?> value="m/d/Y H:i" name="date_time_format" id="datetimeformat" style="position: absolute; opacity: 0;">
                                     MM/DD/YYYY &nbsp;  H:I
                                 </label>
                             </div>
@@ -276,89 +218,14 @@ foreach ($options as $op) {
                                     if ($datetimeformat == 'Y/m/d H:i') {
                                         echo ' checked="checked"';
                                     }
-                                    ?> value="Y/m/d H:i" name="datetimeformat" id="datetimeformat" style="position: absolute; opacity: 0;">
+                                    ?> value="Y/m/d H:i" name="date_time_format" id="datetimeformat" style="position: absolute; opacity: 0;">
                                     YYYY/MM/DD &nbsp;  H:I
                                 </label>
                             </div>
-                            <!-- <div class="radio">
-                                                <label class="">
-                                                    <input type="radio"  <?php
-                            if ($datetimeformat == 'd.m.Y H:i') {
-                                echo ' checked="checked"';
-                            }
-                            ?> value="d.m.Y H:i" name="datetimeformat" id="datetimeformat" style="position: absolute; opacity: 0;">
-                                                        DD.MM.YYYY &nbsp;  H:I
-                                                </label>
-                            </div>
-                            <div class="radio">
-                                                <label class="">
-                                                    <input type="radio"  <?php
-                            if ($datetimeformat == 'm.d.Y H:i') {
-                                echo ' checked="checked"';
-                            }
-                            ?> value="m.d.Y H:i" name="datetimeformat" id="datetimeformat" style="position: absolute; opacity: 0;">
-                                                        MM.DD.YYYY &nbsp;  H:I
-                                                </label>
-                            </div>
-                            <div class="radio">
-                                                <label class="">
-                                                    <input type="radio"  <?php
-                            if ($datetimeformat == 'Y.m.d H:i') {
-                                echo ' checked="checked"';
-                            }
-                            ?> value="Y.m.d H:i" name="datetimeformat" id="datetimeformat" style="position: absolute; opacity: 0;">
-                                                        YYYY.MM.DD &nbsp;  H:I
-                                                </label>
-                            </div> -->
                         </div>
                     </div>
                     <!-- col-md-6 -->
                     </div>
-                    <!-- /col-md-12 -->
-                    <div class="col-md-6">
-                        <!-- week starts on -->
-                        <div class="form-group">
-                            <label>Week Starts On</label>
-                            <select class="form-control"  name="startofweek" id="startofweek"  value="{{$startofweek}}" required>
-                                <option <?php
-                                if ($startofweek == '1') {
-                                    echo ' selected="selected"';
-                                }
-                                ?> value="1">Sunday</option>
-                                <option <?php
-                                if ($startofweek == '2') {
-                                    echo ' selected="selected"';
-                                }
-                                ?> value="2">Monday</option>
-                                <option <?php
-                                if ($startofweek == '3') {
-                                    echo ' selected="selected"';
-                                }
-                                ?> value="3">Tuesday</option>
-                                <option <?php
-                                if ($startofweek == '4') {
-                                    echo ' selected="selected"';
-                                }
-                                ?> value="4">Wednesday</option>
-                                <option <?php
-                                if ($startofweek == '5') {
-                                    echo ' selected="selected"';
-                                }
-                                ?> value="5">Thursday</option>
-                                <option <?php
-                                if ($startofweek == '6') {
-                                    echo ' selected="selected"';
-                                }
-                                ?> value="6">Friday</option>
-                                <option <?php
-                                if ($startofweek == '7') {
-                                    echo ' selected="selected"';
-                                }
-                                ?> value="7">Saturday</option>                
-                            </select>
-                        </div>
-                    </div>
-                    <!-- /col-md-6 -->
                     <!-- col-md-6 -->
                     <div class="col-md-6">
 
@@ -377,26 +244,6 @@ foreach ($options as $op) {
                         </div>
                     </div>
                     <!-- /.col-md-6 -->
-
-                    <!-- col-md-6 -->
-                    <div class="col-md-6">
-                     <!-- logo upload -->
-                        <div  class="form-group">
-                            <label>Logo</label><br>
-                            <div class="btn btn-default btn-file" style="color:blue">file
-                                <input  type ="file" name="file" id="file" style="color:blue" > 
-                            </div>                        
-                            <!-- if uploading errors -->
-                            @if($errors->has('file'))
-                                <div class="text-red"> 
-                                    {{$errors->first('file')}}
-                                </div>
-                            @endif                    
-                            &nbsp;&nbsp;&nbsp;&nbsp;<label>Use Logo</label>
-                            &nbsp;&nbsp;<input class="icheckbox" type="checkbox" <?php if($uselogo=='on') { echo 'checked="checked"'; } ?> name="uselogo">
-
-                        </div>
-                    </div>
                 </div>
             </div>
             <!--</div> /.box-body -->

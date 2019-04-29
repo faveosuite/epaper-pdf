@@ -3,8 +3,11 @@
 namespace App\Http\Controllers\core;
 use App\Http\Controllers\core\BaseController;
 use App\models\Option;
+use App\models\Timezone;
 use Auth;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Http\Request;
+use Validator;
 use App\Http\Controllers\core\BaseController as  NewBaseController ;
 
 /**
@@ -32,15 +35,12 @@ class SettingController extends NewBaseController {
     public function generalEdit() {
 
         $options = Option::all();
-        //if (Auth::check()) {
-            // if (Auth::user()->authority == "admin") {
+        $zones = Timezone::orderBy('name', 'ASC')->get()->toArray();
                 try {
-                    return view('themes/ep-admin/default1/settings/general', compact('options'));
+                    return view('themes/ep-admin/default1/settings/general', compact('options','zones'));
                 } catch (Exception $e) {
                     return Redirect::route('401');
                 }
-            // }
-        //}
         return Redirect::route('401');
     }
 
@@ -49,28 +49,17 @@ class SettingController extends NewBaseController {
      *
      * @return View
      */
-    public function generalupdate() {
+    public function generalupdate(Request $request) {
 
-        $data = Input::all();
-        $rules = array(
-            'sitename'              => 'required',
-            'sitedescription'       => 'required',
-            // 'home' => 'required',
-            // 'siteurl' => 'required',
-            'adminemail'            => 'required',
-            'timezonestring'        => 'required',
-            'dateformat'            => 'required',
-            'datetimeformat'        => 'required',
-            'startofweek'           => 'required',
-            'port'                  => 'required',
-            'host'                  => 'required',
-            'encryption'            => 'required',
-            'username'              => 'required',
-            'password'              => 'required',
-            'footer'                => 'required',
-            'file'                  => 'mimes:png',
-            'uselogo'               =>  ''
-        );
+        $data = $request->all();
+        $rules = [
+            'admin_email'      => 'required',
+            'timezone_string'  => 'required',
+            'sitename'         => 'required',
+            'sitedescription'  => 'required',
+            'date_time_format' => 'required',
+            'footer'           => 'required',
+        ];
         $validator = Validator::make($data, $rules);
         if ($validator->fails()) {
             try {
@@ -79,102 +68,75 @@ class SettingController extends NewBaseController {
                 return Redirect::route('400');
             }
         } else {
-            $sitename = Option::find('5');
-            $sitename->option_value = Input::get('sitename');
-            $sitename->save();
-
-            $sitedescription = Option::find('6');
-            $sitedescription->option_value = Input::get('sitedescription');
-            $sitedescription->save();
-
-
-            $adminemail = Option::find('7');
-            $adminemail->option_value = Input::get('adminemail');
-            $adminemail->save();
-
-            $timezonestring = Option::find('14');
-            $timezonestring->option_value = Input::get('timezonestring');
-            $timezonestring->save();
-
-            $dateformat = Option::find('2');
-            $dateformat->option_value = Input::get('dateformat');
-            $dateformat->save();
-
-            $datetimeformat = Option::find('4');
-            $datetimeformat->option_value = Input::get('datetimeformat');
-            $datetimeformat->save();
-
-            $startofweek = Option::find('17');
-            $startofweek->option_value = Input::get('startofweek');
-            $startofweek->save();
-            
-            $footer = Option::find('24');
-            $footer->option_value = Input::get('footer');
-            $footer->save();
-
-            // use logo
-            $uselogo = Option::find('25');
-            $uselogo->option_value = Input::get('uselogo');
-            $uselogo->save();
-
-            /*-----------------------------------------------
-             |  SMTP Configuration
-             |-----------------------------------------------  
-             |   The SMPT data are requested by the admin to 
-             |   mail or any other emailing techniques required
-             |  
-             |  
-             */
-
-            $port=Input::get('port');
-            $host=Input::get('host');
-            $encryption=Input::get('encryption');
-            $username=Input::get('username');
-            $password=Input::get('password');
-            // use port
-            $port = Option::find('19');
-            $port->option_value = Input::get('port');
-            $port->save();
-            // use host
-            $host = Option::find('20');
-            $host->option_value = Input::get('host');
-            $host->save();
-            // use host
-            $encryption = Option::find('21');
-            $encryption->option_value = Input::get('encryption');
-            $encryption->save();
-            // use host
-            $username = Option::find('22');
-            $username->option_value = Input::get('username');
-            $username->save();
-            // use host
-            $password = Option::find('23');
-            $password->option_value = Input::get('password');
-            $password->save();
+             
+            $options = Option::where('option_name','admin_email')->update(['option_value' =>$request->admin_email]);
+            $options = Option::where('option_name','timezone_string')->update(['option_value' =>$request->timezone_string]);
+            $options = Option::where('option_name','sitename')->update(['option_value' =>$request->sitename]);
+            $options = Option::where('option_name','sitedescription')->update(['option_value' =>$request->sitedescription]);
+            $options = Option::where('option_name','date_time_format')->update(['option_value' =>$request->date_time_format]);
+            $options = Option::where('option_name','footer')->update(['option_value' =>$request->footer]);
+        
 
 
 
-            /*-----------------------------------------------
-             |  Logo File Upload
-             |-----------------------------------------------  
-             |   Logo file path  is set to upload the  logo 
-             |   and save the logo name in the database
-             |   and further logo name in requested from 
-             |   database  
-             |  
-             */
-            if((Input::file('file'))!=null)
-            {
-            //Upload path is stored in a variable                
-            $upload_path= '../../../../public/ep-content/uploads/';                     
-            // $upload_path= '/uploads';                     
-            //moving the uploaded pdf file in the uploads/year/month/day directory    
-            $suc=Input::file('file')->move(__DIR__.'../../../../public/ep-content/uploads/media/',Input::file('file')->getClientOriginalName());
+            // /*-----------------------------------------------
+            //  |  SMTP Configuration
+            //  |-----------------------------------------------  
+            //  |   The SMPT data are requested by the admin to 
+            //  |   mail or any other emailing techniques required
+            //  |  
+            //  |  
+            //  */
 
-            $options = Option::find('26');
-            $options->option_value=Input::file('file')->getClientOriginalName();
-            $options->save();
-            }
+            // $port=Input::get('port');
+            // $host=Input::get('host');
+            // $encryption=Input::get('encryption');
+            // $username=Input::get('username');
+            // $password=Input::get('password');
+            // // use port
+            // $port = Option::find('19');
+            // $port->option_value = Input::get('port');
+            // $port->save();
+            // // use host
+            // $host = Option::find('20');
+            // $host->option_value = Input::get('host');
+            // $host->save();
+            // // use host
+            // $encryption = Option::find('21');
+            // $encryption->option_value = Input::get('encryption');
+            // $encryption->save();
+            // // use host
+            // $username = Option::find('22');
+            // $username->option_value = Input::get('username');
+            // $username->save();
+            // // use host
+            // $password = Option::find('23');
+            // $password->option_value = Input::get('password');
+            // $password->save();
+
+
+
+            // /*-----------------------------------------------
+            //  |  Logo File Upload
+            //  |-----------------------------------------------  
+            //  |   Logo file path  is set to upload the  logo 
+            //  |   and save the logo name in the database
+            //  |   and further logo name in requested from 
+            //  |   database  
+            //  |  
+            //  */
+            // if((Input::file('file'))!=null)
+            // {
+            // //Upload path is stored in a variable                
+            // $upload_path= '../../../../public/ep-content/uploads/';                     
+            // // $upload_path= '/uploads';                     
+            // //moving the uploaded pdf file in the uploads/year/month/day directory    
+            // $suc=Input::file('file')->move(__DIR__.'../../../../public/ep-content/uploads/media/',Input::file('file')->getClientOriginalName());
+
+            // $options = Option::find('26');
+            // $options->option_value=Input::file('file')->getClientOriginalName();
+            // $options->save();
+            // }
 
 
             try {

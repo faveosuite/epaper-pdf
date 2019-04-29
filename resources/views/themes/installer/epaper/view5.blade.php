@@ -200,11 +200,7 @@ active
                                                  //
                                     foreach ($timezonesList as $timezone) {
                                     $location = $timezone->location;
-                                    $start  = strpos($location, '(');
-                                    $end    = strpos($location, ')', $start + 1);
-                                    $length = $end - $start;
-                                    $result = substr($location, $start + 1, $length - 1);
-                                    $display[] = (['id'=>$timezone->name ,'name'=> '('.$result.')'.' '.$timezone->name]);
+                                    $display[] = (['id'=>$timezone->name ,'name'=> '('.$location.')'.' '.$timezone->name]);
                                     }
                                      //for display 
                                     $timezones = array_column($display,'name','id');
