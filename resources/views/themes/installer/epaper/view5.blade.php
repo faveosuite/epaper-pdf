@@ -195,22 +195,10 @@ active
                             Timezone
                         </td>
 
-                                  <?php  
-                                    $timezonesList = \App\models\Timezone::orderBy('id','ASC')->get();
-                                                 //
-                                    foreach ($timezonesList as $timezone) {
-                                    $location = $timezone->location;
-                                    $display[] = (['id'=>$timezone->name ,'name'=> '('.$location.')'.' '.$timezone->name]);
-                                    }
-                                     //for display 
-                                    $timezones = array_column($display,'name','id');
-
-                                  ?>
                         <td>
                             <div class="side-by-side clearfix">
                                 <div>
-
-                     {!! Form::select('timezone', ['Choose'=>$timezones],null,['class' => 'chosen-select selectpicker','required','data-live-search'=>'true','data-live-search-placeholder'=>'Search','style'=>'width:295px;']) !!}
+                            {!!Form::select('timezone',['Choose'=>$timezones],null,['class'=>'form-control selectpicker','data-live-search'=>'true','data-live-search-placeholder'=>'Search','data-dropup-auto'=>'false','data-size'=>'5']) !!}
                                </div>
                             </div>                
                         </td>

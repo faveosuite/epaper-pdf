@@ -39,7 +39,7 @@
         
 
 
-    <script src="{{asset('ep-content/installer/js/ggpopover')}}" type="text/javascript"></script>
+    <script src="{{asset('ep-content/installer/js/ggpopover.js')}}" type="text/javascript"></script>
     <script type="text/javascript">
         $('[data-toggle="popover"]').ggpopover();
     </script>

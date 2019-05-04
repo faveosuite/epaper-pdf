@@ -54,3 +54,92 @@
         }
 
     }
+    
+    /**
+    * This function return time zone name with GMT format  ex:-(GMT-11:00)Pacific/Midway
+    * @return type array
+    */
+
+    function timezoneFormat(){
+
+            $timezonesList = \App\models\Timezone::orderBy('id','ASC')->get();
+
+            foreach ($timezonesList as $timezone) {
+                $display[]=(['id'=>$timezone->id ,'name'=> '('.$timezone->location.')'.' '.$timezone->name]);
+            }
+            //for display
+            return array_column($display,'name','id');
+
+        }
+
+
+    /**
+     * return date into string format according to default timezone and format
+     * @param mixed $date
+     * @param string $format
+     * @param string $tz
+     * @return string
+     */
+    function epaperDate($date = "", $format = "", $tz = "", $change_tz=true)
+    {
+        if (!$date) {
+            $date = \Carbon\Carbon::now();
+        }
+        if (!is_object($date)) {
+            $date = carbon($date);
+        }
+        if (!$format || !$tz) {
+            $DateTimeFormat = App\models\Option::where('option_name','date_time_format')->value('option_value');
+            $TimeZone = App\models\Option::where('option_name','timezone_string')->value('option_value');
+        }
+        if (!$format) {
+            $format = $DateTimeFormat;
+        }
+        if (!$tz) {
+            $tz = timezone();
+        }
+        try {
+            if($change_tz) {
+                 return $date->tz($tz)->format($format);
+            }
+        } catch (\Exception $ex) {
+            return "invalid";
+        }
+    }
+
+    /**
+     * get system timezone
+     * @return string
+     */
+    function timezone()
+    {
+        if (\Auth::check()) {
+            $auth_timezone = \Auth::user()->agent_tzone;
+            if ($auth_timezone && !is_numeric($auth_timezone)) {
+                return \Auth::user()->agent_tzone;
+            }
+        }
+        $optionId = App\models\Option::where('option_name','timezone_string')->value('option_value');
+        $timezoneName = App\models\Timezone::where('id',$optionId)->value('name');
+        $tz     = "UTC";
+        if ($timezoneName) {
+            $tz = $timezoneName;
+        }
+        return $tz;
+    }
+
+
+    /**
+     * get timezone name based on id 
+     * @return string
+     */
+    function getTimezoneName($id){
+        $timezoneName = App\models\Timezone::where('id',$id)->value('name');
+        $name = ($timezoneName) ? $timezoneName : null;
+        return $name;
+    }
+
+
+
+
+
