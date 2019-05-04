@@ -14,7 +14,6 @@
 </ol>
 @stop
 <!-- /breadcrumbs -->
-<!-- conntent -->
 @section('content')
 <!-- form start -->
 <!-- <form role="form"> -->
@@ -46,8 +45,8 @@ foreach ($options as $op) {
     }
     // timezone
     if ($op->option_name == "timezone_string") {
-        $timezonestring = $op->option_value;
-        $timezonLoc = \App\Models\Timezone::where('name',$timezonestring)->first();
+        $timezoneId = $op->option_value;
+        $timezonLoc = \App\Models\Timezone::where('id',$timezoneId)->first();
         $location = $timezonLoc->location;
     }
     // footer
@@ -161,72 +160,8 @@ foreach ($options as $op) {
                             @endif
                         </div>
                     </div>
-                    <!-- col-md-6 -->
-                    <div class="col-md-6">
-                        <!-- timezone -->
-                        <div class="form-group">
-                            <label>Timezone</label>
-                            <div class="input-group">
-                                <div class="input-group-addon">
-                                    <i class="fa  fa-repeat"></i>
-                                </div>
-                                <select class="form-control" name="timezone_string"  id="timezonestring" >
-                                <option value="{{$timezonestring}}">&nbsp; {{$location}}&nbsp;&nbsp;{{$timezonestring}}</option>
-                                    @foreach($zones as $zone)
-                                        <option value="{{$zone['name']}}" 
-                                        <?php
-                                             if ($timezonestring == '{{$zone["name"]}}') {
-                                                echo ' selected="selected"';
-                                              } 
-                                        ?> 
-                                        > {{$zone['location']}}  &nbsp;  {{$zone['name']}} </option>
-                                    @endforeach
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-12">
-                  
-                    <!-- col-md-6 -->
-                    <div class="col-md-6">
-                        <!-- datetime format -->
-                        <div class="form-group">
-                            <label>Date Time Format</label>
-                            <div class="radio">
-                                <label class="">
-                                    <input type="radio"  <?php
-                                    if ($datetimeformat == 'd/m/Y H:i') {
-                                        echo ' checked="checked"';
-                                    }
-                                    ?> value="d/m/Y H:i"  name="date_time_format" id="datetimeformat" style="position: absolute; opacity: 0;">
-                                    DD/MM/YYYY &nbsp;  H:I 
-                                </label>
-                            </div>
-                            <div class="radio">
-                                <label class="">
-                                    <input type="radio"  <?php
-                                    if ($datetimeformat == 'm/d/Y H:i') {
-                                        echo ' checked="checked"';
-                                    }
-                                    ?> value="m/d/Y H:i" name="date_time_format" id="datetimeformat" style="position: absolute; opacity: 0;">
-                                    MM/DD/YYYY &nbsp;  H:I
-                                </label>
-                            </div>
-                            <div class="radio">
-                                <label class="">
-                                    <input type="radio"  <?php
-                                    if ($datetimeformat == 'Y/m/d H:i') {
-                                        echo ' checked="checked"';
-                                    }
-                                    ?> value="Y/m/d H:i" name="date_time_format" id="datetimeformat" style="position: absolute; opacity: 0;">
-                                    YYYY/MM/DD &nbsp;  H:I
-                                </label>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- col-md-6 -->
-                    </div>
-                    <!-- col-md-6 -->
+
+                     <!-- col-md-6 -->
                     <div class="col-md-6">
 
                         <!-- site title -->
@@ -243,7 +178,46 @@ foreach ($options as $op) {
                             @endif
                         </div>
                     </div>
+                    
+                    <!-- col-md-6 -->
+                    <div class="col-md-6">
+                        <!-- datetime format -->
+                        <div class="form-group">
+                            <label>Date Time Format</label>
+                             <select name="date_time_format" id="format" class="form-control selectpicker" onchange="changePreview();">
+                                <option value="d/m/Y H:i" <?php if($date_time_format == 'd/m/Y H:i'){ echo'selected'; }  ?> 
+                                >d/m/Y H:i</option>
+                                <option value="m/d/Y H:i" <?php if($date_time_format == 'm/d/Y H:i'){ echo'selected'; }  ?>   >m/d/Y H:i</option>
+                                <option value="Y/m/d H:i" <?php if($date_time_format == 'Y/m/d H:i'){ echo 'selected';}  ?>   >Y/m/d H:i</option>
+                             </select>
+                        </div>
+                    </div>
+                    
+                    <!-- col-md-6 -->
+                    <div class="col-md-6">
+                        <!-- timezone -->
+                        <div class="form-group">
+                            <label>Timezone</label>
+                            <div class="input-group">
+                                <div class="input-group-addon">
+                                    <i class="fa  fa-repeat"></i>
+                                </div>
+                                {!!Form::select('timezone_string',['Choose'=>$timezones],$selectedTimezone,['class'=>'form-control selectpicker','data-live-search'=>'true','data-live-search-placeholder'=>'Search','data-dropup-auto'=>'false','data-size'=>'5','id'=>'tz', 'onchange'=>'changePreview();']) !!}
+                            </div>
+                        </div>
+                    </div>
+                
+                   
                     <!-- /.col-md-6 -->
+
+                     <!-- col-md-6 -->
+                    <div class="col-md-6">
+                        <!-- datetime format -->
+                        <div class="form-group">
+                            <label>Preview</label><br>
+                            <span class="btn btn-default" style="pointer-events: none;" id="dateformat"></span>
+                        </div>
+                    </div>
                 </div>
             </div>
             <!--</div> /.box-body -->
@@ -364,6 +338,27 @@ foreach ($options as $op) {
         </div>
     </div><!-- /.box -->
 </div>  
+
+<script type="text/javascript">
+changePreview();
+    function changePreview(){
+
+             var format = $('#format').val();
+             var timezone = $('#tz option:selected').text();
+             var tz = timezone.substr(11);
+
+             $.ajax({
+                   url: "{{ url('date/get') }}",
+                   dataType:"html",
+                   data : "format="+format+"&tz="+tz,
+
+                   success:function(date){
+                        $("#dateformat").html(date);
+                    }
+             });
+    }
+
+</script>
 {{ Form::close() }}
 <!-- /form -->
 @stop

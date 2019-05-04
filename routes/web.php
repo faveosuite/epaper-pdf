@@ -169,5 +169,9 @@ Route::get('/NewspaperNotFound' , ['as'=>'notfound','uses'=>'core\ClientControll
 
 //to change langugae
 Route::get('lang/{locale}', 'core\LanguageController@lang');  
+//epaperdate
+Route::get('date/get', function() {
+            return epaperDate("", Illuminate\Support\Facades\Input::get('format'), Illuminate\Support\Facades\Input::get('tz'));
+        });
 
 });

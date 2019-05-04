@@ -160,7 +160,8 @@ class InstallController extends Controller
         // checking if the installation is running for the first time or not
         if (Cache::get('step3') == 'step3') {
             $request->session()->put('step4', $request->input('step4'));
-             return View::make('themes/installer/epaper/view5');
+            $timezones = timezoneFormat();
+             return View::make('themes/installer/epaper/view5',compact('timezones'));
         } else {
             return Redirect::route('configuration');
         }
@@ -216,11 +217,11 @@ class InstallController extends Controller
         	Option::create($value);
          }
 
-        $tzone = Timezone::select('id')->where('name', '=', $request->timezone)->first();
+        $tzone = Timezone::select('id')->where('id', $request->timezone)->first();
         // creating an user
         User::create([ 'id' => 1,'first_name' => $request->firstname,'last_name' => $request->Lastname,
                        'email' => $email,'password'=> Hash::make($request->password),
-                       'agent_tzone' => $tzone->id, 'authority' => 'admin' ]);
+                       'agent_tzone' => $tzone->id, 'date_time_format' =>$request->datetime, 'authority' => 'admin' ]);
 
         Cache::forever('step6', 'step6');
         $this->updateInstalEnv();

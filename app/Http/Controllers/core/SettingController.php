@@ -4,6 +4,8 @@ namespace App\Http\Controllers\core;
 use App\Http\Controllers\core\BaseController;
 use App\models\Option;
 use App\models\Timezone;
+use App\models\DateTimeFormat;
+Use App\User;
 use Auth;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Http\Request;
@@ -33,15 +35,17 @@ class SettingController extends NewBaseController {
      * @return View
      */
     public function generalEdit() {
+        try {
+                 $options = Option::all();
+                 $timezones = timezoneFormat();
+                 $TimezoneModel = Option::where('option_name','timezone_string')->select('option_value')->first();
+                 $selectedTimezone = Timezone::where('id', $TimezoneModel->option_value)->value('id');
+                 $date_time_format = Option::where('option_name','date_time_format')->value('option_value');
 
-        $options = Option::all();
-        $zones = Timezone::orderBy('name', 'ASC')->get()->toArray();
-                try {
-                    return view('themes/ep-admin/default1/settings/general', compact('options','zones'));
-                } catch (Exception $e) {
-                    return Redirect::route('401');
+                 return view('themes/ep-admin/default1/settings/general', compact('options','timezones','selectedTimezone','date_time_format'));
+            }catch (Exception $e) {
+                 return Redirect::route('401');
                 }
-        return Redirect::route('401');
     }
 
     /**
@@ -50,7 +54,6 @@ class SettingController extends NewBaseController {
      * @return View
      */
     public function generalupdate(Request $request) {
-
         $data = $request->all();
         $rules = [
             'admin_email'      => 'required',
@@ -75,6 +78,9 @@ class SettingController extends NewBaseController {
             $options = Option::where('option_name','sitedescription')->update(['option_value' =>$request->sitedescription]);
             $options = Option::where('option_name','date_time_format')->update(['option_value' =>$request->date_time_format]);
             $options = Option::where('option_name','footer')->update(['option_value' =>$request->footer]);
+           //User model timezone update & date timeformat update
+            $authId = Auth::user()->id;
+            User::where('id',$authId)->update(['agent_tzone' => $request->timezone_string,'date_time_format' =>$request->date_time_format]);
         
 
 
