@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Validator;
 use Redirect;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
+Use File;
 
 /**
  * Class: NewspaperController
@@ -115,7 +116,7 @@ class NewspaperController extends BaseController {
                 $newspaper->status = $request->Status;
                 $newspaper->save();
                 //return Redirect::route('newspaperadd')->with('success','Added Successfully');
-                return redirect()->back()->with('success',trans('sentence.added_successfully'));
+                 return Redirect::route('npl')->with('success',trans('sentence.added_successfully'));
             } catch (Exception $e) {
                 return redirect()->back()->with('fails', $e->getMessage());
             }
@@ -156,7 +157,7 @@ class NewspaperController extends BaseController {
                 $publishedDate = date("Y-m-d", strtotime($request->publishing_time));
                 NewsPaper::where('id', $NewspaperID)->Update([ 'date'=> $date, 'publishing_time' => $publishedDate ]);
                 
-                return Redirect::route('newspaperedit', Input::get('NewspaperID'))->with('success', trans('sentence.updated_successfully'));
+                return Redirect::route('npl', Input::get('NewspaperID'))->with('success', trans('sentence.updated_successfully'));
             } catch (Exception $e) {
                 return Redirect::route('newspaperedit', Input::get('NewspaperID'))->with('fails', trans('sentence.invalid_date_fields'));
             }
@@ -185,6 +186,11 @@ class NewspaperController extends BaseController {
         if ($validator->passes()) {
             try {
                 $newspaper = NewsPaper::findOrFail(Input::get('id'));
+                $newspaperDate =  $newspaper->date;
+                $folderPath =getFolderPath($newspaperDate);
+                if($folderPath && $folderPath != null){
+                    File::deleteDirectory($folderPath);
+                }
                 $newspaper->delete();
                 return Redirect::route('npl')->with('success', trans('sentence.deleted_successfully'));
             } catch (Exception $e) {

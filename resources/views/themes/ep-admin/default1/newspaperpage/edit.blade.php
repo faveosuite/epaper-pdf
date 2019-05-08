@@ -85,7 +85,7 @@
             </div><!-- /.input group -->
         </div>
         <!-- status -->
-        <div class="checkbox">
+        <div class="form-group">
             <label for="exampleInputFile">{{ trans('sentence.status') }}</label>
             {{ Form::select('Status', array('1' => trans('sentence.active'), '0' => trans('sentence.inactive')), $Page->status,array('class' => 'form-control') ) }}
         </div>
