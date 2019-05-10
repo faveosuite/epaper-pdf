@@ -87,7 +87,7 @@ class NewspaperController extends BaseController {
     public function add() {
         $options = Option::all();
         try {
-            return view('themes/ep-admin/default1/newspaper/add', compact('options','date'));
+            return view('themes/ep-admin/default1/newspaper/add', compact('options'));
         } catch (Exception $e) {
             return view('themes/ep-admin/default1/newspaper/add', compact('options'));
         }

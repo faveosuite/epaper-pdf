@@ -2,15 +2,15 @@
 <!-- header -->
 @section('PageHeader')
 <h1>
-    Setting
+   {{ trans('sentence.settings') }}
 </h1>
 @stop
 <!-- /header -->
 <!-- breadcrumbs -->
 @section('breadcrumbs')
 <ol class="breadcrumb">
-    <li><a href="{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> Home</a></li>
-    <li class="active">Setting</li>
+    <li><a href="{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> {{ trans('sentence.home') }}</a></li>
+    <li class="active">{{ trans('sentence.settings') }}</li>
 </ol>
 @stop
 <!-- /breadcrumbs -->
@@ -54,11 +54,10 @@ foreach ($options as $op) {
         $footer = $op->option_value;
     }
     //  use logo
-    if($op->option_name=="uselogo")
+    if($op->option_name == "uselogo")
     {
-        $uselogo=$op->option_value;
+        $uselogo = $op->option_value;
     }
-
 }
 ?>
 <!-- if session as errors -->
@@ -85,7 +84,7 @@ foreach ($options as $op) {
     <!-- box-header -->
     <div class="box-header">
         <div class="pull-right">
-            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <button type="submit" class="btn btn-primary" style="margin-bottom: -19px;">{{ trans('sentence.save_changes') }}</button>
             &nbsp;&nbsp;  &nbsp;&nbsp;  &nbsp;&nbsp;  </div>
     </div><!-- /.box-header -->
 
@@ -94,10 +93,10 @@ foreach ($options as $op) {
         <!-- tab -->
         <ul class="nav nav-tabs">
             <li class="active">
-                <a href="#General"  data-toggle="tab">General</a>
+                <a href="#General"  data-toggle="tab">{{ trans('sentence.general') }}</a>
             </li>
             <li>
-                <a href="#SMTP" data-toggle="tab" >SMTP Settings</a>
+                <a href="#SMTP" data-toggle="tab" >{{ trans('sentence.SMTP_settings') }}</a>
             </li>
 
         </ul>
@@ -115,7 +114,7 @@ foreach ($options as $op) {
 
                         <!-- site title -->
                         <div class="form-group">
-                            <label for="exampleInputEmail1">Site Title</label>
+                            <label for="exampleInputEmail1">{{ trans('sentence.site_title') }}</label>
                             <div class="input-group">
                                 <div class="input-group-addon">
                                     <i class="fa fa-calendar"></i>
@@ -132,7 +131,7 @@ foreach ($options as $op) {
 
                         <!-- tagline -->
                         <div class="form-group">
-                            <label for="exampleInputEmail1">Tagline</label>
+                            <label for="exampleInputEmail1">{{ trans('sentence.tagline') }}</label>
                             <div class="input-group">
                                 <div class="input-group-addon">
                                     <i class="fa fa-calendar"></i>
@@ -148,7 +147,7 @@ foreach ($options as $op) {
                     <div class="col-md-6">
                         <!-- email -->
                         <div class="form-group">
-                            <label for="exampleInputPassword1">Email</label>
+                            <label for="exampleInputPassword1">{{ trans('sentence.email') }}</label>
                             <div class="input-group">
                                 <div class="input-group-addon">
                                     <i class="fa fa-envelope"></i>
@@ -166,7 +165,7 @@ foreach ($options as $op) {
 
                         <!-- site title -->
                         <div class="form-group">
-                            <label for="exampleInputEmail1">Footer Title</label>
+                            <label for="exampleInputEmail1">{{ trans('sentence.footer_title') }}</label>
                             <div class="input-group">
                                 <div class="input-group-addon">
                                     <i class="fa fa-calendar"></i>
@@ -183,7 +182,7 @@ foreach ($options as $op) {
                     <div class="col-md-6">
                         <!-- datetime format -->
                         <div class="form-group">
-                            <label>Date Time Format</label>
+                            <label>{{ trans('sentence.date_time_format') }}</label>
                              <select name="date_time_format" id="format" class="form-control selectpicker" onchange="changePreview();">
                                 <option value="d/m/Y H:i" <?php if($date_time_format == 'd/m/Y H:i'){ echo'selected'; }  ?> 
                                 >d/m/Y H:i</option>
@@ -197,7 +196,7 @@ foreach ($options as $op) {
                     <div class="col-md-6">
                         <!-- timezone -->
                         <div class="form-group">
-                            <label>Timezone</label>
+                            <label>{{ trans('sentence.timezone') }}</label>
                             <div class="input-group">
                                 <div class="input-group-addon">
                                     <i class="fa  fa-repeat"></i>
@@ -214,10 +213,39 @@ foreach ($options as $op) {
                     <div class="col-md-6">
                         <!-- datetime format -->
                         <div class="form-group">
-                            <label>Preview</label><br>
+                            <label>{{ trans('sentence.preview') }}</label><br>
                             <span class="btn btn-default" style="pointer-events: none;" id="dateformat"></span>
                         </div>
-                    </div>
+                    </div> 
+                    <!-- col-md-6 -->
+                    <div class="col-md-6">
+                     <!-- logo upload -->
+                        <div  class="form-group">
+                            <label>{{ trans('sentence.logo') }}</label><br>
+                            <div class="btn btn-default btn-file" style="color:blue">{{ trans('sentence.file') }}
+                                <input  type ="file" name="file" onchange="ValidateSize(this)" style="color:blue"> 
+                            </div>                        
+                            <!-- if uploading errors -->
+                            @if($errors->has('file'))
+                                <div class="text-red"> 
+                                    {{$errors->first('file')}}
+                                </div>
+                            @endif 
+
+                            <div class="form-group">
+                                
+                                @if($logo)
+                                 <span class="mailbox-attachment-icon">
+                                 <img style="max-width:150px;height:133px;object-fit:contain;" src='{{ URL("ep-content/themes/ep-admin/default1/images/".$logo) }}'  height="50" width="50">
+                                 </span>
+                                 
+                                 <a href="{{ url('delete/logo/'.$logo) }}" class="btn btn-default btn-xs" style="margin:-60px auto 0 auto;"><i class="fa fa-times-circle"></i></a>
+                                @endif
+                            
+                            </div>
+
+                        </div>
+                    </div> 
                 </div>
             </div>
             <!--</div> /.box-body -->
@@ -227,7 +255,7 @@ foreach ($options as $op) {
                 <div class="row">  
                     <div class="col-md-4">
                         <div class="form-group">
-                            <label>{{Lang::get('settings.port')}}</label>
+                            <label>{{ trans('sentence.port') }}</label>
                             <div class="input-group">
                                 <div class="input-group-addon">
                                     <i class="fa fa-envelope"></i>
@@ -248,7 +276,7 @@ foreach ($options as $op) {
 
                     <div class="col-md-4">
                         <div class="form-group">
-                            <label>{{Lang::get('settings.host')}}</label>
+                            <label>{{ trans('sentence.host') }}</label>
                             <div class="input-group">
                                 <div class="input-group-addon">
                                     <i class="fa fa-envelope"></i>
@@ -269,7 +297,7 @@ foreach ($options as $op) {
 
                     <div class="col-md-4">
                         <div class="form-group">
-                            <label>{{Lang::get('settings.encryption')}}</label>
+                            <label>{{ trans('sentence.encryption') }}</label>
                             <div class="input-group">
                                 <div class="input-group-addon">
                                     <i class="fa fa-envelope"></i>
@@ -294,7 +322,7 @@ foreach ($options as $op) {
 
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label>{{Lang::get('settings.email2')}}</label>
+                            <label>{{ trans('sentence.email2') }}</label>
                             <div class="input-group">
                                 <div class="input-group-addon">
                                     <i class="fa fa-envelope"></i>
@@ -315,7 +343,7 @@ foreach ($options as $op) {
 
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label>{{Lang::get('settings.password')}}</label>
+                            <label>{{ trans('sentence.password') }}</label>
                             <div class="input-group">
                                 <div class="input-group-addon">
                                     <i class="fa fa-key"></i>
@@ -359,6 +387,18 @@ changePreview();
     }
 
 </script>
+<script type="text/javascript">
+
+    function ValidateSize(file) {
+        var FileSize = file.files[0].size / 1024 / 1024; // in MB
+        if (FileSize > 2) {
+            alert('File size exceeds 2 MB');
+            location.reload();
+        } 
+    }
+
+</script>
+
 {{ Form::close() }}
 <!-- /form -->
 @stop

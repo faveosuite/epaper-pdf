@@ -2,7 +2,7 @@
 <!-- header -->
 @section('PageHeader')
 <h1>
-    Newspaper Page
+    {{ trans('sentence.newspaper_page') }}
    <!-- <small>Add</small> -->
 </h1>
 @stop

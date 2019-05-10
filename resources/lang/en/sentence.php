@@ -80,4 +80,37 @@
 
 
 
+            'general' => 'General',
+            'SMTP_settings' => 'SMTP Settings',
+            'site_title' => 'Site Title',
+            'tagline' => 'Tagline',
+            'email' => 'Email',
+            'footer_title' => 'Footer Title',
+            'date_time_format' => 'Date Time Format',
+            'timezone' => 'Timezone',
+            'preview' => 'Preview',
+            'logo' => 'Logo',
+            'file' => 'File',
+            'save_changes' => 'Save Changes',
+            'port' => 'Port',
+            'host' => 'Host',
+            'encryption' => 'Encryption',
+            'email2' => 'Email2',
+            'create' => 'Create',
+            'admin_list' => 'Admin List',
+            'name' => 'Name',
+            'role' => 'Role',
+            'account_has_been_created' => 'Account Has Been Created',
+            'account_has_been_updated' => 'Account Has Been Updated',
+            'account_has_been_deleted' => 'Account Has Been Deleted',
+            'edit_admin' => 'Edit Admin',
+
+
+
+
+
+
+
+
+
          ];

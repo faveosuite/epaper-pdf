@@ -20,7 +20,6 @@ class CreateUsersTable extends Migration
             $table->string('email', 250)->unique();
             $table->text('authority');
             $table->text('agent_tzone');
-            $table->string('date_time_format');
             $table->integer('active')->nullable();
             $table->string('code')->nullable();
             $table->timestamp('email_verified_at')->nullable();

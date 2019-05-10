@@ -108,54 +108,6 @@ class AccountController extends BaseController {
     }
 
     /**
-     * Get Create Account
-     *
-     * @return View
-     */
-    public function getCreate() {
-                try {
-                     return view('themes/ep-admin/default1/account.create');
-                } catch (Exception $e) {
-                     return Redirect::Route('401');
-                }
-    }
-
-    
-    /**
-     * Create Admin Account
-     *
-     * @return View
-     */
-    public function postAdmin(Request $request){
-        // dd($request->active);
-        try {
-                //checking for validation 
-                $validator = Validator::make($request->all(),[
-                            'first_name' =>'required',
-                            'last_name' =>'required',
-                            'email' => 'required|max:50|email|unique:users',
-                            'password' => 'required|min:8',
-                            'password_again' => 'required|same:password',
-                            'authority' => 'required',
-                ]);
-                if ($validator->fails()) {
-                        return view('/themes/ep-admin/default1/account.create')
-                                    ->withErrors($validator)
-                                    ->with('Input');
-                }
-                User::create([ 'name' => $request->name, 'first_name' => $request->first_name, 
-                               'last_name'=>$request->last_name, 'email' => $request->email, 
-                               'user_name'=> $request->user_name, 'password' => Hash::make($request->password), 
-                               'authority' => $request->authority ]);
-                return Redirect::route('account-create')->with('success', 'Account has been created!');
-                    
-        } catch (Exception $e) {
-                return Redirect::route('account-create')->with('fails', $e->getMessage());  
-        }
-    }
-
-
-    /**
      * Post Create Account
      *
      * @return View
@@ -407,6 +359,161 @@ class AccountController extends BaseController {
             return Redirect::route('home')
                             ->with('fails', 'could not recover your account.');
         }
+    }
+
+    
+
+
+
+
+
+
+
+    /**
+     * Get Create Admin Account
+     *
+     * @return View
+     */
+    public function getAdmin() {
+                try {
+                     return view('themes/ep-admin/default1/account.create');
+                } catch (Exception $e) {
+                     return Redirect::Route('401');
+                }
+    }
+
+    /**
+     * Post Admin Account
+     *
+     * @return View
+     */
+    public function postAdmin(Request $request){
+        try {
+                //checking for validation 
+                $validator = Validator::make($request->all(),[
+                            'first_name' =>'required',
+                            'last_name' =>'required',
+                            'email' => 'required|max:50|email|unique:users',
+                            'password' => 'required|min:8',
+                            'password_again' => 'required|same:password',
+                            'authority' => 'required',
+                            'agent_tzone' => 'required',
+                ]);
+                if ($validator->fails()) {
+                        return view('/themes/ep-admin/default1/account.create')
+                                    ->withErrors($validator)
+                                    ->with('Input');
+                }
+                User::create([ 'name' => $request->name, 'first_name' => $request->first_name, 
+                               'last_name'=>$request->last_name, 'email' => $request->email, 
+                               'user_name'=> $request->user_name, 'password' => Hash::make($request->password), 
+                               'authority' => $request->authority, 'agent_tzone'=> $request->agent_tzone ]);
+                return Redirect::route('adminlist')->with('success', trans('sentence.account_has_been_created'));
+                    
+        } catch (Exception $e) {
+                return Redirect::route('account-create')->with('fails', $e->getMessage());  
+        }
+    }
+
+    /**
+     * Get Edit Admin
+     *
+     * @return View
+     */
+    public function getEdit($id){
+        try {
+            $user = User::findOrFail($id);
+                return view('themes/ep-admin/default1/account.edit', compact('user'));
+            }catch (Exception $e) {
+                return Redirect::Route('401');
+            }
+    }
+
+     /**
+     * Post Admin Account
+     *
+     * @return View
+     */
+    public function patchAdmin($id, Request $request){
+        try {
+                //checking for validation 
+                $validator = Validator::make($request->all(),[
+                            'first_name' =>'required',
+                            'last_name' =>'required',
+                            'email' => 'required|max:50|email|unique:users,email,'.$id,
+                            'authority' => 'required',
+                            'agent_tzone' => 'required',
+                ]);
+
+                if ($validator->fails()) {
+                         $user = User::findOrFail($id);
+                        return view('themes/ep-admin/default1/account.edit',compact('user'))
+                                    ->withErrors($validator)
+                                    ->with('Input');
+                }
+                User::where('id',$id)->update(['first_name' => $request->first_name, 'last_name' => $request->last_name,
+                                                'email' => $request->email, 'authority'=>$request->authority, 
+                                                'agent_tzone' => $request->agent_tzone ]);
+                return Redirect::route('adminlist')->with('success', trans('sentence.account_has_been_updated'));            
+        } catch (Exception $e) {
+                return Redirect::route('account-edit')->with('fails', $e->getMessage());  
+        }
+    }
+
+    /**
+     * delete admin
+     *
+     */
+    public function deleteAdmin($id) {
+       try {
+            $user = User::findOrFail($id);
+            $user->delete();
+            return Redirect::route('adminlist')
+                            ->with('success',trans('sentence.account_has_been_deleted'));
+       } catch (Exception $ex) {
+            return Redirect::back()->with('fails', $ex->getMessage());
+       }          
+    }
+
+    /**
+     * Get adminlist 
+     * @return View
+     */
+    public function adminList() {
+                try {
+                     return view('themes/ep-admin/default1/account.list');
+                } catch (Exception $e) {
+                     return Redirect::Route('401');
+                }
+    }
+
+    /**
+     * get yajra list of all admin
+     */
+    public function getAdminList() {
+
+            return \DataTables::Collection(User::all(['id', 'first_name', 'last_name', 'email','authority']))
+        
+                    ->addColumn('name', function($model) {
+                        return '<span>'. ucfirst($model->first_name).'&nbsp;'.ucfirst($model->last_name).'</span>';   
+                    })
+                    ->addColumn('email', function($model){
+                        return '<span>'. $model->email  .'</span>';
+                    })
+                    ->addColumn('role', function($model) {
+                        return '<b style=color:green;>' . ucfirst($model->authority) . '</b>';                
+                    })
+                    ->addColumn('action', function($model) {
+                        $edit   ='<a href='.url('ep-admin/edit/'.$model->id).' class="btn btn-warning btn-flat">'. trans('sentence.edit') .'</a>&nbsp;&nbsp;&nbsp;';
+                        $delete = '<a href='.url('ep-admin/delete/'.$model->id) .' class="btn btn-danger btn-flat">'.trans('sentence.delete') .'</a>&nbsp;&nbsp;&nbsp;';
+                        if($model->id == 1){
+                            return $edit;
+                        }else{
+                            return $edit.$delete;
+                        }
+                    })
+                    ->rawColumns(['name', 'email', 'role', 'action'])
+                    ->make();
     }
 
 }

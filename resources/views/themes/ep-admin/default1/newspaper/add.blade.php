@@ -4,7 +4,7 @@
 <!-- header -->
 @section('PageHeader')
 <h1>
-    Newspaper
+   {{ trans('sentence.newspaper') }}
 </h1>
 @stop
 <!-- /.header -->

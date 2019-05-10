@@ -7,7 +7,7 @@ $publish_date = date("Y-m-d", strtotime($newspaperID->publishing_time));
 <!-- header -->
 @section('PageHeader')
 <h1>
-    Newspaper
+  {{ trans('sentence.newspaper') }}
 </h1>
 @stop
 <!-- /header -->
