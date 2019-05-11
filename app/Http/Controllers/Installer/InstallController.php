@@ -207,8 +207,8 @@ class InstallController extends Controller
         $options = [ ['option_name'=>'admin_email', 'option_value'=> $request->email],
                      ['option_name'=>'password', 'option_value'=> Hash::make($request->email)],
                      ['option_name'=>'timezone_string', 'option_value'=> $request->timezone],
-                     ['option_name'=>'sitename', 'option_value'=> 'e Paper PDF v1.0.2'],
-                     ['option_name'=>'sitedescription', 'option_value'=> 'Beta version'],
+                     ['option_name'=>'sitename', 'option_value'=> 'e Paper manager'],
+                     ['option_name'=>'sitedescription', 'option_value'=> 'e Paper PDF v1.0.2'],
                      ['option_name'=>'date_time_format', 'option_value'=> $request->datetime],
                      ['option_name'=>'footer', 'option_value'=> 'Ladybirdweb'],
                      ['option_name'=>'url', 'option_value'=> $path] ];
