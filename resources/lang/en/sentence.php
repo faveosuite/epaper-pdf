@@ -95,7 +95,7 @@
             'port' => 'Port',
             'host' => 'Host',
             'encryption' => 'Encryption',
-            'email2' => 'Email2',
+            'email2' => 'Email',
             'create' => 'Create',
             'admin_list' => 'Admin List',
             'name' => 'Name',

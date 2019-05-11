@@ -60,7 +60,7 @@ active
 
     <div ng-controller="MainController">
             <table>                
-                <p>Welcome to the five-minute Faveo installation process! Just fill in the information below.</p>
+                <p>Welcome to the five-minute Epaper installation process! Just fill in the information below.</p>
                 <h1 style="border-top:1px solid #dedede; border-bottom:1px solid #dedede; padding: 10px 0px 10px 0px;">Personal Information</h1>
                 <p>Please provide the following information. Don’t worry, you can always change these settings later.</p>
                 <div>
@@ -175,7 +175,7 @@ active
                             Date Time
                         </td>
                         <td>
-                            <div class="side-by-side clearfix ">
+                            <div class="side-by-side clearfix">
                                 <div>
                                     <select name="datetime" data-placeholder="Choose a date format..." class="chosen-select" style="width:295px;" tabindex="2">
                                         <option value="d/m/Y H:i">DD/MM/YYYY H:i</option>
@@ -194,11 +194,10 @@ active
                         <td>
                             Timezone
                         </td>
-
                         <td>
                             <div class="side-by-side clearfix">
                                 <div>
-                            {!!Form::select('timezone',['Choose'=>$timezones],null,['class'=>'form-control selectpicker','data-live-search'=>'true','data-live-search-placeholder'=>'Search','data-dropup-auto'=>'false','data-size'=>'5']) !!}
+                            {!!Form::select('timezone',['Choose'=>$timezones],null,['class'=>'form-control selectpicker','data-live-search'=>'true','data-live-search-placeholder'=>'Search','data-dropup-auto'=>'false','data-size'=>'5','style' =>'width:295px' ,'tabindex' =>'2']) !!}
                                </div>
                             </div>                
                         </td>

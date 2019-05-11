@@ -62,7 +62,9 @@ class NewspaperController extends BaseController {
                         return '<span>'. $model->id .'</span>';   
                     })
                     ->addColumn('date', function($model){
-                        return '<span>'. $model->date  .'</span>';
+                        $time = strtotime($model->date);
+                        $new_date_format = date('d-m-Y', $time);
+                        return '<span>'. $new_date_format  .'</span>';
                     })
                     ->addColumn('no_of_pages', function($model) {
                         return '<span>' . $model->no_of_pages . '</span>';                

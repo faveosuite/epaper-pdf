@@ -27,7 +27,7 @@ class SettingsRequest extends Request
         return [ 
                     'admin_email'      => 'required',
                     'timezone_string'  => 'required',
-                    'sitename'         => 'required',
+                    'sitename'         => 'required|max:20',
                     'sitedescription'  => 'required',
                     'date_time_format' => 'required',
                     'footer'           => 'required',

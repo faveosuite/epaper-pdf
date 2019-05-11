@@ -119,7 +119,7 @@ foreach ($options as $op) {
                                 <div class="input-group-addon">
                                     <i class="fa fa-calendar"></i>
                                 </div>
-                                <input type="text" class="form-control pull-right" name="sitename" id="sitename" value="{{$sitename}}"/>
+                                <input type="text" class="form-control pull-right" name="sitename" id="sitename" value="{{$sitename}}" required maxlength="20"/>
                             </div><!-- /.input group -->
                             @if($errors->has('sitename'))
                             <div class="text-red">{{$errors->first('sitename')}}</div>
@@ -136,7 +136,7 @@ foreach ($options as $op) {
                                 <div class="input-group-addon">
                                     <i class="fa fa-calendar"></i>
                                 </div>
-                                <input type="text" class="form-control pull-right" name="sitedescription" id="sitedescription" value="{{$sitedescription}}" />
+                                <input type="text" class="form-control pull-right" name="sitedescription" id="sitedescription" value="{{$sitedescription}}" required />
                             </div><!-- /.input group -->
                             @if($errors->has('sitedescription'))
                             <div class="text-red"> {{$errors->first('sitedescription')}}</div>
@@ -152,7 +152,7 @@ foreach ($options as $op) {
                                 <div class="input-group-addon">
                                     <i class="fa fa-envelope"></i>
                                 </div>
-                                <input type="text" class="form-control pull-right" name="admin_email" id="adminemail" value="{{$adminemail}}"/>
+                                <input type="email" class="form-control pull-right" name="admin_email" id="adminemail" value="{{$adminemail}}" required />
                             </div><!-- /.input group -->
                             @if($errors->has('adminemail'))
                             <div class="text-red">    {{$errors->first('adminemail')}}</div>
@@ -170,7 +170,7 @@ foreach ($options as $op) {
                                 <div class="input-group-addon">
                                     <i class="fa fa-calendar"></i>
                                 </div>
-                                <input type="text" class="form-control pull-right" name="footer" id="footer" value="{{$footer}}"/>
+                                <input type="text" class="form-control pull-right" name="footer" id="footer" value="{{$footer}}" required />
                             </div><!-- /.input group -->
                             @if($errors->has('footer'))
                             <div class="text-red">{{$errors->first('footer')}}</div>
