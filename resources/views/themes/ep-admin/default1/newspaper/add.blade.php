@@ -4,7 +4,7 @@
 <!-- header -->
 @section('PageHeader')
 <h1>
-    Newspaper
+   {{ trans('sentence.newspaper') }}
 </h1>
 @stop
 <!-- /.header -->
@@ -90,7 +90,7 @@
             @endif
         </div>
         <!-- status -->
-        <div class="checkbox">
+        <div class="form-group">
             <label for="exampleInputFile">{{ trans('sentence.status') }}</label>
             <select class="form-control" id="Status" name="Status">
                 <option value="1">{{ trans('sentence.active') }}</option>

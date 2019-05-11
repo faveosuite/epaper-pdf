@@ -2,7 +2,7 @@
 
 <!--header -->
 @section('PageHeader')
-<h1> User</h1>
+<h1> {{ trans('sentence.admin') }}</h1>
 @stop
 <!--/header -->
 
@@ -103,7 +103,13 @@
                     <option value="admin">{{ trans('sentence.admin') }}</option>
                 </select>
             </div>
-            <!-- /authority -->
+            <?php
+             $timezones = timezoneFormat();
+            ?>
+            <!-- /timezone -->
+            <div class="form-group">
+                 {!!Form::select('agent_tzone',['Choose'=>$timezones],null,['class'=>'form-control selectpicker','data-live-search'=>'true','data-live-search-placeholder'=>'Search','data-dropup-auto'=>'false','data-size'=>'5','id'=>'tz', 'onchange'=>'changePreview();']) !!}
+            </div>
         </div>
         <!-- /body -->
         <!-- footer -->

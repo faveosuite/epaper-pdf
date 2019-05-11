@@ -140,6 +140,50 @@
     }
 
 
+    /**
+     * get uploaded  sepcific file url based on $newpaperDate, $fileName
+     * @return string
+     */
+    function getFilePath($newpaperDate, $fileName){
+
+             $fileFolder = explode('-',$newpaperDate);
+             $year = $fileFolder[0];   //year is named as the folder created
+             $month = $fileFolder[1];  //similarly month
+             $day = $fileFolder[2];    //& day
+
+             if(\File::exists(public_path().'/ep-content/uploads'.'/'. $year .'/'. $month .'/'. $day.'/'.$fileName) && $year && $month && $day) {
+                  $fileInfo = public_path().'/ep-content/uploads'.'/'. $year .'/'. $month .'/'. $day.'/'.$fileName;
+                  return $fileInfo;
+                  
+            }else
+            {
+                return 'null';
+            }
+    }
+
+    /**
+     * get uploaded folder based  on date
+     * @return string
+     */
+    function getFolderPath($newpaperDate){
+
+             $fileFolder = explode('-',$newpaperDate);
+             $year = $fileFolder[0];   //year is named as the folder created
+             $month = $fileFolder[1];  //similarly month
+             $day = $fileFolder[2];    //& day
+
+             if($year && $month && $day) {
+                  $folder = public_path().'/ep-content/uploads'.'/'. $year .'/'. $month .'/'. $day;
+                  return $folder;
+                  
+            }else
+            {
+                return 'null';
+            }
+    }
+
+
+
 
 
 

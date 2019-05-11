@@ -64,7 +64,7 @@ $publish_date = $newspaperID->publishing_time;
             </select>
         </div>
         <!-- status -->
-        <div class="checkbox">
+        <div class="form-group">
             <label for="exampleInputFile">{{ trans('sentence.status') }}</label>
                 {{ Form::select('status', ['1' => 'Active', '0' => 'Inactive'], $newspaperID->status,['class' => 'form-control', 'id'=>'status'] ) }}
         </div>

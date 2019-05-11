@@ -231,7 +231,7 @@ $extensions = [
         </table>
      </div>
     </div>
-                  <span class="hide" style="text-align: center;"> Copyright &copy; 2015 - <?php echo date('Y')?>. Ladybird Web Solution Pvt Ltd. All rights reserved. Powered by <a target="_blank" href="https://www.faveohelpdesk.com/">Faveo </a></span>
+                  <span class="hide" style="text-align: center;"> Copyright &copy; 2015 - <?php echo date('Y')?>. Ladybird Web Solution Pvt Ltd. All rights reserved. Powered by <a target="_blank" href="https://www.ladybirdweb.com/">LWS</a></span>
 
  </body>
         <script src="ep-content/installer/js/ggpopover.js" type="text/javascript"></script>

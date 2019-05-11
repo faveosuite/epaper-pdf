@@ -221,6 +221,7 @@ class NewspaperpageController extends BaseController {
          */
         public function dodelete() {
             $newspaperpage = NewsPaperPage::findOrFail(Input::get('id'));
+            $newspaperpage->deleteFile();
             $newspaperpage->delete();
             try {
                 return Redirect::route('newspaperpagelist', Input::get('newspaperID'))->with('success',trans('sentence.deleted_successfully'));

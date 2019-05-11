@@ -18,7 +18,7 @@ $publish_date = $newspaperID->publishing_time;
 <!-- breadcrumbs -->
 @section('breadcrumbs')
 <ol class="breadcrumb">
-    <li><a href="{{ url('p-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> {{ trans('sentence.home') }}</a></li>
+    <li><a href="{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> {{ trans('sentence.home') }}</a></li>
     <li class="active">{{ trans('sentence.newspaper_page') }}</li>
     <li class="active">{{ trans('sentence.list') }}</li>
 </ol>

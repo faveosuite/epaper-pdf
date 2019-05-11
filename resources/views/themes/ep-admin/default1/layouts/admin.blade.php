@@ -6,7 +6,7 @@
         <meta content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no' name='viewport'>
         
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js" type="text/javascript"></script>
-        <link href="//netdna.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css" rel="stylesheet">
+       <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet">
         <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.6.3/css/bootstrap-select.min.css" />
         <script src="//cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.6.3/js/bootstrap-select.min.js"></script>
 
@@ -84,16 +84,16 @@
             </div>
 
             <div class="navbar-right">
-                <div class="dropdown">
+                <div class="dropdown" style="top:13px">
                 <?php
                     $currentLang = Lang::getLocale().'.png';  
                  ?>
                 <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="true"><img src="{{ url('/ep-content/common/flags/'.$currentLang ) }}"></img> &nbsp;<span class="caret"></span></a>
                 <ul class="dropdown-menu">
-                    <li><a class="dropdown-item" href="{{ url('lang/en') }}"><img src="{{ url('/ep-content/common/flags/en.png') }}" width="20px" height="12x"> English</a></li>
-                    <li><a class="dropdown-item" href="{{ url('lang/ar') }}"><img src="{{ url('/ep-content/common/flags/ar.png') }}" width="20px" height="12x"> Arabic</a></li>
-                    <li><a class="dropdown-item" href="{{ url('lang/es') }}"><img src="{{ url('/ep-content/common/flags/es.png') }}" width="20px" height="12x"> Spanish</a></li>
-                    <li><a class="dropdown-item" href="{{ url('lang/hi') }}"><img src="{{ url('/ep-content/common/flags/hi.png') }}" width="20px" height="12x">Hindi</a></li>
+                    <li><a class="dropdown-item" href="{{ url('lang/en') }}"><img src="{{ url('/ep-content/common/flags/en.png') }}" width="20px" height="12x">&nbsp; English</a></li>
+                    <li><a class="dropdown-item" href="{{ url('lang/ar') }}"><img src="{{ url('/ep-content/common/flags/ar.png') }}" width="20px" height="12x">&nbsp; Arabic</a></li>
+                    <li><a class="dropdown-item" href="{{ url('lang/es') }}"><img src="{{ url('/ep-content/common/flags/es.png') }}" width="20px" height="12x">&nbsp; Spanish</a></li>
+                    <li><a class="dropdown-item" href="{{ url('lang/hi') }}"><img src="{{ url('/ep-content/common/flags/hi.png') }}" width="20px" height="12x">&nbsp;Hindi</a></li>
                 </ul>
                 </div>
             </div>
@@ -111,7 +111,17 @@
                 <!-- Sidebar user panel -->
                 <div class="user-panel">
                     <div class="pull-left image">
-                        <img src="{{ URL::asset('ep-content/themes/ep-admin/default1/images/logo.png') }}"  alt="User Image" />
+                    <?php 
+                      $option = \App\models\Option::where('option_name','logo')->value('option_value');
+                    ?>
+                    @if($option)
+                       <img src="{{ URL::asset('ep-content/themes/ep-admin/default1/images/'.$option) }}" 
+                       style="width: 200px;height: 160px;" alt="User Image" />  
+                    @else
+                       <img src="{{ URL::asset('ep-content/themes/ep-admin/default1/images/logo.png') }}"  alt="User Image"
+                       style="width: 200px;height: 160px;" />
+                    @endif
+
                     </div>
 
                 </div>
@@ -143,12 +153,16 @@
                     </li>
                   
 
-                   
-                    <li >
-                        <a href="{{URL::route('account-create')}}">
-                            <i class="fa fa-group"></i>
-                            <span>{{ trans('sentence.create_admin') }}</span>
+                    <li class="treeview">
+                        <a href="#">
+                            <i class="fa fa-group"></i> <span>{{ trans('sentence.admin') }}</span> <i class="fa fa-angle-left pull-right"></i>
                         </a>
+                        <ul class="treeview-menu">
+                            <li><a href="{{ URL::route('account-create') }}"><i class="fa fa-angle-double-right"></i> {{ trans('sentence.create') }}</a></li>
+                            <!-- <li><a href="/epaperlaravel/public/ep-admin/newspaper/edit"><i class="fa fa-angle-double-right"></i> Edit</a></li> -->
+                            <li><a href= "{{ url('ep-admin/adminlist') }}"><i class="fa fa-angle-double-right"></i> {{ trans('sentence.admin_list') }}</a></li>
+                            <!-- <li><a href="#"><i class="fa fa-angle-double-right"></i> Search</a></li> -->
+                        </ul>
                     </li>
 
                 </ul>

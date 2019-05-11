@@ -7,7 +7,7 @@ $publish_date = date("Y-m-d", strtotime($newspaperID->publishing_time));
 <!-- header -->
 @section('PageHeader')
 <h1>
-    Newspaper
+  {{ trans('sentence.newspaper') }}
 </h1>
 @stop
 <!-- /header -->
@@ -103,7 +103,7 @@ $publish_date = date("Y-m-d", strtotime($newspaperID->publishing_time));
             @endif
         </div>
         <!-- checkbox -->
-        <div class="checkbox">
+        <div class="form-group">
             <label for="exampleInputFile">{{ trans('sentence.status') }}</label>
             {{ Form::select('status', array('1' => trans('sentence.active'), '0' => trans('sentence.inactive')), $newspaperID->status,array('class' => 'form-control')) }}        
         </div>

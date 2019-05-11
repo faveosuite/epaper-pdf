@@ -32,7 +32,7 @@
 <div class="box">
     <!-- box-header -->
     <div class="box-header">
-        <h3 class="box-title">{{ trans('sentence.newspaper_list') }}</h3> <a href="add" class="btn btn-primary btn-flat" style="margin-left:8px;margin-top:4px;">{{ trans('sentence.add_new') }}</a>
+         <a href="add" class="btn btn-primary btn-flat" style="margin-left:8px;margin-top:4px;"><i class="fa fa-plus">&nbsp;&nbsp;</i>&nbsp;{{ trans('sentence.add_new') }}</a>
     </div><!-- /.box-header -->
 
     <!-- if session has error message -->
