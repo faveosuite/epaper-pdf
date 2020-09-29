@@ -15,7 +15,7 @@ class CreateNewsTable extends Migration
     {
         Schema::create('news', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->integer('newspage_id')->unsigned();
+            $table->bigInteger('newspage_id')->unsigned();
             $table->text('coordinates');
             $table->foreign('newspage_id')->references('id')->on('newspaperpage');
             $table->timestamps();

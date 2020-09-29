@@ -16,7 +16,7 @@ class CreateNewspaperpageTable extends Migration
         Schema::create('newspaperpage', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->integer('page_no');
-            $table->integer('newspaper_id')->unsigned();
+            $table->bigInteger('newspaper_id')->unsigned();
             $table->foreign('newspaper_id')->references('id')->on('newspaper');
             $table->string('file_name');
             $table->boolean('status');
