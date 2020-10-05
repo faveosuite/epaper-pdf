@@ -17,7 +17,7 @@ class CreateUsersTable extends Migration
             $table->bigIncrements('id');
             $table->text('first_name');
             $table->text('last_name');
-            $table->string('email', 250)->unique();
+            $table->string('email')->unique();
             $table->text('authority');
             $table->text('agent_tzone');
             $table->integer('active')->nullable();
