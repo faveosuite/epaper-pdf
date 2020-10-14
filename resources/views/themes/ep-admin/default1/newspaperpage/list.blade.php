@@ -11,7 +11,7 @@ $publish_date = $newspaperID->publishing_time;
 @section('PageHeader')
 <h3>
     {{ trans('sentence.newspaper_page') }} 
-    <a href='../add/{{ $newspaperID->id }}' class="btn btn-success btn-flat">{{ trans('sentence.add_page') }}</a>
+    <a href="{{ url('ep-admin/newspaperpage/add/'. $newspaperID->id) }}" class="btn btn-success btn-flat">{{ trans('sentence.add_page') }}</a> 
    <!-- <small>Add</small> -->
 </h3>
 @stop
