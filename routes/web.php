@@ -32,6 +32,10 @@ Route::group(array('before' => 'auth'), function() {
             'uses' => 'core\AccountController@postChangePassword'
         ]);
     });
+    // For Dashboard
+    Route::get('ep-admin/newspaper/dashboard', function(){
+        return view('themes.ep-admin.default1.layouts.admin');
+    });
 
     
     //Manual Admin Create Operations

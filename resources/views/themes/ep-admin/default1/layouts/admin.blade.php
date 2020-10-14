@@ -129,7 +129,7 @@
                 <!-- sidebar menu: : style can be found in sidebar.less -->
                 <ul class="sidebar-menu">
                     <li class="active">
-                        <a href="{{ url('ep-admin/newspaper/list')}}">
+                        <a href="{{ url('ep-admin/newspaper/dashboard')}}">
                             <i class="fa fa-dashboard"></i> <span>{{ trans('sentence.dashboard') }}</span>
                         </a>
                     </li>

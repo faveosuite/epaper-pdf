@@ -84,7 +84,7 @@ foreach ($options as $op) {
     <!-- box-header -->
     <div class="box-header">
         <div class="pull-right">
-            <button type="submit" class="btn btn-primary" style="margin-bottom: -19px;">{{ trans('sentence.save_changes') }}</button>
+            {{-- <button type="submit" class="btn btn-primary" style="margin-bottom: -19px;">{{ trans('sentence.save_changes') }}</button> --}}
             &nbsp;&nbsp;  &nbsp;&nbsp;  &nbsp;&nbsp;  </div>
     </div><!-- /.box-header -->
 
@@ -246,6 +246,10 @@ foreach ($options as $op) {
 
                         </div>
                     </div> 
+                    <div class="col-md-12">
+                        <br>
+                        <button type="submit" class="btn btn-primary pull-right">{{ trans('sentence.save_changes') }}</button>
+                    </div>
                 </div>
             </div>
             <!--</div> /.box-body -->

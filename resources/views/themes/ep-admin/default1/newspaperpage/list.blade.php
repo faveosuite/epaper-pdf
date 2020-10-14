@@ -10,7 +10,8 @@ $publish_date = $newspaperID->publishing_time;
 <!-- header -->
 @section('PageHeader')
 <h3>
-    {{ trans('sentence.newspaper_page') }}
+    {{ trans('sentence.newspaper_page') }} 
+    <a href='../add/{{ $newspaperID->id }}' class="btn btn-success btn-flat">{{ trans('sentence.add_page') }}</a>
    <!-- <small>Add</small> -->
 </h3>
 @stop
@@ -58,12 +59,12 @@ $publish_date = $newspaperID->publishing_time;
             <thead>
                 <tr>
                     <th class="bg-blue"><h5><b>{{ trans('sentence.id') }}</b></h5></th>
-            <th class="bg-blue"><h5><b>{{ trans('sentence.page_no') }}</b></h5></th>
-            <th class="bg-blue"><h5><b>{{ trans('sentence.newspaper_id') }}</b></h5></th>
-            <th class="bg-blue"><h5><b>{{ trans('sentence.file_name') }}</b></h5></th>
-            <th class="bg-blue"><h5><b>{{ trans('sentence.status') }}</b></h5></th>
-            <th class="bg-blue"><h5><b>{{ trans('sentence.action') }}</b></h5></th>  
-            </tr>
+                    <th class="bg-blue"><h5><b>{{ trans('sentence.page_no') }}</b></h5></th>
+                    <th class="bg-blue"><h5><b>{{ trans('sentence.newspaper_id') }}</b></h5></th>
+                    <th class="bg-blue"><h5><b>{{ trans('sentence.file_name') }}</b></h5></th>
+                    <th class="bg-blue"><h5><b>{{ trans('sentence.status') }}</b></h5></th>
+                    <th class="bg-blue"><h5><b>{{ trans('sentence.action') }}</b></h5></th>  
+                </tr>
             </thead>
             <!-- /table header -->
             <!-- table body -->

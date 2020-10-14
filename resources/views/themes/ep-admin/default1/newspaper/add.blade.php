@@ -70,7 +70,7 @@
                 <div class="input-group-addon">
                     <i class="fa fa-newspaper-o"></i>
                 </div>
-                <input type="number" class="form-control pull-right" id="NoOfPages" name="NoOfPages" required/>
+                <input type="number" class="form-control pull-right" id="NoOfPages" name="NoOfPages" min="1" required/>
             </div><!-- /.input group -->
             @if($errors->has('NoOfPages'))
             <div class="text-red"> {{$errors->first('NoOfPages')}}</div>
@@ -100,7 +100,7 @@
     </div><!-- /.box-body -->
     <!-- footer -->
     <div class="box-footer">
-        <button type="submit" class="btn btn-primary">{{ trans('sentence.submit') }}</button>
+        <button type="submit" id="submit_btn" class="btn btn-primary">{{ trans('sentence.submit') }}</button>
     </div>
     <!-- /.footer -->
     {{ Form::close() }}
@@ -110,7 +110,32 @@
 @section('FooterInclude')
 
 
-@stop
+@stop 
 <!-- /.footer  include -->
+<script type="text/javascript">
+$(document).ready(function(){
+    $('#PublishDate').on('change', function(event) {
+        event.preventDefault();
+        var publish_date = $('#PublishDate').val();
+        var newspaper_date = $('#NewspaperDate').val();
+        if(newspaper_date == ''){
+            alert('Please Enter Newspaper Date First');
+            $('#PublishDate').val('');
+        }
+        if (newspaper_date < publish_date) {
+            alert('Newspaper Date Should be Ahead of Publish Date');
+            $('#PublishDate').val('');
+            $('#NewspaperDate').val('');
+        }
+    });
+        // alert(publish_date);
+        document.querySelector("#NoOfPages").addEventListener("keypress", function (evt) {
+            if (evt.which != 8 && evt.which != 0 && evt.which < 48 || evt.which > 57)
+            {
+                evt.preventDefault();
+            }
+        });
+});
+</script>
 @stop
 

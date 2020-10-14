@@ -117,7 +117,7 @@ $publish_date = $newspaperID->publishing_time;
                     throttleProgressCallbacks: 1,
                     // Get the url from data-url tag
                     target: $fileUpload.data('url'),
-                    fileType:['pdf'],
+                    fileType:['pdf','jpg'],
                     // Append token to the request - required for web routes
                     query:{
                         

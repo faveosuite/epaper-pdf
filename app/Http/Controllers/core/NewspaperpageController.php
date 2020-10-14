@@ -23,7 +23,7 @@ use App\Http\Requests\NewsPaperPage\UpdateNewsPaperPageRequest;
  * @subpackage Controller
  * @author     Ladybird <info@ladybirdweb.com>
  */
-class NewspaperpageController extends BaseController {
+class NewspaperpageController extends BaseController { 
 
 
         public function __construct(){
@@ -57,7 +57,7 @@ class NewspaperpageController extends BaseController {
                 NewsPaperPage::updateOrCreate(['newspaper_id' => $request->newspaper_id, 'page_no'=> $request->page_no ], $news);
                 return response()->json(['success' => trans('sentence.updated_successfully')]);
             }catch(\Exception $ex){
-                return response()->json(['errors', $ex->getMessage()]);
+                return response()->json(['errors', $ex->getMessage()]); 
             }             
         }
 
@@ -129,7 +129,7 @@ class NewspaperpageController extends BaseController {
                     return response()->json([
                         'path' => $path,
                         'name' => $fileName,
-                        'mime_type' => 'pdf',
+                        'mime_type' => ['jpg', 'pdf'],
                     ]);  
         }
        
