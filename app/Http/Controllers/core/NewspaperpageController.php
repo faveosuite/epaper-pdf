@@ -23,7 +23,7 @@ use App\Http\Requests\NewsPaperPage\UpdateNewsPaperPageRequest;
  * @subpackage Controller
  * @author     Ladybird <info@ladybirdweb.com>
  */
-class NewspaperpageController extends BaseController { 
+class NewspaperpageController extends BaseController {
 
 
         public function __construct(){

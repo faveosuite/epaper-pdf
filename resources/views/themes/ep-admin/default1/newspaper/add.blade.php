@@ -128,9 +128,14 @@ $(document).ready(function(){
             $('#NewspaperDate').val('');
         }
     });
-        // alert(publish_date);
         document.querySelector("#NoOfPages").addEventListener("keypress", function (evt) {
-            if (evt.which != 8 && evt.which != 0 && evt.which < 48 || evt.which > 57)
+            //code to permit only numbers and backspace in input field. 
+            /*
+                - Keycodes of Java Script
+                Backspace = 8
+                Numbers from 0 to 9 = 48 to 57
+            */
+            if (evt.which != 8 && evt.which < 48 || evt.which > 57)
             {
                 evt.preventDefault();
             }
