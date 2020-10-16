@@ -2,12 +2,13 @@
 
 namespace Pion\Laravel\ChunkUpload\Save;
 
+use Illuminate\Http\UploadedFile;
 use Pion\Laravel\ChunkUpload\Config\AbstractConfig;
 use Pion\Laravel\ChunkUpload\Exceptions\ChunkSaveException;
 use Pion\Laravel\ChunkUpload\FileMerger;
 use Pion\Laravel\ChunkUpload\Handler\AbstractHandler;
-use Illuminate\Http\UploadedFile;
 use Pion\Laravel\ChunkUpload\Storage\ChunkStorage;
+use Symfony\Component\HttpKernel\Kernel as SymfonyKernel;
 
 class ChunkSave extends AbstractSave
 {
@@ -122,7 +123,7 @@ class ChunkSave extends AbstractSave
      * Returns the uploaded file if the chunk if is not completed, otherwise passes the
      * final chunk file.
      *
-     * @return null|UploadedFile
+     * @return UploadedFile|null
      */
     public function getFile()
     {
@@ -217,16 +218,21 @@ class ChunkSave extends AbstractSave
      */
     protected function createFullChunkFile($finalPath)
     {
-        return new UploadedFile(
-            $finalPath,
-            $this->file->getClientOriginalName(),
-            $this->file->getClientMimeType(),
-            filesize($finalPath),
-            $this->file->getError(),
-            // we must pass the true as test to force the upload file
-            // to use a standard copy method, not move uploaded file
-            true
-        );
+        // We must pass the true as test to force the upload file
+        // to use a standard copy method, not move uploaded file
+        $test = true;
+        $clientOriginalName = $this->file->getClientOriginalName();
+        $clientMimeType = $this->file->getClientMimeType();
+        $error = $this->file->getError();
+
+        // Passing a size as 4th (filesize) argument to the constructor is deprecated since Symfony 4.1.
+        if (SymfonyKernel::VERSION_ID >= 40100) {
+            return new UploadedFile($finalPath, $clientOriginalName, $clientMimeType, $error, $test);
+        }
+
+        $fileSize = filesize($finalPath);
+
+        return new UploadedFile($finalPath, $clientOriginalName, $clientMimeType, $fileSize, $error, $test);
     }
 
     /**
