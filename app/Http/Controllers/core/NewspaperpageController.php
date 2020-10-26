@@ -151,9 +151,12 @@ class NewspaperpageController extends BaseController {
          *
          * @return View
          */
-        public function doedit() {
+        public function doedit(Request $request) {
             //checking for validation 
-            $data = Input::all();
+            $data = $request->all();
+
+            // $data = Input::all();
+
             $rules = array(
                 'NewspaperpageID' => 'required',
                 'newspaperid' => 'required',
@@ -162,27 +165,28 @@ class NewspaperpageController extends BaseController {
                 'Status' => 'required'
             );
             $validator = Validator::make($data, $rules);
+            $newspaperid = $request->newspaperid;
             //  if validation fails
             if ($validator->fails()) {
                 try {
-                    return Redirect::route('newspaperpagelist', Input::get('newspaperid'))->with('fails', 'Unable to edit please check the required fields');
+                    return Redirect::route('newspaperpagelist', $newspaperid)->with('fails', 'Unable to edit please check the required fields');
                 } catch (Exception $e) {
-                    return Redirect::route('newspaperpagelist', Input::get('newspaperid'))->with('fails', 'Unable to edit please check the required fields');
+                    return Redirect::route('newspaperpagelist', $newspaperid)->with('fails', 'Unable to edit please check the required fields');
                 }
             }
             //  if validation succeed
             else {
-                $page = NewsPaperPage::find(Input::get('NewspaperpageID'));
-                $page->page_no = Input::get('pageno');
-                $page->newspaper_id = Input::get('newspaperid');
-                $page->file_name = Input::get('filename');
-                $page->status = Input::get('Status');
+                $page = NewsPaperPage::find($request->NewspaperpageID);
+                $page->page_no = $request->pageno;
+                $page->newspaper_id = $request->newspaperid;
+                $page->file_name = $request->filename;
+                $page->status = $request->Status;
                 $page->save();
 
                 try {
-                    return Redirect::route('newspaperpagelist', Input::get('newspaperid'))->with('success', trans('sentence.updated_successfully'));
+                    return Redirect::route('newspaperpagelist', $request->newspaperid)->with('success', trans('sentence.updated_successfully'));
                 } catch (Exception $e) {
-                    return Redirect::route('newspaperpagelist', Input::get('newspaperid'))->with('success', trans('sentence.updated_successfully'));
+                    return Redirect::route('newspaperpagelist', $request->newspaperid)->with('success', trans('sentence.updated_successfully'));
                 }
             }
         }
@@ -219,14 +223,14 @@ class NewspaperpageController extends BaseController {
          *
          * @return View
          */
-        public function dodelete() {
-            $newspaperpage = NewsPaperPage::findOrFail(Input::get('id'));
+        public function dodelete(Request $request) {
+            $newspaperpage = NewsPaperPage::findOrFail($request->id);
             $newspaperpage->deleteFile();
             $newspaperpage->delete();
             try {
-                return Redirect::route('newspaperpagelist', Input::get('newspaperID'))->with('success',trans('sentence.deleted_successfully'));
+                return Redirect::route('newspaperpagelist', $request->newspaperID)->with('success',trans('sentence.deleted_successfully'));
             } catch (Exception $e) {
-                return Redirect::route('newspaperpagelist', Input::get('newspaperID'))->with('success', trans('sentence.deleted_successfully'));
+                return Redirect::route('newspaperpagelist', $request->newspaperID)->with('success', trans('sentence.deleted_successfully'));
             }
         }
 

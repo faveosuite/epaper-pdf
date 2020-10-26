@@ -2,11 +2,9 @@
 @section('HeadInclude')
 <!-- DATA TABLES -->
 <!-- DATA TABLES -->
-{{ Html::style('ep-content/themes/ep-admin/default1/css/datatables/dataTables.bootstrap.css') }}
-
-<script type="text/javascript" src="https://code.jquery.com/jquery-2.1.1.js"></script>
-<script type="text/javascript" src="//cdn.datatables.net/1.10.4/js/jquery.dataTables.min.js"></script>
-<link href="https://cdn.datatables.net/1.10.12/css/jquery.dataTables.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.datatables.net/1.10.22/css/dataTables.bootstrap4.min.css">
+<script type="text/javascript" src="https://cdn.datatables.net/1.10.22/js/jquery.dataTables.min.js"></script>
+<script  type="text/javascript" src="https://cdn.datatables.net/1.10.22/js/dataTables.bootstrap4.min.js"></script>
 @stop
 
 <!-- header -->
@@ -19,21 +17,21 @@
 <!-- /header -->
 <!-- breadcrumbs -->
 @section('breadcrumbs')
-<ol class="breadcrumb">
-    <li><a href="{{ url('ep-admin/newspaper/list') }}"<i class="fa fa-dashboard"></i> {{ trans('sentence.home') }}</a></li>
-    <li class="active">{{ trans('sentence.newspaper') }}</li>
-    <li class="active">{{ trans('sentence.list') }}</li>
+<ol class="breadcrumb float-sm-right">
+    <li class="breadcrumb-item"><a href="{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> {{ trans('sentence.home') }}</a></li>
+    <li class="breadcrumb-item active">{{ trans('sentence.newspaper') }}</li>
+    <li class="breadcrumb-item active">{{ trans('sentence.list') }}</li>
 </ol>
 @stop
 <!-- /breadcrumbs -->
 <!-- content -->
 @section('content')
-<!-- boxx -->
-<div class="box">
-    <!-- box-header -->
-    <div class="box-header">
+<!-- cardx -->
+<div class="card">
+    <!-- card-header -->
+    <div class="card-header">
          <a href="add" class="btn btn-primary btn-flat" style="margin-left:8px;margin-top:4px;"><i class="fa fa-plus">&nbsp;&nbsp;</i>&nbsp;{{ trans('sentence.add_new') }}</a>
-    </div><!-- /.box-header -->
+    </div><!-- /.card-header -->
 
     <!-- if session has error message -->
     <!-- success message -->
@@ -73,10 +71,10 @@
     ?>
 
     <!-- table -->
-    <div class="box-body table-responsive">
+    <div class="card-body table-responsive">
         <!-- php syntax for calling the datatable method -->
-        <div class="box-body">
-            <table id="index-list" class="table display" cellspacing="0" width="100%" styleClass="borderless">
+        <div class="card-body">
+            <table id="index-list" class="table display table-bordered table-striped" cellspacing="0" width="100%" styleClass="borderless">
                    <thead><tr>
                             <th>{{ trans('sentence.id') }}</th>
                             <th>{{ trans('sentence.date') }}</th>
@@ -86,17 +84,17 @@
                     </thead>
             </table>
         </div>
-    </div><!-- /.box-body -->
-</div><!-- /.box -->
+    </div><!-- /.card-body -->
+</div><!-- /.card -->
 
 @stop
 
 @section('FooterInclude')
 <!-- DATA TABES SCRIPT -->
-{{ Html::script('ep-content/themes/ep-admin/default1/admin/js/plugins/datatables/jquery.dataTables.js') }}
-{{ Html::script('ep-content/themes/ep-admin/default1/admin/js/plugins/datatables/dataTables.bootstrap.js') }}
+{{-- {{ Html::script('ep-content/themes/ep-admin/default1/admin/js/plugins/datatables/jquery.dataTables.js') }} --}}
+{{-- {{ Html::script('ep-content/themes/ep-admin/default1/admin/js/plugins/datatables/dataTables.bootstrap.js') }} --}}
 
-<script src="https://cdn.datatables.net/1.10.12/js/jquery.dataTables.min.js"></script>
+{{-- <script src="https://cdn.datatables.net/1.10.12/js/jquery.dataTables.min.js"></script> --}}
 <script type="text/javascript">
 $(document).ready(function() {
     $('#index-list').DataTable({

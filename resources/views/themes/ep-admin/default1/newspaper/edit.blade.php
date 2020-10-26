@@ -13,27 +13,27 @@ $publish_date = date("Y-m-d", strtotime($newspaperID->publishing_time));
 <!-- /header -->
 <!-- breadcrumbs -->
 @section('breadcrumbs')
-<ol class="breadcrumb">
-    <li><a href="{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> {{ trans('sentence.home') }}</a></li>
-    <li class="active">{{ trans('sentence.newspaper') }}</li>
-    <li class="active">{{ trans('sentence.edit') }}</li>
+<ol class="breadcrumb float-sm-right">
+    <li class="breadcrumb-item"><a href="{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> {{ trans('sentence.home') }}</a></li>
+    <li class="breadcrumb-item active">{{ trans('sentence.newspaper') }}</li>
+    <li class="breadcrumb-item active">{{ trans('sentence.edit') }}</li>
 </ol>
 @stop
 <!-- /breadcrumbs -->
 <!-- content -->
 @section('content')
-<!-- box -->
-<div class="box box-primary">
-    <!-- box-header -->
-    <div class="box-header">
-        <h3 class="box-title">{{ trans('sentence.edit_newspaper') }}</h3>
-    </div><!-- /.box-header -->
+<!-- card -->
+<div class="card card-primary">
+    <!-- card-header -->
+    <div class="card-header">
+        <h3 class="card-title">{{ trans('sentence.edit_newspaper') }}</h3>
+    </div><!-- /.card-header -->
     <!-- form start -->
     <!-- <form role="form"> -->
     <!-- form open   -->
     {{ Form::open(['url'=> 'ep-admin/newspaper/edit']) }}
     <!-- body -->
-    <div class="box-body">
+    <div class="card-body">
         <!-- to check success or fails message from response from controller -->
         <!-- success -->
         @if(Session::has('success'))
@@ -64,8 +64,8 @@ $publish_date = date("Y-m-d", strtotime($newspaperID->publishing_time));
         <div class="form-group">
             <label for="exampleInputEmail1">{{ trans('sentence.newspaper_date') }}</label>
             <div class="input-group">
-                <div class="input-group-addon">
-                    <i class="fa fa-calendar"></i>
+                <div class="input-group-prepend">
+                    <i class="fa fa-calendar input-group-text"></i>
                 </div>                   
                 <input type="date" class="form-control pull-right" id="date" name="date" value="{{$date}}" required/>
             </div>
@@ -78,8 +78,8 @@ $publish_date = date("Y-m-d", strtotime($newspaperID->publishing_time));
         <div class="form-group">
             <label for="exampleInputPassword1">{{ trans('sentence.no_of_pages') }}</label>
             <div class="input-group">
-                <div class="input-group-addon">
-                    <i class="fa fa-file-o"></i>
+                <div class="input-group-prepend">
+                    <i class="fa fa-file-o input-group-text"></i>
                 </div>       
                 <input type="number" class="form-control pull-right" id="no_of_pages" name="no_of_pages" value="{{$newspaperID->no_of_pages}}" required/>
             </div><!-- /.input group -->
@@ -92,8 +92,8 @@ $publish_date = date("Y-m-d", strtotime($newspaperID->publishing_time));
         <div class="form-group">
             <label for="exampleInputFile">{{ trans('sentence.publish_date_and_time') }}</label>
             <div class="input-group">
-                <div class="input-group-addon">
-                    <i class="fa fa-clock-o"></i>
+                <div class="input-group-prepend">
+                    <i class="fa fa-clock-o input-group-text"></i>
                 </div>
                 <input type="date" class="form-control pull-right" id="publishing_time" name="publishing_time" value="{{$publish_date}}"required/>
             </div><!-- /.input group -->
@@ -102,19 +102,19 @@ $publish_date = date("Y-m-d", strtotime($newspaperID->publishing_time));
             <div class="text-red">{{$errors->first('publishing_time')}}</div>
             @endif
         </div>
-        <!-- checkbox -->
+        <!-- checkcard -->
         <div class="form-group">
             <label for="exampleInputFile">{{ trans('sentence.status') }}</label>
             {{ Form::select('status', array('1' => trans('sentence.active'), '0' => trans('sentence.inactive')), $newspaperID->status,array('class' => 'form-control')) }}        
         </div>
-    </div><!-- /.box-body -->
+    </div><!-- /.card-body -->
     <!-- footer -->
-    <div class="box-footer">
+    <div class="card-footer">
         <button type="submit" class="btn btn-primary">{{ trans('sentence.update') }}</button>
     </div>
     {{ Form::close() }}
     <!-- /form -->
-</div><!-- /.box -->
+</div><!-- /.card -->
 
 @section('FooterInclude')
 

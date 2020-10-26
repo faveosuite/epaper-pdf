@@ -3,34 +3,36 @@ $publish_date = $newspaperID->publishing_time;
 ?>
 @extends('themes.ep-admin.default1.layouts.admin')
 @section('HeadInclude')
-{{ Html::style('ep-content/themes/ep-admin/default1/css/datatables/dataTables.bootstrap.css') }}
-<script type="text/javascript" src="https://code.jquery.com/jquery-2.1.1.js"></script>
-<script type="text/javascript" src="//cdn.datatables.net/1.10.4/js/jquery.dataTables.min.js"></script>
+<link rel="stylesheet" href="https://cdn.datatables.net/1.10.22/css/dataTables.bootstrap4.min.css">
+<script type="text/javascript" src="https://cdn.datatables.net/1.10.22/js/jquery.dataTables.min.js"></script>
+<script  type="text/javascript" src="https://cdn.datatables.net/1.10.22/js/dataTables.bootstrap4.min.js"></script>
 @stop
 <!-- header -->
 @section('PageHeader')
-<h3>
+<h1>
     {{ trans('sentence.newspaper_page') }} 
     <a href="{{ url('ep-admin/newspaperpage/add/'. $newspaperID->id) }}" class="btn btn-success btn-flat">{{ trans('sentence.add_page') }}</a> 
    <!-- <small>Add</small> -->
-</h3>
+</h1>
 @stop
 <!-- /header -->
 <!-- breadcrumbs -->
 @section('breadcrumbs')
-<ol class="breadcrumb">
-    <li><a href="{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> {{ trans('sentence.home') }}</a></li>
-    <li class="active">{{ trans('sentence.newspaper_page') }}</li>
-    <li class="active">{{ trans('sentence.list') }}</li>
+<ol class="breadcrumb float-sm-right">
+    <li class="breadcrumb-item"><a href="{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> {{ trans('sentence.home') }}</a></li>
+    <li class="breadcrumb-item active">{{ trans('sentence.newspaper_page') }}</li>
+    <li class="breadcrumb-item active">{{ trans('sentence.list') }}</li>
 </ol>
 @stop
 <!-- /breadcrumbs -->
 <!-- content -->
 @section('content')
-<!-- box -->
-<div class="box">    
-    <!-- box-header -->
-    <h4>&nbsp;&nbsp;{{ trans('sentence.newspaper_page_list') }}</h4><br>
+<!-- card -->
+<div class="card card-primary">    
+    <!-- card-header -->
+    <div class="card-header">
+        <h4>&nbsp;&nbsp;{{ trans('sentence.newspaper_page_list') }}</h4>
+    </div>
 
     <!-- if session has errors -->
     <!-- success -->
@@ -51,8 +53,8 @@ $publish_date = $newspaperID->publishing_time;
         {{Session::get('fails')}}                
     </div>
     @endif
-    <!--box-body table-responsive  -->
-    <div class="box-body table-responsive ">
+    <!--card-body table-responsive  -->
+    <div class="card-body table-responsive ">
         <!-- table -->
         <table id="example1" class="table table-bordered table-striped">
             <!-- table header -->
@@ -80,7 +82,7 @@ $publish_date = $newspaperID->publishing_time;
                             <?php
                             if ($Page->status == 1) {
                                 ?>
-                    <spam class="label label-success">
+                    <span class="label label-success">
                         <?php
                         echo trans('sentence.active');
                     } else {
@@ -103,31 +105,33 @@ $publish_date = $newspaperID->publishing_time;
         </table>
         <!-- /table -->
     </div>
-    <!-- /box-body table-responsive -->
-    <div class="box-body table-responsive">
-    </div><!-- /.box-body -->
-</div><!-- /.box -->
-<!-- sscript -->
-<script type="text/javascript">
-$(function() {
-    $("#example1").dataTable();
-    $('#example2').dataTable({
-        "bPaginate": true,
-        "bLengthChange": false,
-        "bFilter": false,
-        "bSort": true,
-        "bInfo": true,
-        "bAutoWidth": false
-    });
-});
-</script>
-<!-- /script -->
+    <!-- /card-body table-responsive -->
+    <div class="card-body table-responsive">
+    </div><!-- /.card-body -->
+</div><!-- /.card -->
+
 @stop
-</div><!-- /.box -->
+</div><!-- /.card -->
 @section('FooterInclude')
 <!-- DATA TABES SCRIPT -->
-{{ Html::script('ep-content/themes/ep-admin/default1/admin/js/plugins/datatables/jquery.dataTables.js') }}
-{{ Html::script('ep-content/themes/ep-admin/default1/admin/js/plugins/datatables/dataTables.bootstrap.js') }}
+{{-- {{ Html::script('ep-content/themes/ep-admin/default1/admin/js/plugins/datatables/jquery.dataTables.js') }} --}}
+{{-- {{ Html::script('ep-content/themes/ep-admin/default1/admin/js/plugins/datatables/dataTables.bootstrap.js') }} --}}
+
+<!-- sscript -->
+<script type="text/javascript">
+    $(function() {
+        $("#example1").dataTable();
+        $('#example2').dataTable({
+            "bPaginate": true,
+            "bLengthChange": false,
+            "bFilter": false,
+            "bSort": true,
+            "bInfo": true,
+            "bAutoWidth": false
+        });
+    });
+    </script>
+    <!-- /script -->
 
 @stop
 

@@ -2,8 +2,8 @@
 
 
 @section('date')
-<span>{{ date_format($d1, 'l jS F Y') }}</span><br><br>
-<div>
+<span>{{ date_format($d1, 'l jS F Y') }}</span>
+<div class="pt-2">
     <a href="{{ url('/') }}" class="btn btn-primary btn-xs">{{ trans('sentence.home') }}</a></h2>&nbsp;
     <a href="{{ url('/login') }}" class="btn btn-primary btn-xs">{{ trans('sentence.login') }}</a></h2>
 </div>
@@ -43,11 +43,12 @@
 </div>
 @stop
 
-<script type="text/javascript">
+{{-- not needed --}}
+{{-- <script type="text/javascript">
 
   $(document).ready(function() {
     $('#js-date').datepicker();
 });
 
-</script>
+</script> --}}
 

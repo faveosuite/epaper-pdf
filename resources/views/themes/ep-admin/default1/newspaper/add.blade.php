@@ -10,23 +10,23 @@
 <!-- /.header -->
 <!-- breadcrumbs -->
 @section('breadcrumbs')
-<ol class="breadcrumb">
-    <li><a href="{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> {{ trans('sentence.home') }}</a></li>
-    <li><a href="{{ url('ep-admin/newspaper/list') }}">{{ trans('sentence.newspaper') }}</a></li>
-    <li class="active">{{ trans('sentence.add') }}</li>
+<ol class="breadcrumb float-sm-right">
+    <li class="breadcrumb-item"><a href="{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> {{ trans('sentence.home') }}</a></li>
+    <li class="breadcrumb-item"><a href="{{ url('ep-admin/newspaper/list') }}">{{ trans('sentence.newspaper') }}</a></li>
+    <li class="breadcrumb-item active">{{ trans('sentence.add') }}</li>
 </ol>
 @stop
 <!--/ breadcrumbs -->
 <!-- content -->
 @section('content')
-<!-- box -->
-<div class="box box-primary">
-    <!-- box-header -->
-    <div class="box-header">
-        <h3 class="box-title">{{ trans('sentence.add_newspaper') }}</h3>
-    </div><!-- /.box-header -->
-    <!-- box-body -->
-    <div class="box-body">
+<!-- card -->
+<div class="card card-primary">
+    <!-- card-header -->
+    <div class="card-header">
+        <h3 class="card-title">{{ trans('sentence.add_newspaper') }}</h3>
+    </div><!-- /.card-header -->
+    <!-- card-body -->
+    <div class="card-body">
         <!-- to check success or fails message from response from controller -->
         <!-- success -->
         @if(Session::has('success'))
@@ -54,8 +54,8 @@
         <div class="form-group">
             <label for="exampleInputEmail1">{{ trans('sentence.newspaper_date') }}</label>
             <div class="input-group">
-                <div class="input-group-addon">
-                    <i class="fa fa-calendar"></i>
+                <div class="input-group-prepend">
+                    <i class="fa fa-calendar input-group-text"></i>
                 </div>
                 <input type="date" class="form-control pull-right" id="NewspaperDate" name="NewspaperDate" required>
             </div><!-- /.input group -->
@@ -67,8 +67,8 @@
         <div class="form-group">
             <label for="exampleInputPassword1">{{ trans('sentence.no_of_pages') }}</label>
             <div class="input-group">
-                <div class="input-group-addon">
-                    <i class="fa fa-newspaper-o"></i>
+                <div class="input-group-prepend">
+                    <i class="nav-icon fa fa-newspaper-o input-group-text"></i>
                 </div>
                 <input type="number" class="form-control pull-right" id="NoOfPages" name="NoOfPages" min="1" required/>
             </div><!-- /.input group -->
@@ -80,8 +80,8 @@
         <div class="form-group">
             <label for="exampleInputFile">{{ trans('sentence.publish_date_and_time') }}</label>
             <div class="input-group">
-                <div class="input-group-addon">
-                    <i class="fa fa-clock-o"></i>
+                <div class="input-group-prepend">
+                    <i class="nav-icon fa fa-clock-o input-group-text"></i>
                 </div>
                 <input type="date" class="form-control pull-right" id="PublishDate" name="PublishDate"  required/>
             </div><!-- /.input group -->
@@ -99,7 +99,7 @@
         </div>
     </div><!-- /.box-body -->
     <!-- footer -->
-    <div class="box-footer">
+    <div class="card-footer">
         <button type="submit" id="submit_btn" class="btn btn-primary">{{ trans('sentence.submit') }}</button>
     </div>
     <!-- /.footer -->

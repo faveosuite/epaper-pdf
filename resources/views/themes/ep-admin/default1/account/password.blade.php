@@ -6,23 +6,26 @@
 <!-- /section header -->
 <!-- breadcrumbs -->
 @section('breadcrumbs')
-<ol class="breadcrumb">
-    <li><a href="{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> {{ trans('sentence.home') }}</a></li>
-    <li class="active">{{ trans('sentence.change_password') }}</li>
+<ol class="breadcrumb float-sm-right">
+    <li class="breadcrumb-item"><a href="{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> {{ trans('sentence.home') }}</a></li>
+    <li class="breadcrumb-item active">{{ trans('sentence.change_password') }}</li>
 </ol>
 @stop
 <!-- /breadcrumbs -->
 <!-- section content -->
 @section('content')
-<!-- box primary -->
-<div class="box box-primary">
+<!-- card primary -->
+<div class="card card-primary">
+    <div class="card-header">
+        <h3 class="card-title">{{ trans('sentence.change_password') }}</h3><br> 
+    </div>
     <!-- form -->
     <form action="{{URL::route('account-change-password-post')}}" method="post">
         <!-- header -->
-        <div class="box-header"><h1 class="box-title">{{ trans('sentence.change_password') }}</h1></div>   
+        
         <!-- /header -->
         <!-- body -->
-        <div class="box-body">     
+        <div class="card-body">     
             <!-- if sesssion haas messages -->
             <!-- success message -->
             @if(Session::has('success'))
@@ -71,12 +74,12 @@
         </div>
         <!-- /body -->
         <!-- footeer -->
-        <div class="box-footer">
+        <div class="card-footer">
             <button type="submit" class="btn-primary btn">{{ trans('sentence.change_password') }}</button>	
             {{Form::token()}}            
         </div>
         <!-- /fooetr -->
     </form>
 </div>
-<!-- /box-primary -->
+<!-- /card-primary -->
 @stop
