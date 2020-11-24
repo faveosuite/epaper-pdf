@@ -1,7 +1,7 @@
 <?php
 
   return [ 
-
+			's_no' => 'S.No',
   	        'english' => 'English',
   	        'newspaper' => 'Newspaper',
   	        'newspaper_list' => 'Newspaper List',
@@ -9,7 +9,8 @@
   	        'id' => 'Id',
   	        'date' => 'Date',
   	        'no_of_pages' => 'No Of Pages',
-  	        'action' => 'Action',
+			'action' => 'Action',
+			'actions' => 'Actions',
   	        'home' => 'Home',
   	        'list' => 'List',
   	        'hello' => 'Hello',
@@ -26,7 +27,8 @@
   	        'sign_out' => 'Sign out',
   	        'add_newspaper' => 'Add Newspaper',
   	        'newspaper_date' => 'Newspaper Date',
-  	        'publish_date_and_time' => 'Publish Date And Time',
+			'publish_date_and_time' => 'Publish Date And Time',
+			'publish_date' => 'Publish Date',
   	        'status' => 'Status',
   	        'active' => 'Active',
   	        'inactive' => 'Inactive',
@@ -42,7 +44,8 @@
   	        'add_newspaper_page' => 'Add Newspaper Page',
   	        'newspaper_id' => 'Newspaper Id',
   	        'page_no' => 'Page No',
-  	        'upload_pdf' => 'Upload PDF',
+			'upload_pdf' => 'Upload PDF',
+			'upload_pdf_or_jpeg_file' => 'Upload Pdf or Jpeg File',
   	        'drop_here' => 'Drop Here',
   	        'upload' => 'Upload',
   	        'edit_newspaper' => 'Edit Newspaper',

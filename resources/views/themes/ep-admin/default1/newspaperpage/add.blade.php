@@ -70,13 +70,13 @@ $publish_date = $newspaperID->publishing_time;
         </div>
         <!-- upload file(pdf) -->
         <div class="form-group">
-            <label>{{ trans('sentence.upload_pdf') }}</label>
+            <label>{{ trans('sentence.upload_pdf_or_jpeg_file') }}</label> 
             <div class="text-left" >
                     <div id="resumable-error" style="display: none">
                         Resumable not supported
                     </div>
                     <div id="resumable-drop" style="display: none">
-                        <p><button id="resumable-browse" data-url="{{ url('ep-admin/upload-advanced') }}">{{ trans('sentence.upload') }}</button> {{ trans('sentence.drop_here') }}
+                        <p><button id="resumable-browse" data-url="{{ url('ep-admin/upload-advanced') }}">{{ trans('sentence.upload') }}</button>
                         </p>
                     </div>
                     <ul id="file-upload-list" class="list-unstyled"  style="display: none">
@@ -193,6 +193,10 @@ $publish_date = $newspaperID->publishing_time;
             success: function(result){         
                     $('.success-msg').html(result.success);
                     $('.alert-success').css('display', 'block');
+                    window.setTimeout(function(){
+                        var redirectionURL = '{{ url("ep-admin/newspaperpage/list") }}'+'/'+newspaper_id;
+                        window.location.href = redirectionURL;
+                    }, 2000);
             },
             error: function(result){
                     var myJSON = result.responseText;

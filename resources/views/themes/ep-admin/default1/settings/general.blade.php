@@ -216,7 +216,7 @@ foreach ($options as $op) {
                             <!-- datetime format -->
                             <div class="form-group">
                                 <label>{{ trans('sentence.preview') }}</label><br>
-                                <span class="btn btn-default" style="pointer-events: none;" id="dateformat"></span>
+                                {{-- <span class="btn btn-default" style="pointer-events: none;" id="dateformat"></span> --}}
                             </div>
                         </div> 
                         <!-- col-md-6 -->
@@ -224,8 +224,8 @@ foreach ($options as $op) {
                         <!-- logo upload -->
                             <div  class="form-group">
                                 <label>{{ trans('sentence.logo') }}</label><br>
-                                <div class="btn btn-default btn-file btn-block" style="color:blue">{{ trans('sentence.file') }}
-                                    <input  type ="file" name="file" class="form-control" onchange="ValidateSize(this)" style="color:blue"> 
+                                <div class="form-group" style="color:blue">
+                                    <input type="file" name="file" class="form-control" onchange="ValidateSize(this)" style="color:blue"> 
                                 </div>                        
                                 <!-- if uploading errors -->
                                 @if($errors->has('file'))

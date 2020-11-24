@@ -81,7 +81,7 @@ $publish_date = date("Y-m-d", strtotime($newspaperID->publishing_time));
                 <div class="input-group-prepend">
                     <i class="fa fa-file-o input-group-text"></i>
                 </div>       
-                <input type="number" class="form-control pull-right" id="no_of_pages" name="no_of_pages" value="{{$newspaperID->no_of_pages}}" required/>
+                <input type="number" class="form-control pull-right" id="no_of_pages" name="no_of_pages" value="{{$newspaperID->no_of_pages}}" min="1" required/>
             </div><!-- /.input group -->
             <!-- check for error in sessions -->
             @if($errors->has('no_of_pages'))
@@ -119,4 +119,50 @@ $publish_date = date("Y-m-d", strtotime($newspaperID->publishing_time));
 @section('FooterInclude')
 
 @stop
+
+<script type="text/javascript">
+    $(document).ready(function(){
+        $('#PublishDate').on('change', function(event) {
+            event.preventDefault();
+            var publish_date = $('#PublishDate').val();
+            var newspaper_date = $('#NewspaperDate').val();
+            if(newspaper_date == ''){
+                alert('Please Enter Newspaper Date First');
+                $('#PublishDate').val('');
+            }
+            if (newspaper_date < publish_date) {
+                alert('Newspaper Date Should be Ahead of Publish Date');
+                $('#PublishDate').val('');
+                $('#NewspaperDate').val('');
+            }
+        });
+        document.querySelector("#no_of_pages").addEventListener("keypress", function (evt) {
+            //code to permit only numbers and backspace in input field. 
+            /*
+                - Keycodes of Java Script
+                Backspace = 8
+                Numbers from 0 to 9 = 48 to 57
+            */
+            if (evt.which != 8 && evt.which < 47 || evt.which > 57)
+            {
+                evt.preventDefault();
+            }
+        });
+        /**
+         * Code to restrict value of no pages while adding new newspaper
+         * Max page user can add is 50
+         */
+        $('#no_of_pages').keyup(function(e){
+            if (($('#no_of_pages').val()) > 50) {
+                $('#no_of_pages').val('');
+                alert('You can not add more than 50 pages');
+            }
+            if ($('#no_of_pages').val() == 0) {
+            alert('You can not define zero pages here');
+            $('#NoOfPages').val('');
+            }
+        });          
+        });
+    </script>
+
 @stop

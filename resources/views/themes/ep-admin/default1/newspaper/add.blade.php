@@ -78,7 +78,7 @@
         </div>
         <!-- publishing date and time -->
         <div class="form-group">
-            <label for="exampleInputFile">{{ trans('sentence.publish_date_and_time') }}</label>
+            <label for="exampleInputFile">{{ trans('sentence.publish_date') }}</label>
             <div class="input-group">
                 <div class="input-group-prepend">
                     <i class="nav-icon fa fa-clock-o input-group-text"></i>
@@ -140,6 +140,20 @@ $(document).ready(function(){
                 evt.preventDefault();
             }
         });
+        /**
+         * Code to restrict value of no pages while adding new newspaper
+         * Max page user can add is 50
+         */
+        $('#NoOfPages').keyup(function(e){
+            if (($('#NoOfPages').val()) > 50) {
+                $('#NoOfPages').val('');
+                alert('You can not add more than 50 pages');
+            }
+            if ($('#NoOfPages').val() == 0) {
+                alert('You can not define zero pages here');
+                $('#NoOfPages').val('');
+            }
+        })
 });
 </script>
 @stop

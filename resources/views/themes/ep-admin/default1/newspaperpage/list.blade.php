@@ -60,21 +60,24 @@ $publish_date = $newspaperID->publishing_time;
             <!-- table header -->
             <thead>
                 <tr>
-                    <th class="bg-blue"><h5><b>{{ trans('sentence.id') }}</b></h5></th>
+                    {{-- <th class="bg-blue"><h5><b>{{ trans('sentence.id') }}</b></h5></th> --}}
+                    <th class="bg-blue"><h5><b>{{ trans('sentence.s_no') }}</b></h5></th>
                     <th class="bg-blue"><h5><b>{{ trans('sentence.page_no') }}</b></h5></th>
                     <th class="bg-blue"><h5><b>{{ trans('sentence.newspaper_id') }}</b></h5></th>
                     <th class="bg-blue"><h5><b>{{ trans('sentence.file_name') }}</b></h5></th>
                     <th class="bg-blue"><h5><b>{{ trans('sentence.status') }}</b></h5></th>
-                    <th class="bg-blue"><h5><b>{{ trans('sentence.action') }}</b></h5></th>  
+                    <th class="bg-blue"><h5><b>{{ trans('sentence.actions') }}</b></h5></th>  
                 </tr>
             </thead>
             <!-- /table header -->
             <!-- table body -->
             <tbody>
+                <?php $i = 1; ?>
                 @foreach($NewsPaperPage as $Page)
                 <?php if ($Page->newspaper_id == $newspaperID->id) { ?>
                     <tr>
-                        <td>{{$Page->id}}</td>
+                        {{-- <td>{{$Page->id}}</td> --}}
+                        <td><?php echo $i; $i++; ?></td>
                         <td>{{$Page->page_no}}</td>
                         <td>{{$Page->newspaper_id}}</td>
                         <td>{{$Page->file_name}}</td>
@@ -120,7 +123,12 @@ $publish_date = $newspaperID->publishing_time;
 <!-- sscript -->
 <script type="text/javascript">
     $(function() {
-        $("#example1").dataTable();
+        $("#example1").dataTable({
+            "columnDefs": [{
+                    "targets": [5],
+                    "orderable": false
+                }]
+        });
         $('#example2').dataTable({
             "bPaginate": true,
             "bLengthChange": false,

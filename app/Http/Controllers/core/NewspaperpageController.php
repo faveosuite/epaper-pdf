@@ -39,6 +39,7 @@ class NewspaperpageController extends BaseController {
          * @return View
          */
         public function add(NewsPaper $newspaperID) {
+            // dd($newspaperID);
             try {
                 return view('themes/ep-admin/default1/newspaperpage/add', compact('newspaperID'));
             } catch (Exception $e) {

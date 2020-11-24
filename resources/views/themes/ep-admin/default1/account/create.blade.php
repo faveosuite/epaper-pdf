@@ -70,7 +70,7 @@
 
             <!-- email -->
             <div class="form-group">                
-                <input type="text" name="email" class="form-control" placeholder="{{ trans('sentence.email_id') }}">
+                <input type="email" name="email" class="form-control" placeholder="{{ trans('sentence.email_id') }}">
                 @if($errors->has('email'))
                 <div class="text-red">{{$errors->first('email')}}</div>
                 @endif

@@ -98,6 +98,16 @@
     {{ Form::close() }}
     <!-- /formm -->
 </div><!-- /.card -->
+<script type="text/javascript">
+    $(document).ready(function(){
+        $('#pageno').keyup(function(e){
+            if (e.which != 8 && e.which < 47 || e.which > 57)
+            {
+                $('#pageno').val('');
+            }            
+        });
+    });
+</script>
 @stop
 
 <!-- content -->

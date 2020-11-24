@@ -79,7 +79,7 @@
                             <th>{{ trans('sentence.id') }}</th>
                             <th>{{ trans('sentence.date') }}</th>
                             <th>{{ trans('sentence.no_of_pages') }}</th>
-                            <th>{{ trans('sentence.action') }}</th>
+                            <th>{{ trans('sentence.actions') }}</th>
                         </tr>
                     </thead>
             </table>
@@ -106,7 +106,11 @@ $(document).ready(function() {
             {data: 'date', name: 'date'},
             {data: 'no_of_pages', name: 'no_of_pages'},
             {data: 'action', name: 'action'},
-        ]
+        ],
+        "columnDefs": [{
+                    "targets": [3],
+                    "orderable": false
+        }]
     });
 });
 </script>
