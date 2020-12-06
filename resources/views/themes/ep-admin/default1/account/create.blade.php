@@ -109,7 +109,7 @@
             ?>
             <!-- /timezone -->
             <div class="form-group">
-                 {!!Form::select('agent_tzone',['Choose'=>$timezones],null,['class'=>'form-control selectpicker','data-live-search'=>'true','data-live-search-placeholder'=>'Search','data-dropup-auto'=>'false','data-size'=>'5','id'=>'tz', 'onchange'=>'changePreview();']) !!}
+                 {!!Form::select('agent_tzone',['Choose'=>$timezones],null,['class'=>'form-control','data-live-search'=>'true','data-live-search-placeholder'=>'Search','data-dropup-auto'=>'false','data-size'=>'5','id'=>'tz', 'onchange'=>'changePreview();']) !!}
             </div>
         </div>
         <!-- /body -->

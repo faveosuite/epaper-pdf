@@ -122,7 +122,7 @@ $(document).ready(function(){
             alert('Please Enter Newspaper Date First');
             $('#PublishDate').val('');
         }
-        if (newspaper_date < publish_date) {
+        if (newspaper_date <= publish_date) {
             alert('Newspaper Date Should be Ahead of Publish Date');
             $('#PublishDate').val('');
             $('#NewspaperDate').val('');

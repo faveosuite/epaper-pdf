@@ -14,6 +14,7 @@ use Exception;
 use File;
 use App\Http\Requests\Settings\SettingsRequest;
 use App\Http\Controllers\core\BaseController as  NewBaseController ;
+use App\models\MailSetting;
 
 /**
  * Class: SettingsController
@@ -80,15 +81,19 @@ class SettingController extends NewBaseController {
                     $options = Option::Create(['option_name' =>'logo','option_value' => $name]);
                 }
 
-                    // /*-----------------------------------------------
-                    //  |  SMTP Configuration
-                    //  |-----------------------------------------------  
-                    //  |   The SMPT data are requested by the admin to 
-                    //  |   mail or any other emailing techniques required
-                    //  |  
-                    //  |  
-                    //  */
-
+                    /*-----------------------------------------------
+                     |  SMTP Configuration
+                     |-----------------------------------------------  
+                     |   The SMPT data are requested by the admin to 
+                     |   mail or any other emailing techniques required
+                     |  
+                     |  
+                     */
+                    (Option::where('option_name', '=', 'mail_username')->count() > 0) ? (Option::where('option_name','mail_username')->update(['option_value' =>$request['username']])) : (Option::Create(['option_name' =>'mail_username','option_value' => $request['username']]));
+                    (Option::where('option_name', '=', 'mail_password')->count() > 0) ? (Option::where('option_name','mail_password')->update(['option_value' =>$request['password']])) : (Option::Create(['option_name' =>'mail_password','option_value' => $request['password']]));
+                    (Option::where('option_name', '=', 'mail_port')->count() > 0) ? (Option::where('option_name','mail_port')->update(['option_value' =>$request['port']])) : (Option::Create(['option_name' =>'mail_port','option_value' => $request['port']]));
+                    (Option::where('option_name', '=', 'mail_host')->count() > 0) ? (Option::where('option_name','mail_host')->update(['option_value' =>$request['host']])) : (Option::Create(['option_name' =>'mail_host','option_value' => $request['host']]));
+                    (Option::where('option_name', '=', 'mail_encryption')->count() > 0) ? (Option::where('option_name','mail_encryption')->update(['option_value' =>$request['encryption']])) : (Option::Create(['option_name' =>'mail_encryption','option_value' => $request['encryption']]));
                     // $port=Input::get('port');
                     // $host=Input::get('host');
                     // $encryption=Input::get('encryption');

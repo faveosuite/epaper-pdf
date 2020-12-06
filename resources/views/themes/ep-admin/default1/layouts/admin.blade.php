@@ -120,7 +120,8 @@
             </ul>
         </nav>
         <aside class="main-sidebar border-right-info text-center" style="height:100vh;">
-            <a id="sidebar-title-logo" class="brand-link text-white logo font-italic" href="{{ url('ep-admin/newspaper/dashboard') }}">{{ trans('sentence.epaper_manager_pdf') }}</a>
+            {{-- <a id="sidebar-title-logo" class="brand-link text-white logo font-italic" href="{{ url('ep-admin/newspaper/dashboard') }}">{{ trans('sentence.epaper_manager_pdf') }}</a> --}}
+            <p id="sidebar-title-logo" class="brand-link text-white logo font-italic">{{ trans('sentence.epaper_manager_pdf') }}</p>
             <div class="wrapper row-offcanvas row-offcanvas-left text-left border bg-light" style="background-color:rgb(255, 255, 255);">
                 <!-- Left side column. contains the logo and sidebar -->
                 <div class="left-side sidebar-offcanvas">

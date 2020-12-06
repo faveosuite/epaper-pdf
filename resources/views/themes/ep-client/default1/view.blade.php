@@ -4,8 +4,8 @@
 <span><?php $date = Carbon\Carbon::now();
     echo $date->format('d-M-Y'); ?></span>
 <div class="pt-2">
-    @if(auth()->guest())
     <a href="{{ url('/') }}" class="btn btn-primary btn-xs">{{ trans('sentence.home') }}</a></h2>&nbsp;
+    @if(auth()->guest())
     <a href="{{ url('/login') }}" class="btn btn-primary btn-xs">{{ trans('sentence.login') }}</a></h2>
     @endauth
 </div>

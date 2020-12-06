@@ -67,6 +67,9 @@ class ClientController extends BaseController {
         // $siteurl = $results->option_value;
         // }
          $siteurl = public_path();
+         if($newspaperPages1->count() == 0){
+            return redirect('NewspaperNotFound');
+         }
         try{
         return view('themes/ep-client/default1/view',compact('newspaperPages','dateFormat','newspaperPages1','siteurl','d1'));
 
@@ -184,9 +187,12 @@ class ClientController extends BaseController {
                 //Get all the page no of this date
                 $newspaperPages1 = NewsPaperPage::where('newspaper_id', '=', $newspaperDate->id)->orderBy('page_no', 'asc')->get();
                 $siteurl = public_path();
+                if($newspaperPages1->count() == 0){
+                    return redirect('NewspaperNotFound');
+                }
                return view('themes/ep-client/default1/view', compact('d1','newspaperPages', 'newspaperPages1','dateFormat','siteurl'));
             }else{
-               return redirect()->back()->with('fails','Not Found');
+                return redirect('NewspaperNotFound');
             }
 
         }catch(Exception $e){

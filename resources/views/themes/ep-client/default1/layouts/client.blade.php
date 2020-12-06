@@ -45,11 +45,11 @@
                         <!-- Main Logo/Brand Row Begins -->
                             <!--  Logo Image Begins  -->
                             @if($logo)
-                            <a href="#" class="navbar-brand">
+                            <a href="{{ url('/') }}" class="navbar-brand">
                                 <img class="" src="{{URL::asset('ep-content\themes\ep-admin\default1\images')}}<?php echo "/"; echo $logo; ?>" style="width: 270px;height: 123px;margin-top: -21px;" alt="User Image" />
                             </a>
                             @else
-                            <a href="#" class="navbar-brand">
+                            <a href="{{ url('/') }}" class="navbar-brand">
                                 <img class="" src="{{ URL::asset('ep-content\themes\ep-admin\default1\images\logo.png')}}" style="width: 270px;height: 123px;margin-top: -21px;" alt="User Image" />
                             </a>
                             @endif

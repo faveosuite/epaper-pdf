@@ -58,6 +58,26 @@ foreach ($options as $op) {
     {
         $uselogo = $op->option_value;
     }
+    // Email Username
+    if ($op->option_name == "mail_username") {
+        $mail_username = $op->option_value;
+    }
+    // Email Password
+    if ($op->option_name == "mail_password") {
+        $mail_password = $op->option_value;
+    }
+    // Email Port
+    if ($op->option_name == "mail_port") {
+        $mail_port = $op->option_value;
+    }
+    // Email Host
+    if ($op->option_name == "mail_host") {
+        $mail_host = $op->option_value;
+    }
+    // Email Encryption
+    if ($op->option_name == "mail_encryption") {
+        $mail_encryption = $op->option_value;
+    }
 }
 ?>
 <!-- if session as errors -->
@@ -119,7 +139,7 @@ foreach ($options as $op) {
                                 <label for="exampleInputEmail1">{{ trans('sentence.site_title') }}</label>
                                 <div class="input-group">
                                     <div class="input-group-prepend">
-                                        <i class="fa fa-calendar input-group-text"></i>
+                                        <i class="fa fa-pencil input-group-text"></i>
                                     </div>
                                     <input type="text" class="form-control pull-right" name="sitename" id="sitename" value="{{$sitename}}" required maxlength="20"/>
                                 </div><!-- /.input group -->
@@ -136,7 +156,7 @@ foreach ($options as $op) {
                                 <label for="exampleInputEmail1">{{ trans('sentence.tagline') }}</label>
                                 <div class="input-group">
                                     <div class="input-group-prepend">
-                                        <i class="fa fa-calendar input-group-text"></i>
+                                        <i class="fa fa-pencil input-group-text"></i>
                                     </div>
                                     <input type="text" class="form-control pull-right" name="sitedescription" id="sitedescription" value="{{$sitedescription}}" required />
                                 </div><!-- /.input group -->
@@ -170,7 +190,7 @@ foreach ($options as $op) {
                                 <label for="exampleInputEmail1">{{ trans('sentence.footer_title') }}</label>
                                 <div class="input-group">
                                     <div class="input-group-prepend">
-                                        <i class="fa fa-calendar input-group-text"></i>
+                                        <i class="fa fa-pencil input-group-text"></i>
                                     </div>
                                     <input type="text" class="form-control pull-right" name="footer" id="footer" value="{{$footer}}" required />
                                 </div><!-- /.input group -->
@@ -185,12 +205,17 @@ foreach ($options as $op) {
                             <!-- datetime format -->
                             <div class="form-group">
                                 <label>{{ trans('sentence.date_time_format') }}</label>
-                                <select name="date_time_format" id="format" class="form-control selectpicker" onchange="changePreview();">
-                                    <option value="d/m/Y H:i" <?php if($date_time_format == 'd/m/Y H:i'){ echo'selected'; }  ?> 
-                                    >d/m/Y H:i</option>
-                                    <option value="m/d/Y H:i" <?php if($date_time_format == 'm/d/Y H:i'){ echo'selected'; }  ?>   >m/d/Y H:i</option>
-                                    <option value="Y/m/d H:i" <?php if($date_time_format == 'Y/m/d H:i'){ echo 'selected';}  ?>   >Y/m/d H:i</option>
-                                </select>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <i class="fa fa-clock-o input-group-text"></i>
+                                    </div>
+                                    <select name="date_time_format" id="format" class="form-control" onchange="changePreview();">
+                                        <option value="d/m/Y H:i" <?php if($date_time_format == 'd/m/Y H:i'){ echo'selected'; }  ?> 
+                                        >d/m/Y H:i</option>
+                                        <option value="m/d/Y H:i" <?php if($date_time_format == 'm/d/Y H:i'){ echo'selected'; }  ?>   >m/d/Y H:i</option>
+                                        <option value="Y/m/d H:i" <?php if($date_time_format == 'Y/m/d H:i'){ echo 'selected';}  ?>   >Y/m/d H:i</option>
+                                    </select> 
+                                </div>
                             </div>
                         </div>
                         
@@ -201,9 +226,9 @@ foreach ($options as $op) {
                                 <label>{{ trans('sentence.timezone') }}</label>
                                 <div class="input-group">
                                     <div class="input-group-prepend">
-                                        <i class="fa  fa-repeat input-group-text"></i>
+                                        <i class="fa fa-clock-o input-group-text"></i>
                                     </div>
-                                    {!!Form::select('timezone_string',['Choose'=>$timezones],$selectedTimezone,['class'=>'form-control selectpicker','data-live-search'=>'true','data-live-search-placeholder'=>'Search','data-dropup-auto'=>'false','data-size'=>'5','id'=>'tz', 'onchange'=>'changePreview();']) !!}
+                                    {!!Form::select('timezone_string',['Choose'=>$timezones],$selectedTimezone,['class'=>'form-control','data-live-search'=>'true','data-live-search-placeholder'=>'Search','data-dropup-auto'=>'false','data-size'=>'5','id'=>'tz', 'onchange'=>'changePreview();']) !!}
                                 </div>
                             </div>
                         </div>
@@ -215,8 +240,8 @@ foreach ($options as $op) {
                         <div class="col-md-6">
                             <!-- datetime format -->
                             <div class="form-group">
-                                <label>{{ trans('sentence.preview') }}</label><br>
-                                {{-- <span class="btn btn-default" style="pointer-events: none;" id="dateformat"></span> --}}
+                                {{-- <label>{{ trans('sentence.preview') }}</label><br>
+                                <span class="btn btn-default" style="pointer-events: none;" id="dateformat"></span> --}}
                             </div>
                         </div> 
                         <!-- col-md-6 -->
@@ -225,7 +250,7 @@ foreach ($options as $op) {
                             <div  class="form-group">
                                 <label>{{ trans('sentence.logo') }}</label><br>
                                 <div class="form-group" style="color:blue">
-                                    <input type="file" name="file" class="form-control" onchange="ValidateSize(this)" style="color:blue"> 
+                                    <input type="file" name="file" class="" onchange="ValidateSize(this)" style="color:blue"> 
                                 </div>                        
                                 <!-- if uploading errors -->
                                 @if($errors->has('file'))
@@ -238,10 +263,10 @@ foreach ($options as $op) {
                                     
                                     @if($logo)
                                     <span class="mailbox-attachment-icon">
-                                    <img style="max-width:150px;height:133px;object-fit:contain;" src='{{ URL("ep-content/themes/ep-admin/default1/images/".$logo) }}'  height="50" width="50">
+                                    <img style="max-width:300px;height:133px;object-fit:contain;" src='{{ URL("ep-content/themes/ep-admin/default1/images/".$logo) }}' >
                                     </span>
                                     
-                                    <a href="{{ url('delete/logo/'.$logo) }}" class="btn btn-default btn-xs" style="margin:-60px auto 0 auto;"><i class="fa fa-times-circle"></i></a>
+                                    <a href="{{ url('delete/logo/'.$logo) }}" class="btn btn-default btn" style="margin:-60px auto 0 auto;"><i class="fa fa-times-circle"></i></a>
                                     @endif
                                 
                                 </div>
@@ -264,13 +289,13 @@ foreach ($options as $op) {
                                 <label>{{ trans('sentence.port') }}</label>
                                 <div class="input-group">
                                     <div class="input-group-prepend">
-                                        <i class="fa fa-envelope input-group-text"></i>
+                                        <i class="fa fa-plug input-group-text"></i>
                                     </div>
                                     <?php
-                                    $port = Config::get('mail.port');
+                                    // $port = Config::get('mail.port');
                                     ?>
 
-                                    <input type="text" name="port" value="{{$port}}" class="form-control">
+                                    <input type="text" name="port" value="{{$mail_port}}" class="form-control">
                                 </div>
                                 @if($errors->has('port'))
                                 <div class="text-red"> 
@@ -285,13 +310,13 @@ foreach ($options as $op) {
                                 <label>{{ trans('sentence.host') }}</label>
                                 <div class="input-group">
                                     <div class="input-group-prepend">
-                                        <i class="fa fa-envelope input-group-text"></i>
+                                        <i class="fa fa-server input-group-text"></i>
                                     </div>
                                     <?php
-                                    $port = Config::get('mail.host');
+                                    // $port = Config::get('mail.host');
                                     ?>
 
-                                    <input type="text" name="host" value="{{$port}}" class="form-control">
+                                    <input type="text" name="host" value="{{$mail_host}}" class="form-control">
                                 </div>
                                 @if($errors->has('host'))
                                 <div class="text-red"> 
@@ -306,19 +331,19 @@ foreach ($options as $op) {
                                 <label>{{ trans('sentence.encryption') }}</label>
                                 <div class="input-group">
                                     <div class="input-group-prepend">
-                                        <i class="fa fa-envelope input-group-text"></i>
+                                        <i class="fa fa-lock input-group-text"></i>
                                     </div>
                                     <?php
-                                    $port = Config::get('mail.encryption');
+                                    // $port = Config::get('mail.encryption');
                                     ?>
                                     <select name="encryption" class="form-control">
-                                        <option <?php if ($port == 'ssl') {
+                                        <option <?php if ($mail_encryption == 'ssl') {
                                         echo 'selected="selected"';
                                     } ?> value="ssl">SSL</option>
-                                        <option <?php if ($port == 'tls') {
+                                        <option <?php if ($mail_encryption == 'tls') {
                                         echo 'selected="selected"';
                                     } ?>  value="tls">TLS</option>
-                                        <option <?php if ($port == '') {
+                                        <option <?php if ($mail_encryption == '') {
                                         echo 'selected="selected"';
                                     } ?>  value="">None</option>
                                     </select>
@@ -334,10 +359,10 @@ foreach ($options as $op) {
                                         <i class="fa fa-envelope input-group-text"></i>
                                     </div>                                    
                                         <?php
-                                        $port = Config::get('mail.username');
+                                        // $port = Config::get('mail.username');
                                         ?>
 
-                                    <input type="text" name="username" value="{{$port}}" class="form-control">
+                                    <input type="text" name="username" value="{{$mail_username}}" class="form-control">
                                 </div>
                                 @if($errors->has('username'))
                                 <div class="text-red"> 
@@ -355,10 +380,10 @@ foreach ($options as $op) {
                                         <i class="fa fa-key input-group-text"></i>
                                     </div>                        
                                         <?php
-                                        $port = Config::get('mail.password');
+                                        // $port = Config::get('mail.password');
                                         ?>
 
-                                    <input type="password" name="password" value="{{$port}}" class="form-control">
+                                    <input type="password" name="password" value="{{$mail_password}}" class="form-control">
                                 </div>
                                 @if($errors->has('password'))
                                 <div class="text-red"> 
@@ -392,6 +417,7 @@ changePreview();
                    data : "format="+format+"&tz="+tz,
 
                    success:function(date){
+                       console.log('here');
                         $("#dateformat").html(date);
                     }
              });

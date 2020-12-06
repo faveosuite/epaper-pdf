@@ -58,7 +58,7 @@
                             <th>{{ trans('sentence.name') }}</th>
                             <th>{{ trans('sentence.email') }}</th>
                             <th>{{ trans('sentence.role') }}</th>
-                            <th>{{ trans('sentence.action') }}</th>
+                            <th>{{ trans('sentence.actions') }}</th>
                         </tr>
                     </thead>
             </table>
@@ -81,7 +81,11 @@ $(document).ready(function() {
             {data: 'email', name: 'email'},
             {data: 'role', name: 'role'},
             {data: 'action', name: 'action'},
-        ]
+        ],
+        "columnDefs": [{
+            "targets": [3,2],
+            "orderable": false
+        }]
     });
 });
 </script>

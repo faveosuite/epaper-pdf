@@ -67,7 +67,7 @@ $publish_date = date("Y-m-d", strtotime($newspaperID->publishing_time));
                 <div class="input-group-prepend">
                     <i class="fa fa-calendar input-group-text"></i>
                 </div>                   
-                <input type="date" class="form-control pull-right" id="date" name="date" value="{{$date}}" required/>
+                <input type="date" class="form-control pull-right newspaperDate" id="date" name="date" value="{{$date}}" data-old="{{$date}}" required/>
             </div>
             <!-- check for error in sessions -->
             @if($errors->has('date'))
@@ -90,12 +90,12 @@ $publish_date = date("Y-m-d", strtotime($newspaperID->publishing_time));
         </div>
         <!-- publish date -->
         <div class="form-group">
-            <label for="exampleInputFile">{{ trans('sentence.publish_date_and_time') }}</label>
+            <label for="exampleInputFile">{{ trans('sentence.publish_date') }}</label>
             <div class="input-group">
                 <div class="input-group-prepend">
                     <i class="fa fa-clock-o input-group-text"></i>
                 </div>
-                <input type="date" class="form-control pull-right" id="publishing_time" name="publishing_time" value="{{$publish_date}}"required/>
+                <input type="date" class="form-control pull-right publishDate" id="publishing_time" name="publishing_time" value="{{$publish_date}}" data-old="{{$publish_date}}" required/>
             </div><!-- /.input group -->
             <!-- check for error in sessions -->
             @if($errors->has('publishing_time'))
@@ -122,18 +122,21 @@ $publish_date = date("Y-m-d", strtotime($newspaperID->publishing_time));
 
 <script type="text/javascript">
     $(document).ready(function(){
-        $('#PublishDate').on('change', function(event) {
+        $('.publishDate').on('change', function(event) {
             event.preventDefault();
-            var publish_date = $('#PublishDate').val();
-            var newspaper_date = $('#NewspaperDate').val();
+            var old_publish_date = $('.publishDate').attr('data-old');
+            var old_newspaper_date = $('.newspaperDate').attr('data-old');
+            var publish_date = $('.publishDate').val();
+            var newspaper_date = $('.newspaperDate').val();
             if(newspaper_date == ''){
                 alert('Please Enter Newspaper Date First');
-                $('#PublishDate').val('');
+                $('.publishDate').val(old_publish_date);
+                $('.newspaperDate').val(old_newspaper_date);
             }
-            if (newspaper_date < publish_date) {
+            else if (newspaper_date <= publish_date) {
                 alert('Newspaper Date Should be Ahead of Publish Date');
-                $('#PublishDate').val('');
-                $('#NewspaperDate').val('');
+                $('.publishDate').val(old_publish_date);
+                $('.newspaperDate').val(old_newspaper_date);
             }
         });
         document.querySelector("#no_of_pages").addEventListener("keypress", function (evt) {

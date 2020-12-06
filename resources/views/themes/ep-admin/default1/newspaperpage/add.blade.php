@@ -118,6 +118,7 @@ $publish_date = $newspaperID->publishing_time;
                     // Get the url from data-url tag
                     target: $fileUpload.data('url'),
                     fileType:['pdf','jpg'],
+                    maxFiles: 1,
                     // Append token to the request - required for web routes
                     query:{
                         
