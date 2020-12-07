@@ -67,7 +67,7 @@ class ClientController extends BaseController {
         // $siteurl = $results->option_value;
         // }
          $siteurl = public_path();
-         if($newspaperPages1->count() == 0){
+         if(($newspaperPages1 != null) && ($newspaperPages1->count() == 0)){
             return redirect('NewspaperNotFound');
          }
         try{

@@ -218,7 +218,7 @@ class InstallController extends Controller
                      ['option_name'=>'mail_encryption', 'option_value'=> 'tls'],
                      ['option_name'=>'from_mail', 'option_value'=> 'mail@example.com'],
                      ['option_name'=>'from_mail_name', 'option_value'=> 'Example'],
-                     ['option_name'=>'mail_driver', 'option_value'=> 'smtp'] ];
+                     ['option_name'=>'mail_driver', 'option_value'=> 'smtp'], ];
         
         foreach ($options as $key => $value) {
         	Option::create($value);
