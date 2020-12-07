@@ -210,7 +210,15 @@ class InstallController extends Controller
                      ['option_name'=>'sitedescription', 'option_value'=> 'Beta version'],
                      ['option_name'=>'date_time_format', 'option_value'=> $request->datetime],
                      ['option_name'=>'footer', 'option_value'=> 'Ladybirdweb'],
-                     ['option_name'=>'url', 'option_value'=> $path] ];
+                     ['option_name'=>'url', 'option_value'=> $path],
+                     ['option_name'=>'mail_username', 'option_value'=> '3ae5234c362d65'],
+                     ['option_name'=>'mail_password', 'option_value'=> 'd278e68b087db2'],
+                     ['option_name'=>'mail_port', 'option_value'=> '2525'],
+                     ['option_name'=>'mail_host', 'option_value'=> 'smtp.mailtrap.io'],
+                     ['option_name'=>'mail_encryption', 'option_value'=> 'tls'],
+                     ['option_name'=>'from_mail', 'option_value'=> 'mail@example.com'],
+                     ['option_name'=>'from_mail_name', 'option_value'=> 'Example'],
+                     ['option_name'=>'mail_driver', 'option_value'=> 'smtp'] ];
         
         foreach ($options as $key => $value) {
         	Option::create($value);

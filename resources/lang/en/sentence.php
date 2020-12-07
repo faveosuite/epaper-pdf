@@ -106,7 +106,9 @@
             'account_has_been_created' => 'Account Has Been Created',
             'account_has_been_updated' => 'Account Has Been Updated',
             'account_has_been_deleted' => 'Account Has Been Deleted',
-            'edit_admin' => 'Edit Admin',
+			'edit_admin' => 'Edit Admin',
+			'mail_from' => 'Mail From',
+			'mail_from_name' => 'Mail From Name',
 
 
 

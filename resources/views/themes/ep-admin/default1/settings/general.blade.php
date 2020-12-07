@@ -78,6 +78,13 @@ foreach ($options as $op) {
     if ($op->option_name == "mail_encryption") {
         $mail_encryption = $op->option_value;
     }
+    
+    if($op->option_name == "from_mail"){
+        $from_mail = $op->option_value;
+    }
+    if($op->option_name == "from_mail_name"){
+        $from_mail_name = $op->option_value;
+    }
 }
 ?>
 <!-- if session as errors -->
@@ -350,7 +357,40 @@ foreach ($options as $op) {
                                 </div>
                             </div>
                         </div>
-
+                        {{-- My Code --}}
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>{{ trans('sentence.mail_from') }}</label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <i class="fa fa-pencil input-group-text"></i>
+                                    </div>
+                                    <input type="text" name="from_mail" value="{{$from_mail}}" class="form-control">
+                                </div>
+                                @if($errors->has('from_mail'))
+                                <div class="text-red"> 
+                                    {{$errors->first('from_mail')}}
+                                </div>
+                                @endif
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>{{ trans('sentence.mail_from_name') }}</label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <i class="fa fa-pencil input-group-text"></i>
+                                    </div>
+                                    <input type="text" name="from_mail_name" value="{{$from_mail_name}}" class="form-control">
+                                </div>
+                                @if($errors->has('from_mail_name'))
+                                <div class="text-red"> 
+                                    {{$errors->first('from_mail_name')}}
+                                </div>
+                                @endif
+                            </div>
+                        </div>
+                        {{-- End my Code --}}
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label>{{ trans('sentence.email2') }}</label>

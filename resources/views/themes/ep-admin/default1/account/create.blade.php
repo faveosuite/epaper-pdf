@@ -27,7 +27,7 @@
 
     <!-- form -->
     <form action="{{ url('ep-admin/admin/create') }}" method="post"> 
-
+ 
         <!-- card-body -->
         <div class="card-body">
             <!-- if there are any errors in page post -->
@@ -54,7 +54,7 @@
 
                <!-- first_name -->
             <div class="form-group">
-                <input type="text" name="first_name" class="form-control" placeholder="{{ trans('sentence.first_name') }}">
+                <input type="text" name="first_name" value="{{ old('first_name') }}" class="form-control" placeholder="{{ trans('sentence.first_name') }}">
                 @if($errors->has('first_name'))
                 <div class="text-red">{{$errors->first('first_name')}}</div>
                 @endif

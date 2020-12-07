@@ -59,7 +59,6 @@ class SettingController extends NewBaseController {
      * @return View
      */
     public function generalupdate(SettingsRequest $request) {
-        
         try {
                 $options = Option::where('option_name','admin_email')->update(['option_value' =>$request->admin_email]);
                 $options = Option::where('option_name','timezone_string')->update(['option_value' =>$request->timezone_string]);
@@ -67,6 +66,14 @@ class SettingController extends NewBaseController {
                 $options = Option::where('option_name','sitedescription')->update(['option_value' =>$request->sitedescription]);
                 $options = Option::where('option_name','date_time_format')->update(['option_value' =>$request->date_time_format]);
                 $options = Option::where('option_name','footer')->update(['option_value' =>$request->footer]);
+
+                $options = Option::where('option_name','mail_username')->update(['option_value' =>$request->username]);
+                $options = Option::where('option_name','mail_password')->update(['option_value' =>$request->password]);
+                $options = Option::where('option_name','mail_port')->update(['option_value' =>$request->port]);
+                $options = Option::where('option_name','mail_host')->update(['option_value' =>$request->host]);
+                $options = Option::where('option_name','from_mail')->update(['option_value' =>$request->from_mail]);
+                $options = Option::where('option_name','from_mail_name')->update(['option_value' =>$request->from_mail_name]);
+                $options = Option::where('option_name','mail_encryption')->update(['option_value' =>$request->encryption]);
                 //User model timezone update
                 $authId = Auth::user()->id;
                 User::where('id',$authId)->update(['agent_tzone' => $request->timezone_string]);
@@ -89,11 +96,6 @@ class SettingController extends NewBaseController {
                      |  
                      |  
                      */
-                    (Option::where('option_name', '=', 'mail_username')->count() > 0) ? (Option::where('option_name','mail_username')->update(['option_value' =>$request['username']])) : (Option::Create(['option_name' =>'mail_username','option_value' => $request['username']]));
-                    (Option::where('option_name', '=', 'mail_password')->count() > 0) ? (Option::where('option_name','mail_password')->update(['option_value' =>$request['password']])) : (Option::Create(['option_name' =>'mail_password','option_value' => $request['password']]));
-                    (Option::where('option_name', '=', 'mail_port')->count() > 0) ? (Option::where('option_name','mail_port')->update(['option_value' =>$request['port']])) : (Option::Create(['option_name' =>'mail_port','option_value' => $request['port']]));
-                    (Option::where('option_name', '=', 'mail_host')->count() > 0) ? (Option::where('option_name','mail_host')->update(['option_value' =>$request['host']])) : (Option::Create(['option_name' =>'mail_host','option_value' => $request['host']]));
-                    (Option::where('option_name', '=', 'mail_encryption')->count() > 0) ? (Option::where('option_name','mail_encryption')->update(['option_value' =>$request['encryption']])) : (Option::Create(['option_name' =>'mail_encryption','option_value' => $request['encryption']]));
                     // $port=Input::get('port');
                     // $host=Input::get('host');
                     // $encryption=Input::get('encryption');

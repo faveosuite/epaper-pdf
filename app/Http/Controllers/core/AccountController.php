@@ -411,7 +411,7 @@ class AccountController extends BaseController {
                 return Redirect::route('adminlist')->with('success', trans('sentence.account_has_been_created'));
                     
         } catch (Exception $e) {
-                return Redirect::route('account-create')->with('fails', $e->getMessage());  
+                return Redirect::route('account-create')->with('fails', $e->getMessage())->withInput();  
         }
     }
 
