@@ -62,7 +62,7 @@
 
                <!-- last_name -->
             <div class="form-group">
-                <input type="text" name="last_name" class="form-control" placeholder="{{ trans('sentence.last_name') }}">
+                <input type="text" name="last_name" value="{{ old('last_name') }}" class="form-control" placeholder="{{ trans('sentence.last_name') }}">
                 @if($errors->has('last_name'))
                 <div class="text-red">{{$errors->first('last_name')}}</div>
                 @endif
@@ -70,7 +70,7 @@
 
             <!-- email -->
             <div class="form-group">                
-                <input type="email" name="email" class="form-control" placeholder="{{ trans('sentence.email_id') }}">
+                <input type="email" name="email" value="{{ old('email') }}" class="form-control" placeholder="{{ trans('sentence.email_id') }}">
                 @if($errors->has('email'))
                 <div class="text-red">{{$errors->first('email')}}</div>
                 @endif
@@ -80,7 +80,7 @@
 
             <!-- password -->
             <div class="form-group">
-                <input type="password" name="password" class="form-control" placeholder="{{ trans('sentence.password') }}">
+                <input type="password" name="password" value="{{ old('password') }}" class="form-control" placeholder="{{ trans('sentence.password') }}">
                 @if($errors->has('password'))
                 <div class="text-red">{{$errors->first('password')}}</div>
                 @endif
@@ -90,7 +90,7 @@
 
             <!-- password again -->
             <div class="form-group">
-                <input type="password" name="password_again" class="form-control" placeholder="{{ trans('sentence.repeat_password') }}">
+                <input type="password" name="password_again" value="{{ old('password_again') }}" class="form-control" placeholder="{{ trans('sentence.repeat_password') }}">
                 @if($errors->has('password_again'))
                 <div class="text-red">{{$errors->first('password_again')}}</div>
                 @endif
