@@ -8,6 +8,9 @@
     @if(auth()->guest())
     <a href="{{ url('/login') }}" class="btn btn-primary btn-xs">{{ trans('sentence.login') }}</a></h2>
     @endauth
+    @if(!auth()->guest())
+    <a href="{{ url('/ep-admin/newspaper/dashboard') }}" class="btn btn-primary btn-xs">{{ trans('sentence.dashboard') }}</a></h2>
+    @endauth
 </div>
 @stop
 

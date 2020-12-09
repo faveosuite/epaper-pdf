@@ -69,6 +69,13 @@
                     </a>
                 </li>
             </ul>
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link font-weight-bold" href="{{ url('/') }}">
+                         Client Panel
+                    </a>
+                </li>
+            </ul>
     
             <ul class="navbar-nav ml-auto">
                 <li class="nav-item dropdown">
