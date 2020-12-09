@@ -112,6 +112,10 @@ class NewspaperController extends BaseController {
                 $newspaper = new NewsPaper;
                 $date =  date("Y-m-d", strtotime($request->NewspaperDate));
                 $publishedDate = date("Y-m-d", strtotime($request->PublishDate));
+                $findNewsPaperCount = NewsPaper::where('date', '=', $date)->where('status', '=', 1)->count();
+                if($findNewsPaperCount > 0){
+                    return Redirect::route('npl')->with('fails',trans('sentence.cannot_add_two_newspaper_on_same_date'));
+                }
                 $newspaper->date = $date;
                 $newspaper->publishing_time = $publishedDate;
                 $newspaper->no_of_pages = $request->NoOfPages;
@@ -157,6 +161,10 @@ class NewspaperController extends BaseController {
                 $newspaper->fill($request->except('date','publishing_time'))->save();
                 $date =  date("Y-m-d", strtotime($request->date));
                 $publishedDate = date("Y-m-d", strtotime($request->publishing_time));
+                $findNewsPaperCount = NewsPaper::where('date', '=', $date)->where('status', '=', 1)->count();
+                if($findNewsPaperCount > 0){
+                    return Redirect::route('npl')->with('fails',trans('sentence.cannot_add_two_newspaper_on_same_date'));
+                }
                 NewsPaper::where('id', $NewspaperID)->Update([ 'date'=> $date, 'publishing_time' => $publishedDate ]);
                 
                 return Redirect::route('npl', $NewspaperID)->with('success', trans('sentence.updated_successfully'));

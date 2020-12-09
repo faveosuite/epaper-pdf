@@ -208,7 +208,7 @@ foreach ($options as $op) {
                         </div>
                         
                         <!-- col-md-6 -->
-                        <div class="col-md-6">
+                        {{-- <div class="col-md-6">
                             <!-- datetime format -->
                             <div class="form-group">
                                 <label>{{ trans('sentence.date_time_format') }}</label>
@@ -224,8 +224,8 @@ foreach ($options as $op) {
                                     </select> 
                                 </div>
                             </div>
-                        </div>
-                        
+                        </div> --}}
+                        <input type="hidden" name="date_time_format" id="format" value="d/m/Y H:i" class="" style="color:blue"> 
                         <!-- col-md-6 -->
                         <div class="col-md-6">
                             <!-- timezone -->
@@ -244,13 +244,13 @@ foreach ($options as $op) {
                         <!-- /.col-md-6 -->
 
                         <!-- col-md-6 -->
-                        <div class="col-md-6">
+                        {{-- <div class="col-md-6">
                             <!-- datetime format -->
                             <div class="form-group">
-                                {{-- <label>{{ trans('sentence.preview') }}</label><br>
-                                <span class="btn btn-default" style="pointer-events: none;" id="dateformat"></span> --}}
+                                <label>{{ trans('sentence.preview') }}</label><br>
+                                <span class="btn btn-default" style="pointer-events: none;" id="dateformat"></span>
                             </div>
-                        </div> 
+                        </div>  --}}
                         <!-- col-md-6 -->
                         <div class="col-md-6">
                         <!-- logo upload -->
@@ -357,8 +357,7 @@ foreach ($options as $op) {
                                 </div>
                             </div>
                         </div>
-                        {{-- My Code --}}
-                        <div class="col-md-6">
+                        {{-- <div class="col-md-6">
                             <div class="form-group">
                                 <label>{{ trans('sentence.mail_from') }}</label>
                                 <div class="input-group">
@@ -373,8 +372,8 @@ foreach ($options as $op) {
                                 </div>
                                 @endif
                             </div>
-                        </div>
-                        <div class="col-md-6">
+                        </div> --}}
+                        <div class="col-md-4">
                             <div class="form-group">
                                 <label>{{ trans('sentence.mail_from_name') }}</label>
                                 <div class="input-group">
@@ -390,8 +389,7 @@ foreach ($options as $op) {
                                 @endif
                             </div>
                         </div>
-                        {{-- End my Code --}}
-                        <div class="col-md-6">
+                        <div class="col-md-4">
                             <div class="form-group">
                                 <label>{{ trans('sentence.email2') }}</label>
                                 <div class="input-group">
@@ -412,7 +410,7 @@ foreach ($options as $op) {
                             </div>
                         </div>
 
-                        <div class="col-md-6">
+                        <div class="col-md-4">
                             <div class="form-group">
                                 <label>{{ trans('sentence.password') }}</label>
                                 <div class="input-group">
@@ -423,7 +421,7 @@ foreach ($options as $op) {
                                         // $port = Config::get('mail.password');
                                         ?>
 
-                                    <input type="password" name="password" value="{{$mail_password}}" class="form-control">
+                                    <input type="password" name="password" class="form-control">
                                 </div>
                                 @if($errors->has('password'))
                                 <div class="text-red"> 
@@ -444,24 +442,24 @@ foreach ($options as $op) {
 </div>  
 
 <script type="text/javascript">
-changePreview();
-    function changePreview(){
+// changePreview();
+//     function changePreview(){
 
-             var format = $('#format').val();
-             var timezone = $('#tz option:selected').text();
-             var tz = timezone.substr(11);
+//              var format = $('#format').val();
+//              var timezone = $('#tz option:selected').text();
+//              var tz = timezone.substr(11);
 
-             $.ajax({
-                   url: "{{ url('date/get') }}",
-                   dataType:"html",
-                   data : "format="+format+"&tz="+tz,
+//              $.ajax({
+//                    url: "{{ url('date/get') }}",
+//                    dataType:"html",
+//                    data : "format="+format+"&tz="+tz,
 
-                   success:function(date){
-                       console.log('here');
-                        $("#dateformat").html(date);
-                    }
-             });
-    }
+//                    success:function(date){
+//                        console.log('here');
+//                         $("#dateformat").html(date);
+//                     }
+//              });
+//     }
 
 </script>
 <script type="text/javascript">

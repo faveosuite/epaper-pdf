@@ -58,7 +58,7 @@
                             <th>{{ trans('sentence.name') }}</th>
                             <th>{{ trans('sentence.email') }}</th>
                             <th>{{ trans('sentence.role') }}</th>
-                            <th>{{ trans('sentence.actions') }}</th>
+                            <th style="min-width:170px;">{{ trans('sentence.actions') }}</th>
                         </tr>
                     </thead>
             </table>
@@ -87,6 +87,8 @@ $(document).ready(function() {
             "orderable": false
         }]
     });
+
+    $()
 });
 </script>
 @stop

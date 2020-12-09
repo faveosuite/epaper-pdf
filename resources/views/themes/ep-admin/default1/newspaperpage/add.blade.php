@@ -70,7 +70,7 @@ $publish_date = $newspaperID->publishing_time;
         </div>
         <!-- upload file(pdf) -->
         <div class="form-group">
-            <label>{{ trans('sentence.upload_pdf_or_jpeg_file') }}</label> 
+            <label>{{ trans('sentence.upload_pdf_or_jpeg_file') }} (*{{ trans('sentence.upload_single_file_only') }})</label> 
             <div class="text-left" >
                     <div id="resumable-error" style="display: none">
                         Resumable not supported
@@ -208,7 +208,9 @@ $publish_date = $newspaperID->publishing_time;
                                   }
                     $('.alert-danger').css('display', 'block');                 
             },
-         });   
+         });
+
+         $('[data-toggle="tooltip"]').tooltip(); 
  });
 
 </script>

@@ -93,7 +93,7 @@ $publish_date = date("Y-m-d", strtotime($newspaperID->publishing_time));
             <label for="exampleInputFile">{{ trans('sentence.publish_date') }}</label>
             <div class="input-group">
                 <div class="input-group-prepend">
-                    <i class="fa fa-clock-o input-group-text"></i>
+                    <i class="fa fa-calendar input-group-text"></i>
                 </div>
                 <input type="date" class="form-control pull-right publishDate" id="publishing_time" name="publishing_time" value="{{$publish_date}}" data-old="{{$publish_date}}" required/>
             </div><!-- /.input group -->
@@ -122,7 +122,7 @@ $publish_date = date("Y-m-d", strtotime($newspaperID->publishing_time));
 
 <script type="text/javascript">
     $(document).ready(function(){
-        $('.publishDate').on('change', function(event) {
+        $('.publishDate, .newspaperDate').on('change', function(event) {
             event.preventDefault();
             var old_publish_date = $('.publishDate').attr('data-old');
             var old_newspaper_date = $('.newspaperDate').attr('data-old');
@@ -136,7 +136,7 @@ $publish_date = date("Y-m-d", strtotime($newspaperID->publishing_time));
             else if (newspaper_date <= publish_date) {
                 alert('Newspaper Date Should be Ahead of Publish Date');
                 $('.publishDate').val(old_publish_date);
-                $('.newspaperDate').val(old_newspaper_date);
+                $('.newspaperDate').val(old_newspaper_date); 
             }
         });
         document.querySelector("#no_of_pages").addEventListener("keypress", function (evt) {

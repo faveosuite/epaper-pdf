@@ -68,7 +68,7 @@
             <label for="exampleInputPassword1">{{ trans('sentence.no_of_pages') }}</label>
             <div class="input-group">
                 <div class="input-group-prepend">
-                    <i class="nav-icon fa fa-newspaper-o input-group-text"></i>
+                    <i class="nav-icon fa fa-file-o input-group-text"></i>
                 </div>
                 <input type="number" class="form-control pull-right" id="NoOfPages" name="NoOfPages" min="1" required/>
             </div><!-- /.input group -->
@@ -81,7 +81,7 @@
             <label for="exampleInputFile">{{ trans('sentence.publish_date') }}</label>
             <div class="input-group">
                 <div class="input-group-prepend">
-                    <i class="nav-icon fa fa-clock-o input-group-text"></i>
+                    <i class="nav-icon fa fa-calendar input-group-text"></i>
                 </div>
                 <input type="date" class="form-control pull-right" id="PublishDate" name="PublishDate"  required/>
             </div><!-- /.input group -->

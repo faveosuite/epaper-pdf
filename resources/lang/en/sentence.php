@@ -108,7 +108,9 @@
             'account_has_been_deleted' => 'Account Has Been Deleted',
 			'edit_admin' => 'Edit Admin',
 			'mail_from' => 'Mail From',
-			'mail_from_name' => 'Mail From Name',
+			'mail_subject' => 'Mail Subject',
+			'upload_single_file_only' => 'Upload Single File Only',
+			'cannot_add_two_newspaper_on_same_date' => 'Can not Add Two News Paper on Same Date',
 
 
 

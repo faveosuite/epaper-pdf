@@ -27,7 +27,7 @@ class MailConfigServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        if(Schema::hasTable('options')){
+        if((null !== env('APP_NAME')) && (Schema::hasTable('options'))){
             $mailHost = (Option::where('option_name', 'mail_host')->exists()) ? (Option::where('option_name', 'mail_host')->first()->option_value) : 'smtp.mailgun.org';
             $mailDriver = (Option::where('option_name', 'mail_driver')->exists()) ? (Option::where('option_name', 'mail_driver')->first()->option_value) : 'smtp';
             $mailEncryption = (Option::where('option_name', 'mail_encryption')->exists()) ? (Option::where('option_name', 'mail_encryption')->first()->option_value) : 'tls';

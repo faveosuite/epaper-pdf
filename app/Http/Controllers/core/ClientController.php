@@ -45,14 +45,14 @@ class ClientController extends BaseController {
         //$newspaperDate='2014-12-12';
 //$now=date("Y-m-d H:i:s");
         //SELECT max(DateTime) as max FROM `newspaper` where publishing_time<='$now' and status='1'
-        $newspaperID = NewsPaper::where('date', '=', $newspaperDate)
+        $newspaperID = NewsPaper::where('date', '=', $newspaperDate)->where('status', '=', 1)
                 ->select('id')
                 ->first();
         //Get Latest newspaper ID
         //$newspaperID = NewsPaper::where('date', '=', $newspaperDate)->get(array('id'));
         //Get newspaper pages for newspaper id 
-        $newspaperPages = ($newspaperID) ? NewsPaperPage::where('newspaper_id', '=', $newspaperID->id)->orderBy('page_no', 'asc')->first(): null;
-        $newspaperPages1 = ($newspaperID) ? NewsPaperPage::where('newspaper_id', '=', $newspaperID->id)->orderBy('page_no', 'asc')->get() : null;
+        $newspaperPages = ($newspaperID) ? NewsPaperPage::where('newspaper_id', '=', $newspaperID->id)->where('status', '=', 1)->orderBy('page_no', 'asc')->first(): null;
+        $newspaperPages1 = ($newspaperID) ? NewsPaperPage::where('newspaper_id', '=', $newspaperID->id)->where('status', '=', 1)->orderBy('page_no', 'asc')->get() : null;
         //$newspaperPageCount = NewsPaperPage::where('newspaper_id', '=', $newspaperID)->orderBy('page_no', 'asc')->count();
         // ->first();
         //var_dump($newspaperPages);
@@ -73,9 +73,9 @@ class ClientController extends BaseController {
         try{
         return view('themes/ep-client/default1/view',compact('newspaperPages','dateFormat','newspaperPages1','siteurl','d1'));
 
-    }catch (Exception $e) {
-        return Redirect::Route('404');
-    }
+        }catch (Exception $e) {
+            return Redirect::Route('404');
+        }
     }
 
     /**
@@ -183,9 +183,9 @@ class ClientController extends BaseController {
                 $newspaperID = NewsPaper::where('date', '=', $d1)->select('id')->first();
 
                 //Get the page selected
-                $newspaperPages = NewsPaperPage::where('newspaper_id', '=', $newspaperID->id)->orderBy('page_no', 'asc')->first();
+                $newspaperPages = NewsPaperPage::where('newspaper_id', '=', $newspaperID->id)->where('status', '=', 1)->orderBy('page_no', 'asc')->first();
                 //Get all the page no of this date
-                $newspaperPages1 = NewsPaperPage::where('newspaper_id', '=', $newspaperDate->id)->orderBy('page_no', 'asc')->get();
+                $newspaperPages1 = NewsPaperPage::where('newspaper_id', '=', $newspaperDate->id)->where('status', '=', 1)->orderBy('page_no', 'asc')->get();
                 $siteurl = public_path();
                 if($newspaperPages1->count() == 0){
                     return redirect('NewspaperNotFound');

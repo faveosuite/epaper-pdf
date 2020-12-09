@@ -38,7 +38,7 @@
 <div id="pagination" class="row">
     <center>
         <ul class="pagination">
-            @if($newspaperPages1)
+            @if($newspaperPages1 && (count($newspaperPages1) > 1))
             @foreach($newspaperPages1 as $newspaperPages2)
             <li class="page-item"><a class="page-link" href="{{  URL::to('/')}}/{{$dateFormat}}/{{$newspaperPages2->page_no}}">{{$newspaperPages2->page_no}}</a></li>
             @endforeach

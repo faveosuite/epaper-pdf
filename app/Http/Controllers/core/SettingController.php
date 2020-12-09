@@ -64,14 +64,16 @@ class SettingController extends NewBaseController {
                 $options = Option::where('option_name','timezone_string')->update(['option_value' =>$request->timezone_string]);
                 $options = Option::where('option_name','sitename')->update(['option_value' =>$request->sitename]);
                 $options = Option::where('option_name','sitedescription')->update(['option_value' =>$request->sitedescription]);
-                $options = Option::where('option_name','date_time_format')->update(['option_value' =>$request->date_time_format]);
+                // $options = Option::where('option_name','date_time_format')->update(['option_value' =>$request->date_time_format]);
                 $options = Option::where('option_name','footer')->update(['option_value' =>$request->footer]);
 
                 $options = Option::where('option_name','mail_username')->update(['option_value' =>$request->username]);
-                $options = Option::where('option_name','mail_password')->update(['option_value' =>$request->password]);
+                if((isset($request['password'])) && ($request['password'] != '')){
+                    $options = Option::where('option_name','mail_password')->update(['option_value' =>$request->password]);
+                }
                 $options = Option::where('option_name','mail_port')->update(['option_value' =>$request->port]);
                 $options = Option::where('option_name','mail_host')->update(['option_value' =>$request->host]);
-                $options = Option::where('option_name','from_mail')->update(['option_value' =>$request->from_mail]);
+                // $options = Option::where('option_name','from_mail')->update(['option_value' =>$request->from_mail]);
                 $options = Option::where('option_name','from_mail_name')->update(['option_value' =>$request->from_mail_name]);
                 $options = Option::where('option_name','mail_encryption')->update(['option_value' =>$request->encryption]);
                 //User model timezone update
