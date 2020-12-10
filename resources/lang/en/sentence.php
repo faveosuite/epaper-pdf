@@ -111,6 +111,8 @@
 			'mail_subject' => 'Mail Subject',
 			'upload_single_file_only' => 'Upload Single File Only',
 			'cannot_add_two_newspaper_on_same_date' => 'Can not Add Two News Paper on Same Date',
+			'mail_from_name' => 'Mail From Name',
+			'mail_subject' => 'Mail Subject',
 
 
 

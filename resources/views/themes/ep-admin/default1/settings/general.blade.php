@@ -375,7 +375,7 @@ foreach ($options as $op) {
                         </div> --}}
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label>{{ trans('sentence.mail_from_name') }}</label>
+                                <label>{{ trans('sentence.mail_from_name') }} ({{ trans('sentence.mail_subject') }})</label>
                                 <div class="input-group">
                                     <div class="input-group-prepend">
                                         <i class="fa fa-pencil input-group-text"></i>
