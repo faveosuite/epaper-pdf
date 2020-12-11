@@ -41,7 +41,7 @@ class LoginController extends Controller
     protected function redirectTo() {
 
         if (Auth::check() && Auth::user()->authority == 'admin') {
-            return '/ep-admin/newspaper/list';
+            return '/ep-admin/newspaper/dashboard';
         }
         else {
             return '/login';

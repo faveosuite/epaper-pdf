@@ -8,9 +8,9 @@
 
 <!--breadcrumbs -->
 @section('breadcrumbs')
-<ol class="breadcrumb">
-    <li><a href= "{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> {{ trans('sentence.home') }}</a></li>
-    <li class="active">{{ trans('sentence.edit_admin') }}</li>
+<ol class="breadcrumb float-sm-right">
+    <li class="breadcrumb-item"><a href= "{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> {{ trans('sentence.home') }}</a></li>
+    <li class="breadcrumb-item active">{{ trans('sentence.edit_admin') }}</li>
 </ol>
 @stop
 
@@ -18,15 +18,17 @@
 <!--body -->
 @section('content')
 
-<!-- box box-primary -->
-<div class="box box-primary">
-
+<!-- card card-primary -->
+<div class="card card-primary">
+    <div class="card-header">
+        <h3 class="card-title">{{ trans('sentence.edit_admin') }}</h3><br>
+    </div>
 
    {!! Form::model($user,['url'=>('ep-admin/update/'.$user->id),'method'=>'patch']) !!}
 
-        <!-- box-body -->
-        <div class="box-body">
-            <h3 class="box-title">{{ trans('sentence.edit_admin') }}</h3><br>
+        <!-- card-body -->
+        <div class="card-body">
+            
             <!-- if there are any errors in page post -->
             <!-- success -->
             @if(Session::has('success'))
@@ -85,12 +87,12 @@
             ?>
             <!-- /timezone -->
             <div class="form-group">
-                 {!!Form::select('agent_tzone',['Choose'=>$timezones],null,['class'=>'form-control selectpicker','data-live-search'=>'true','data-live-search-placeholder'=>'Search','data-dropup-auto'=>'false','data-size'=>'5','id'=>'tz', 'onchange'=>'changePreview();']) !!}
+                 {!!Form::select('agent_tzone',['Choose'=>$timezones],null,['class'=>'form-control','data-live-search'=>'true','data-live-search-placeholder'=>'Search','data-dropup-auto'=>'false','data-size'=>'5','id'=>'tz', 'onchange'=>'changePreview();']) !!}
             </div>
         </div>
         <!-- /body -->
         <!-- footer -->
-        <div class="box-footer">
+        <div class="card-footer">
             <button type="submit" class="btn-primary btn">{{ trans('sentence.update') }}</button>
         </div>
 
@@ -101,7 +103,7 @@
     </form> 
     <!-- /form -->
 </div>
-<!-- /box box-primary -->
+<!-- /card card-primary -->
 
 
 @stop

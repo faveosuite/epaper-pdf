@@ -13,21 +13,21 @@ $publish_date = $newspaperID->publishing_time;
 <!-- /header -->
 <!-- breadcrumbs -->
 @section('breadcrumbs')
-<ol class="breadcrumb">
-    <li><a href="{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> {{ trans('sentence.home') }}</a></li>
-    <li class="active">{{ trans('sentence.newspaper_page') }}</li>
-    <li class="active">{{ trans('sentence.add') }}</li>
+<ol class="breadcrumb float-sm-right">
+    <li class="breadcrumb-item"><a href="{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> {{ trans('sentence.home') }}</a></li>
+    <li class="breadcrumb-item active">{{ trans('sentence.newspaper_page') }}</li>
+    <li class="breadcrumb-item active">{{ trans('sentence.add') }}</li>
 </ol>
 @stop
 <!-- /breadcrumbs -->
 <!-- content -->
 @section('content')
-<!-- box -->
-<div class="box box-primary">
-    <!-- bbox-header -->
-    <div class="box-header">
-        <h3 class="box-title">{{ trans('sentence.add_newspaper_page') }}</h3> 
-    </div><!-- /.box-header -->
+<!-- card -->
+<div class="card card-primary">
+    <!-- bcard-header -->
+    <div class="card-header">
+        <h3 class="card-title">{{ trans('sentence.add_newspaper_page') }}</h3> 
+    </div><!-- /.card-header -->
     <!-- form -->
     {{Form::hidden('id',$newspaperID->id)}}
     
@@ -43,8 +43,8 @@ $publish_date = $newspaperID->publishing_time;
         <ul></ul>
         </div>    
        
-    <!-- box-body -->
-    <div class="box-body">
+    <!-- card-body -->
+    <div class="card-body">
         <!-- newspaper id -->
         <div class="form-group">
             <label>{{ trans('sentence.newspaper_id') }}</label>
@@ -70,13 +70,13 @@ $publish_date = $newspaperID->publishing_time;
         </div>
         <!-- upload file(pdf) -->
         <div class="form-group">
-            <label>{{ trans('sentence.upload_pdf') }}</label>
+            <label>{{ trans('sentence.upload_pdf_or_jpeg_file') }} (*{{ trans('sentence.upload_single_file_only') }})</label> 
             <div class="text-left" >
                     <div id="resumable-error" style="display: none">
                         Resumable not supported
                     </div>
                     <div id="resumable-drop" style="display: none">
-                        <p><button id="resumable-browse" data-url="{{ url('ep-admin/upload-advanced') }}">{{ trans('sentence.upload') }}</button> {{ trans('sentence.drop_here') }}
+                        <p><button id="resumable-browse" data-url="{{ url('ep-admin/upload-advanced') }}">{{ trans('sentence.upload') }}</button>
                         </p>
                     </div>
                     <ul id="file-upload-list" class="list-unstyled"  style="display: none">
@@ -87,14 +87,14 @@ $publish_date = $newspaperID->publishing_time;
 
         <input type="hidden" name="file_name" id="file_name" value="">
 
-        <div class="box-footer" style="margin-left:-9px">
+        <div class="card-footer" style="margin-left:-9px">
                 <input type="submit" id="uploadDetails" value="{{ trans('sentence.submit') }}" class="btn btn-primary btn-flat">
         </div>
     </div>
     
-    <!-- /box-body -->
+    <!-- /card-body -->
 </div>
-<!-- /.box -->
+<!-- /.card -->
 
 <script type="text/javascript">
         
@@ -117,7 +117,8 @@ $publish_date = $newspaperID->publishing_time;
                     throttleProgressCallbacks: 1,
                     // Get the url from data-url tag
                     target: $fileUpload.data('url'),
-                    fileType:['pdf'],
+                    fileType:['pdf','jpg'],
+                    maxFiles: 1,
                     // Append token to the request - required for web routes
                     query:{
                         
@@ -193,6 +194,10 @@ $publish_date = $newspaperID->publishing_time;
             success: function(result){         
                     $('.success-msg').html(result.success);
                     $('.alert-success').css('display', 'block');
+                    window.setTimeout(function(){
+                        var redirectionURL = '{{ url("ep-admin/newspaperpage/list") }}'+'/'+newspaper_id;
+                        window.location.href = redirectionURL;
+                    }, 2000);
             },
             error: function(result){
                     var myJSON = result.responseText;
@@ -203,7 +208,9 @@ $publish_date = $newspaperID->publishing_time;
                                   }
                     $('.alert-danger').css('display', 'block');                 
             },
-         });   
+         });
+
+         $('[data-toggle="tooltip"]').tooltip(); 
  });
 
 </script>
