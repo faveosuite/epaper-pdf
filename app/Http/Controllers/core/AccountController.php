@@ -400,9 +400,8 @@ class AccountController extends BaseController {
                             'agent_tzone' => 'required',
                 ]);
                 if ($validator->fails()) {
-                        return view('/themes/ep-admin/default1/account.create')
-                                    ->withErrors($validator)
-                                    ->with('Input');
+                    return redirect('ep-admin/account/create')
+                    ->withErrors($validator)->withInput();
                 }
                 User::create([ 'name' => $request->name, 'first_name' => $request->first_name, 
                                'last_name'=>$request->last_name, 'email' => $request->email, 
@@ -411,7 +410,7 @@ class AccountController extends BaseController {
                 return Redirect::route('adminlist')->with('success', trans('sentence.account_has_been_created'));
                     
         } catch (Exception $e) {
-                return Redirect::route('account-create')->with('fails', $e->getMessage());  
+                return Redirect::route('account-create')->with('fails', $e->getMessage())->withInput();  
         }
     }
 

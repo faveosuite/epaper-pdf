@@ -90,8 +90,7 @@ class InstallController extends Controller
     public function licencecheck(Request $request)
     {
         // checking if the user have accepted the licence agreement
-        $accept = (Input::has('accept1')) ? true : false;
-        if ($accept == 'accept') {
+        if (isset($request->accept1) && $request->accept1 == 'Continue') {
             Cache::forever('step1', 'step1');
             return Redirect::route('configuration');
         } else {
@@ -161,7 +160,7 @@ class InstallController extends Controller
         if (Cache::get('step3') == 'step3') {
             $request->session()->put('step4', $request->input('step4'));
             $timezones = timezoneFormat();
-             return View::make('themes/installer/epaper/view5',compact('timezones'));
+            return View::make('themes/installer/epaper/view5',compact('timezones'));
         } else {
             return Redirect::route('configuration');
         }
@@ -211,7 +210,15 @@ class InstallController extends Controller
                      ['option_name'=>'sitedescription', 'option_value'=> 'Beta version'],
                      ['option_name'=>'date_time_format', 'option_value'=> $request->datetime],
                      ['option_name'=>'footer', 'option_value'=> 'Ladybirdweb'],
-                     ['option_name'=>'url', 'option_value'=> $path] ];
+                     ['option_name'=>'url', 'option_value'=> $path],
+                     ['option_name'=>'mail_username', 'option_value'=> ''],
+                     ['option_name'=>'mail_password', 'option_value'=> ''],
+                     ['option_name'=>'mail_port', 'option_value'=> '2525'],
+                     ['option_name'=>'mail_host', 'option_value'=> 'smtp.mailtrap.io'],
+                     ['option_name'=>'mail_encryption', 'option_value'=> 'tls'],
+                     ['option_name'=>'from_mail', 'option_value'=> 'mail@example.com'],
+                     ['option_name'=>'from_mail_name', 'option_value'=> 'Example'],
+                     ['option_name'=>'mail_driver', 'option_value'=> 'smtp'], ];
         
         foreach ($options as $key => $value) {
         	Option::create($value);
@@ -231,36 +238,36 @@ class InstallController extends Controller
 
 
 
-    public function createEnv($api = true)
+    public function createEnv(Request $request, $api = true)
     {
         try {
-            if (Input::get('default')) {
-                $default = Input::get('default');
+            if ($request['default']) {
+                $default = $request['default'];
             } else {
                 $default = Session::get('default');
             }
-            if (Input::get('host')) {
-                $host = Input::get('host');
+            if ($request['host']) {
+                $host = $request['host'];
             } else {
                 $host = Session::get('host');
             }
-            if (Input::get('databasename')) {
-                $database = Input::get('databasename');
+            if ($request['databasename']) {
+                $database = $request['databasename'];
             } else {
                 $database = Session::get('databasename');
             }
-            if (Input::get('username')) {
-                $dbusername = Input::get('username');
+            if ($request['username']) {
+                $dbusername = $request['username'];
             } else {
                 $dbusername = Session::get('username');
             }
-            if (Input::get('password')) {
-                $dbpassword = Input::get('password');
+            if ($request['password']) {
+                $dbpassword = $request['password'];
             } else {
                 $dbpassword = Session::get('password');
             }
-            if (Input::get('port')) {
-                $port = Input::get('port');
+            if ($request['port']) {
+                $port = $request['port'];
             } else {
                 $port = Session::get('port');
             }

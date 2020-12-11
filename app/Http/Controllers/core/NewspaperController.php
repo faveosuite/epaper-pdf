@@ -112,6 +112,10 @@ class NewspaperController extends BaseController {
                 $newspaper = new NewsPaper;
                 $date =  date("Y-m-d", strtotime($request->NewspaperDate));
                 $publishedDate = date("Y-m-d", strtotime($request->PublishDate));
+                $findNewsPaperCount = NewsPaper::where('date', '=', $date)->where('status', '=', 1)->count();
+                if($findNewsPaperCount > 0){
+                    return Redirect::route('npl')->with('fails',trans('sentence.cannot_add_two_newspaper_on_same_date'));
+                }
                 $newspaper->date = $date;
                 $newspaper->publishing_time = $publishedDate;
                 $newspaper->no_of_pages = $request->NoOfPages;
@@ -144,7 +148,7 @@ class NewspaperController extends BaseController {
      * @return View
      */
     public function doEdit(Request $request) {
-        //dd($request->all());
+        // dd($request->all());
             try {
                 $request->validate([
                   'date' => 'required',
@@ -157,11 +161,23 @@ class NewspaperController extends BaseController {
                 $newspaper->fill($request->except('date','publishing_time'))->save();
                 $date =  date("Y-m-d", strtotime($request->date));
                 $publishedDate = date("Y-m-d", strtotime($request->publishing_time));
+                $findNewsPaperCount = NewsPaper::where('date', '=', $date)->where('status', '=', 1)->count();
+                if($findNewsPaperCount > 0){
+                    return Redirect::route('npl')->with('fails',trans('sentence.cannot_add_two_newspaper_on_same_date'));
+                }
                 NewsPaper::where('id', $NewspaperID)->Update([ 'date'=> $date, 'publishing_time' => $publishedDate ]);
                 
-                return Redirect::route('npl', Input::get('NewspaperID'))->with('success', trans('sentence.updated_successfully'));
-            } catch (Exception $e) {
-                return Redirect::route('newspaperedit', Input::get('NewspaperID'))->with('fails', trans('sentence.invalid_date_fields'));
+                return Redirect::route('npl', $NewspaperID)->with('success', trans('sentence.updated_successfully'));
+
+                // 500 error with this code -> Input::get('NewspaperID')
+                // return Redirect::route('npl', Input::get('NewspaperID'))->with('success', trans('sentence.updated_successfully'));
+            } catch (Exception $e) 
+            {
+                $NewspaperID = $request->NewspaperID;
+                return Redirect::route('newspaperedit', $NewspaperID)->with('fails', trans('sentence.invalid_date_fields'));
+
+                // 500 error with this code -> Input::get('NewspaperID')
+                // return Redirect::route('newspaperedit', Input::get('NewspaperID'))->with('fails', trans('sentence.invalid_date_fields'));
             }
     }
 
@@ -183,11 +199,13 @@ class NewspaperController extends BaseController {
      *
      * @return View
      */
-    public function dodelete() {
-        $validator = Validator::make(Input::All(), array());
+    public function dodelete(Request $request) {
+        // dd($request->all());
+        $validator = Validator::make($request->all(), array());
+        // $validator = Validator::make(Input::All(), array());
         if ($validator->passes()) {
             try {
-                $newspaper = NewsPaper::findOrFail(Input::get('id'));
+                $newspaper = NewsPaper::findOrFail($request->id);
                 $newspaperDate =  $newspaper->date;
                 $folderPath =getFolderPath($newspaperDate);
                 if($folderPath && $folderPath != null){

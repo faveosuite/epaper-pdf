@@ -10,23 +10,23 @@
 <!-- /.header -->
 <!-- breadcrumbs -->
 @section('breadcrumbs')
-<ol class="breadcrumb">
-    <li><a href="{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> {{ trans('sentence.home') }}</a></li>
-    <li><a href="{{ url('ep-admin/newspaper/list') }}">{{ trans('sentence.newspaper') }}</a></li>
-    <li class="active">{{ trans('sentence.add') }}</li>
+<ol class="breadcrumb float-sm-right">
+    <li class="breadcrumb-item"><a href="{{ url('ep-admin/newspaper/list') }}"><i class="fa fa-dashboard"></i> {{ trans('sentence.home') }}</a></li>
+    <li class="breadcrumb-item"><a href="{{ url('ep-admin/newspaper/list') }}">{{ trans('sentence.newspaper') }}</a></li>
+    <li class="breadcrumb-item active">{{ trans('sentence.add') }}</li>
 </ol>
 @stop
 <!--/ breadcrumbs -->
 <!-- content -->
 @section('content')
-<!-- box -->
-<div class="box box-primary">
-    <!-- box-header -->
-    <div class="box-header">
-        <h3 class="box-title">{{ trans('sentence.add_newspaper') }}</h3>
-    </div><!-- /.box-header -->
-    <!-- box-body -->
-    <div class="box-body">
+<!-- card -->
+<div class="card card-primary">
+    <!-- card-header -->
+    <div class="card-header">
+        <h3 class="card-title">{{ trans('sentence.add_newspaper') }}</h3>
+    </div><!-- /.card-header -->
+    <!-- card-body -->
+    <div class="card-body">
         <!-- to check success or fails message from response from controller -->
         <!-- success -->
         @if(Session::has('success'))
@@ -54,8 +54,8 @@
         <div class="form-group">
             <label for="exampleInputEmail1">{{ trans('sentence.newspaper_date') }}</label>
             <div class="input-group">
-                <div class="input-group-addon">
-                    <i class="fa fa-calendar"></i>
+                <div class="input-group-prepend">
+                    <i class="fa fa-calendar input-group-text"></i>
                 </div>
                 <input type="date" class="form-control pull-right" id="NewspaperDate" name="NewspaperDate" required>
             </div><!-- /.input group -->
@@ -67,10 +67,10 @@
         <div class="form-group">
             <label for="exampleInputPassword1">{{ trans('sentence.no_of_pages') }}</label>
             <div class="input-group">
-                <div class="input-group-addon">
-                    <i class="fa fa-newspaper-o"></i>
+                <div class="input-group-prepend">
+                    <i class="nav-icon fa fa-file-o input-group-text"></i>
                 </div>
-                <input type="number" class="form-control pull-right" id="NoOfPages" name="NoOfPages" required/>
+                <input type="number" class="form-control pull-right" id="NoOfPages" name="NoOfPages" min="1" required/>
             </div><!-- /.input group -->
             @if($errors->has('NoOfPages'))
             <div class="text-red"> {{$errors->first('NoOfPages')}}</div>
@@ -78,10 +78,10 @@
         </div>
         <!-- publishing date and time -->
         <div class="form-group">
-            <label for="exampleInputFile">{{ trans('sentence.publish_date_and_time') }}</label>
+            <label for="exampleInputFile">{{ trans('sentence.publish_date') }}</label>
             <div class="input-group">
-                <div class="input-group-addon">
-                    <i class="fa fa-clock-o"></i>
+                <div class="input-group-prepend">
+                    <i class="nav-icon fa fa-calendar input-group-text"></i>
                 </div>
                 <input type="date" class="form-control pull-right" id="PublishDate" name="PublishDate"  required/>
             </div><!-- /.input group -->
@@ -99,8 +99,8 @@
         </div>
     </div><!-- /.box-body -->
     <!-- footer -->
-    <div class="box-footer">
-        <button type="submit" class="btn btn-primary">{{ trans('sentence.submit') }}</button>
+    <div class="card-footer">
+        <button type="submit" id="submit_btn" class="btn btn-primary">{{ trans('sentence.submit') }}</button>
     </div>
     <!-- /.footer -->
     {{ Form::close() }}
@@ -110,7 +110,51 @@
 @section('FooterInclude')
 
 
-@stop
+@stop 
 <!-- /.footer  include -->
+<script type="text/javascript">
+$(document).ready(function(){
+    $('#PublishDate').on('change', function(event) {
+        event.preventDefault();
+        var publish_date = $('#PublishDate').val();
+        var newspaper_date = $('#NewspaperDate').val();
+        if(newspaper_date == ''){
+            alert('Please Enter Newspaper Date First');
+            $('#PublishDate').val('');
+        }
+        if (newspaper_date <= publish_date) {
+            alert('Newspaper Date Should be Ahead of Publish Date');
+            $('#PublishDate').val('');
+            $('#NewspaperDate').val('');
+        }
+    });
+        document.querySelector("#NoOfPages").addEventListener("keypress", function (evt) {
+            //code to permit only numbers and backspace in input field. 
+            /*
+                - Keycodes of Java Script
+                Backspace = 8
+                Numbers from 0 to 9 = 48 to 57
+            */
+            if (evt.which != 8 && evt.which < 48 || evt.which > 57)
+            {
+                evt.preventDefault();
+            }
+        });
+        /**
+         * Code to restrict value of no pages while adding new newspaper
+         * Max page user can add is 50
+         */
+        $('#NoOfPages').keyup(function(e){
+            if (($('#NoOfPages').val()) > 50) {
+                $('#NoOfPages').val('');
+                alert('You can not add more than 50 pages');
+            }
+            if ($('#NoOfPages').val() == 0) {
+                alert('You can not define zero pages here');
+                $('#NoOfPages').val('');
+            }
+        })
+});
+</script>
 @stop
 

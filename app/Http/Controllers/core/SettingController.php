@@ -14,6 +14,7 @@ use Exception;
 use File;
 use App\Http\Requests\Settings\SettingsRequest;
 use App\Http\Controllers\core\BaseController as  NewBaseController ;
+use App\models\MailSetting;
 
 /**
  * Class: SettingsController
@@ -58,14 +59,23 @@ class SettingController extends NewBaseController {
      * @return View
      */
     public function generalupdate(SettingsRequest $request) {
-        
         try {
                 $options = Option::where('option_name','admin_email')->update(['option_value' =>$request->admin_email]);
                 $options = Option::where('option_name','timezone_string')->update(['option_value' =>$request->timezone_string]);
                 $options = Option::where('option_name','sitename')->update(['option_value' =>$request->sitename]);
                 $options = Option::where('option_name','sitedescription')->update(['option_value' =>$request->sitedescription]);
-                $options = Option::where('option_name','date_time_format')->update(['option_value' =>$request->date_time_format]);
+                // $options = Option::where('option_name','date_time_format')->update(['option_value' =>$request->date_time_format]);
                 $options = Option::where('option_name','footer')->update(['option_value' =>$request->footer]);
+
+                $options = Option::where('option_name','mail_username')->update(['option_value' =>$request->username]);
+                if((isset($request['password'])) && ($request['password'] != '')){
+                    $options = Option::where('option_name','mail_password')->update(['option_value' =>$request->password]);
+                }
+                $options = Option::where('option_name','mail_port')->update(['option_value' =>$request->port]);
+                $options = Option::where('option_name','mail_host')->update(['option_value' =>$request->host]);
+                // $options = Option::where('option_name','from_mail')->update(['option_value' =>$request->from_mail]);
+                $options = Option::where('option_name','from_mail_name')->update(['option_value' =>$request->from_mail_name]);
+                $options = Option::where('option_name','mail_encryption')->update(['option_value' =>$request->encryption]);
                 //User model timezone update
                 $authId = Auth::user()->id;
                 User::where('id',$authId)->update(['agent_tzone' => $request->timezone_string]);
@@ -80,15 +90,14 @@ class SettingController extends NewBaseController {
                     $options = Option::Create(['option_name' =>'logo','option_value' => $name]);
                 }
 
-                    // /*-----------------------------------------------
-                    //  |  SMTP Configuration
-                    //  |-----------------------------------------------  
-                    //  |   The SMPT data are requested by the admin to 
-                    //  |   mail or any other emailing techniques required
-                    //  |  
-                    //  |  
-                    //  */
-
+                    /*-----------------------------------------------
+                     |  SMTP Configuration
+                     |-----------------------------------------------  
+                     |   The SMPT data are requested by the admin to 
+                     |   mail or any other emailing techniques required
+                     |  
+                     |  
+                     */
                     // $port=Input::get('port');
                     // $host=Input::get('host');
                     // $encryption=Input::get('encryption');

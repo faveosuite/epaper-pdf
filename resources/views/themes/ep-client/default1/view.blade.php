@@ -1,11 +1,16 @@
 @extends('themes.ep-client.default1.layouts.client')
-
-
 @section('date')
-<span>{{ date_format($d1, 'l jS F Y') }}</span><br><br>
-<div>
+{{-- <span>{{ date_format($d1, 'l jS F Y') }}</span> --}}
+<span><?php $date = Carbon\Carbon::now();
+    echo $date->format('d-M-Y'); ?></span>
+<div class="pt-2">
     <a href="{{ url('/') }}" class="btn btn-primary btn-xs">{{ trans('sentence.home') }}</a></h2>&nbsp;
+    @if(auth()->guest())
     <a href="{{ url('/login') }}" class="btn btn-primary btn-xs">{{ trans('sentence.login') }}</a></h2>
+    @endauth
+    @if(!auth()->guest())
+    <a href="{{ url('/ep-admin/newspaper/dashboard') }}" class="btn btn-primary btn-xs">{{ trans('sentence.dashboard') }}</a></h2>
+    @endauth
 </div>
 @stop
 
@@ -32,10 +37,10 @@
 @section('paging')
 <div id="pagination" class="row">
     <center>
-        <ul class="pagination pagination-lg">
-            @if($newspaperPages1)
+        <ul class="pagination">
+            @if($newspaperPages1 && (count($newspaperPages1) > 1))
             @foreach($newspaperPages1 as $newspaperPages2)
-            <li><a href="{{  URL::to('/')}}/{{$dateFormat}}/{{$newspaperPages2->page_no}}">{{$newspaperPages2->page_no}}</a></li>
+            <li class="page-item"><a class="page-link" href="{{  URL::to('/')}}/{{$dateFormat}}/{{$newspaperPages2->page_no}}">{{$newspaperPages2->page_no}}</a></li>
             @endforeach
             @endif
         </ul>
@@ -43,11 +48,12 @@
 </div>
 @stop
 
-<script type="text/javascript">
+{{-- not needed --}}
+{{-- <script type="text/javascript">
 
   $(document).ready(function() {
     $('#js-date').datepicker();
 });
 
-</script>
+</script> --}}
 
